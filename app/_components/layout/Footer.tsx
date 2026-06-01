@@ -44,30 +44,45 @@ export default function Footer() {
             </Link>
           </div>
         </div>
-        <div className=" flex items-start flex-col gap-10 md:flex-row md:items-center md:justify-between md:pt-[100px]">
-          <div className="flex flex-col gap-4 md:mb-6 ">
-            <h4 className="font-lato font-semibold text-xl leading-[100%] text-white md:text-[24px]">
-              United States
-            </h4>
-            <p className="flex flex-col font-lato font-semibold text-base text-[#D9D9D9]">
-              <span>2321 Taylor, Park Dr. #1049</span>{' '}
-              <span>Reynoldsburg OH, 43068</span>
-            </p>
+        <div className=" flex items-start flex-col gap-10 md:flex-row md:items-start md:justify-between md:pt-[100px] md:flex-1 md:ml-20">
+          <div className="flex flex-col gap-10">
+            <div className="flex flex-col gap-4">
+              <h4 className="font-lato font-semibold text-xl leading-[100%] text-white md:text-[24px]">
+                United States
+              </h4>
+              <p className="flex flex-col font-lato font-semibold text-base text-[#D9D9D9]">
+                <span>2321 Taylor, Park Dr. #1049</span>{' '}
+                <span>Reynoldsburg OH, 43068</span>
+              </p>
+            </div>
+            <div className="flex flex-col gap-4">
+              <h4 className="font-lato font-semibold text-xl leading-[100%] text-white md:text-[24px]">
+                Lagos, Nigeria
+              </h4>
+              <p className="flex flex-col font-lato font-semibold text-base text-[#D9D9D9] md:text-[16px]">
+                <span className="capitalize">Yaba , Lagos State</span>
+                <span>+23408054648121</span>
+              </p>
+            </div>
           </div>
-          <div className="flex flex-col gap-4 md:mb-6">
+          <div className="flex flex-col gap-4">
             <h4 className="font-lato font-semibold text-xl leading-[100%] text-white md:text-[24px]">
-              Lagos, Nigeria
+              Action Links
             </h4>
-            <p className="flex flex-col font-lato font-semibold text-base text-[#D9D9D9] md:text-[16px]">
-              <span className="capitalize">Yaba , Lagos State</span>
-              <span>+23408054648121</span>
-            </p>
+            <div className="flex flex-col gap-2 font-lato font-semibold text-base text-[#D9D9D9] md:text-[16px]">
+              <Link href="/terms-of-use" className="hover:text-white transition-colors">
+                Terms Of Use
+              </Link>
+              <Link href="/privacy-policy" className="hover:text-white transition-colors">
+                Privacy Policy
+              </Link>
+            </div>
           </div>
-          <div className="flex flex-col gap-4  md:mt-2">
+          <div className="flex flex-col gap-4">
             <h4 className="font-lato font-semibold text-xl leading-[100%] text-white md:text-[24px]">
               Subscribe to our newsletter
             </h4>
-            <div className="flex w-full md:w-3/4">
+            <div className="flex w-full">
               <input
                 name="email"
                 type="email"

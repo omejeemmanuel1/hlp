@@ -4,29 +4,35 @@ import { motion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
 import { QrCode } from "@/components/ui/QrCode";
 
+const HERO_VIDEO_SRC = "/videos/background.mp4";
+const HERO_POSTER_SRC = "/videos/background-poster.jpg";
+
 /**
- * Hero section — Above-the-fold centerpiece with video backdrop,
+ * Hero section — Above-the-fold centerpiece with an ambient background video,
  * elegant typographic hierarchy, and interactive QR app install block.
+ * The brand color and poster frame stand in when the video cannot play.
  */
 export function HeroSection() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-black text-white">
-      {/* Background Media Layer: Background Video with Poster Fallback */}
-      <div className="absolute inset-0 z-0">
+    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-primary text-white">
+      {/* Ambient backdrop. For reduced-motion users the video is hidden and the
+          poster frame (section background image) is shown instead. */}
+      <div
+        className="absolute inset-0 bg-cover bg-center motion-reduce:bg-[url('/videos/background-poster.jpg')]"
+        aria-hidden="true"
+      >
         <video
+          className="h-full w-full object-cover motion-reduce:hidden"
+          src={HERO_VIDEO_SRC}
+          poster={HERO_POSTER_SRC}
           autoPlay
-          loop
           muted
+          loop
           playsInline
-          poster="/images/background.png"
-          className="h-full w-full object-cover object-center"
-        >
-          <source src="/videos/hero-bg.webm" type="video/webm" />
-          <source src="/videos/hero-bg.mp4" type="video/mp4" />
-        </video>
-
-        {/* Cinematic Vignette & Readability Overlay */}
-        <div className="absolute inset-0 bg-black/45 backdrop-brightness-95 pointer-events-none" />
+          preload="auto"
+        />
+        {/* Scrim — the footage is bright, the white type needs the depth. */}
+        <div className="absolute inset-0 bg-foreground/65" />
       </div>
 
       {/* Foreground Content */}

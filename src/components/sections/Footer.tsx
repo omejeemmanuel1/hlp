@@ -4,9 +4,9 @@
  */
 export function Footer() {
   return (
-    <footer className="border-t border-[var(--color-border)] py-8">
+    <footer className="border-t border-border py-8">
       <div className="mx-auto max-w-[1280px] px-4 sm:px-6 lg:px-8">
-        <p className="text-xs text-[var(--color-muted)]">
+        <p className="text-xs text-muted">
           Footer — pending design
         </p>
       </div>

@@ -5,7 +5,7 @@
 export function HeroSection() {
   return (
     <section className="flex min-h-[calc(100vh-4rem)] items-center justify-center">
-      <p className="text-sm text-[var(--color-muted)]">
+      <p className="text-sm text-muted">
         Hero section — pending design
       </p>
     </section>

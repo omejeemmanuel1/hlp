@@ -92,6 +92,23 @@ src/
 All color, typography, and spacing decisions go through CSS custom properties at `:root`.
 Never bypass the token system with hardcoded values.
 
+### Tailwind Utility Classes vs. `var()` Escape Hatch
+
+All design tokens are bridged into Tailwind via `@theme inline` in `globals.css`. This means every token has a **first-class Tailwind utility class** — always use it. Never reach for the `[var(--token)]` arbitrary syntax when a utility already exists.
+
+| ✅ Correct | ❌ Wrong |
+|---|---|
+| `bg-background` | `bg-[var(--color-bg)]` |
+| `text-foreground` | `text-[var(--color-foreground)]` |
+| `border-border` | `border-[var(--color-border)]` |
+| `text-muted` | `text-[var(--color-muted)]` |
+| `bg-primary` | `bg-[var(--color-primary)]` |
+| `text-primary-foreground` | `text-[var(--color-primary-foreground)]` |
+| `bg-accent` | `bg-[var(--color-accent)]` |
+| `bg-surface` | `bg-[var(--color-surface)]` |
+
+The `[var(--token)]` escape hatch is **only** acceptable for one-off values that have no utility mapping, or for opacity modifiers on a token (e.g. `bg-background/90`). If you find yourself reaching for it for a core token — stop, check `globals.css` `@theme inline`, and use the utility instead.
+
 ### Icon Library
 **Hugeicons** (`@hugeicons/react` + `@hugeicons/core-free-icons`) — not Lucide, not Heroicons.
 

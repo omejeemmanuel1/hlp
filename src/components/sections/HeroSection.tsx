@@ -18,7 +18,7 @@ export function HeroSection() {
           loop
           muted
           playsInline
-          poster="/images/hero-bg.jpg"
+          poster="/images/background.png"
           className="h-full w-full object-cover object-center"
         >
           <source src="/videos/hero-bg.webm" type="video/webm" />

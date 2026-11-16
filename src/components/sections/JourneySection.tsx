@@ -3,6 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import {
+  cubicBezier,
   motion,
   useReducedMotion,
   useScroll,
@@ -19,9 +20,9 @@ import { Container } from "@/components/layout/Container";
  */
 
 const STEP_COUNT = 4;
-/** Portion of a step's scroll range spent crossfading in/out. */
-const FADE = 0.06;
-const EASE = [0.22, 1, 0.36, 1] as const;
+/** Portion of a step's scroll range spent crossfading in/out — wider = calmer. */
+const FADE = 0.1;
+const EASE = cubicBezier(0.22, 1, 0.36, 1);
 
 interface JourneyFeature {
   /** Zero-padded step label, e.g. "01". */
@@ -142,7 +143,8 @@ function FeaturePanel({
       : isLast
         ? [start, start + FADE, 1]
         : [start, start + FADE, end - FADE, end],
-    isFirst ? [1, 1, 0] : isLast ? [0, 1, 1] : [0, 1, 1, 0]
+    isFirst ? [1, 1, 0] : isLast ? [0, 1, 1] : [0, 1, 1, 0],
+    { ease: EASE }
   );
 
   const y = useTransform(
@@ -152,7 +154,8 @@ function FeaturePanel({
       : isLast
         ? [start, start + FADE, 1]
         : [start, start + FADE, end - FADE, end],
-    isFirst ? [0, 0, -48] : isLast ? [48, 0, 0] : [48, 0, 0, -48]
+    isFirst ? [0, 0, -48] : isLast ? [48, 0, 0] : [48, 0, 0, -48],
+    { ease: EASE }
   );
 
   return (

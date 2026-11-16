@@ -106,7 +106,7 @@ function FeatureContent({
       </div>
 
       {/* Right — story image */}
-      <div className="relative aspect-[16/10] w-full md:aspect-[7/5]">
+      <div className="relative h-52 w-full overflow-hidden rounded-md sm:h-72 md:h-full">
         <Image
           src={feature.image}
           alt={feature.imageAlt}

@@ -149,6 +149,41 @@ When the user provides a Figma design image:
 
 ---
 
+## 🏛️ Architecture Integrity (NON-NEGOTIABLE)
+
+Always build code **cleanly, modularly, and with proper separation of concerns**.
+
+> **Never bolt on a feature just because it was asked for.**
+
+Before implementing any request, ask: *"Does this fit naturally into the existing architecture?"*
+
+- If **yes** → build it cleanly, following all existing conventions.
+- If **no** → **stop early**. Explain why the current structure makes it awkward, propose a refactor plan, and wait for the user's approval before writing a single line.
+
+### What "bolting on" looks like (avoid these)
+- Adding state to a component that shouldn't own it
+- Reaching outside a component's responsibility to fix a sibling's bug
+- Copy-pasting logic instead of extracting a shared utility or hook
+- Adding a prop to paper over a missing abstraction
+- Making a layout component do business logic
+- Putting API/data-fetching logic directly in a presentational component
+
+### What "clean" looks like (always do these)
+- One responsibility per file — components render, utilities transform, hooks manage state
+- If a component exceeds ~150 lines, consider whether it needs splitting
+- Shared logic lives in `src/lib/` or a custom hook, never inlined twice
+- Data flows down (props), events flow up (callbacks) — no sideways reaching
+- If a new section needs shared state, evaluate context or a lightweight store first
+
+### The refactor-first rule
+If a clean implementation would require restructuring more than the feature itself, **say so before coding**. A short message like:
+
+> *"To build this cleanly I'd need to refactor X. Here's the plan — should I proceed?"*
+
+...is always the right move. Silently doing a messy implementation is never acceptable.
+
+---
+
 ## 🚫 Never Do
 
 - `npm install` — always use `pnpm`

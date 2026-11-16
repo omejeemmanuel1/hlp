@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Help Africa — Making Impact Tangible",
+  title: "Help Africa",
   description:
     "Help Africa connects donors and changemakers to real, transparent impact across the continent.",
   openGraph: {
@@ -31,7 +31,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-[var(--color-bg)] text-[var(--color-text)]">
+      <body className="min-h-full flex flex-col bg-[var(--color-bg)] text-foreground">
         {children}
       </body>
     </html>

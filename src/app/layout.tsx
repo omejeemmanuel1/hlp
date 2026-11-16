@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -14,22 +14,33 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const playfairDisplay = Playfair_Display({
+  variable: "--font-serif",
+  subsets: ["latin"],
+  style: ["normal", "italic"],
+  display: "swap",
+});
+
 export const metadata: Metadata = {
-  title: "Help Africa",
+  title: "Help — Find The Best Artisan For Your Service Needs",
   description:
-    "Help Africa connects donors and changemakers to real, transparent impact across the continent.",
+    "Save Time, Save Money. Find the best artisan for your service needs with Help.",
   openGraph: {
-    title: "Help Africa",
-    description: "Making Impact Tangible",
+    title: "Help — Find The Best Artisan For Your Service Needs",
+    description: "Save Time, Save Money. Download the Help app today.",
     type: "website",
   },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}

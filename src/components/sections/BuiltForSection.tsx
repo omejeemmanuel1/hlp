@@ -74,13 +74,13 @@ const ITALIC_WORDS = ["Connection", "Convenience", "Soft- life"];
 
 function SectionHeader({ className }: { className?: string }) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.4 });
+  const isInView = useInView(ref, { once: true, amount: 0.1 });
 
   return (
     <motion.div
       ref={ref}
-      initial={{ opacity: 0, y: 24 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+      initial={{ opacity: 0, y: 20 }}
+      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
       transition={{ duration: 0.6, ease: EASE }}
       className={cn(
         "grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-12 lg:gap-20",
@@ -105,7 +105,7 @@ function SectionHeader({ className }: { className?: string }) {
       </div>
 
       {/* Right — description paragraph */}
-      <p className="max-w-lg self-start text-sm leading-relaxed text-text-secondary md:text-center">
+      <p className="max-w-lg self-start text-sm leading-relaxed text-text-secondary md:text-left">
         Help App is built on four principles: partnership, seamless connection,
         user autonomy, and safety and trust. We make it easy for people to find
         and reach the services, products they need, without confusion or
@@ -177,8 +177,8 @@ function PinnedBuiltFor() {
       className="relative hidden h-[300vh] md:block"
       aria-label="Built For — four steps to get help"
     >
-      <div className="sticky top-0 h-svh overflow-hidden">
-        <Container className="flex h-full flex-col justify-center py-10">
+      <div className="sticky top-0 z-10 flex min-h-screen items-center bg-background py-10 lg:py-14">
+        <Container className="flex flex-col justify-center px-8 sm:px-12 lg:px-16">
           <SectionHeader />
 
           {/* Steps + Phone grid */}
@@ -320,7 +320,7 @@ function PhoneFrame({
     <motion.div
       style={{ opacity }}
       className={cn(
-        "w-full max-w-[260px] lg:max-w-[300px]",
+        "w-full max-w-[340px] lg:max-w-[380px]",
         index === 0 ? "relative" : "absolute inset-0 m-auto"
       )}
     >
@@ -340,7 +340,7 @@ function PhoneFrame({
 function MobileBuiltFor() {
   return (
     <section className="md:hidden" aria-label="Built For — four steps to get help">
-      <Container className="py-16">
+      <Container className="px-8 py-16 sm:px-12">
         <SectionHeader />
 
         {/* Steps — stacked vertically */}

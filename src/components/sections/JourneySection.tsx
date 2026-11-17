@@ -23,7 +23,7 @@ import { Container } from "@/components/layout/Container";
 
 const STEP_COUNT = 4;
 /** Portion of a step's scroll range spent crossfading in/out — wider = calmer. */
-const FADE = 0.1;
+const FADE = 0.22;
 const EASE = cubicBezier(0.22, 1, 0.36, 1);
 
 interface JourneyFeature {
@@ -98,7 +98,7 @@ function ProgressRail({ progress }: { progress?: MotionValue<number> }) {
   );
 
   return (
-    <div className="w-1 shrink-0 self-stretch rounded-pill bg-border-strong/60">
+    <div className="w-2 shrink-0 self-stretch rounded-pill bg-border-strong/60">
       {progress ? (
         <motion.div
           style={{ scaleY: fill }}
@@ -207,22 +207,22 @@ function PinnedJourney() {
   // Spring-smooth the raw scroll progress: wheel flicks become a glide, and
   // the crossfades + rail settle gently instead of tracking the scrollbar 1:1.
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 80,
-    damping: 28,
-    mass: 0.8,
-    restDelta: 0.001,
+    stiffness: 40,
+    damping: 25,
+    mass: 1,
+    restDelta: 0.0005,
   });
 
   return (
     <section
       ref={sectionRef}
-      className="relative h-[400vh] bg-journey"
+      className="relative h-[500vh] bg-journey"
       aria-label="How Help works, step by step"
     >
       <div className="noise-overlay absolute inset-0" aria-hidden="true" />
 
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
-        <Container className="flex flex-1 flex-col justify-center py-10 sm:py-14">
+        <Container className="flex flex-1 flex-col justify-center px-8 py-10 sm:px-12 sm:py-14 lg:px-16">
           <motion.header
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -240,7 +240,7 @@ function PinnedJourney() {
             </p>
           </motion.header>
 
-          <div className="relative mt-5 min-h-0 flex-1 sm:mt-8">
+          <div className="relative mt-12 min-h-0 flex-1 sm:mt-16">
             {FEATURES.map((feature, index) => (
               <FeaturePanel
                 key={feature.label}
@@ -261,7 +261,7 @@ function StaticJourney() {
   return (
     <section className="relative bg-journey" aria-label="How Help works, step by step">
       <div className="noise-overlay absolute inset-0" aria-hidden="true" />
-      <Container className="relative py-16 sm:py-24">
+      <Container className="relative px-8 py-16 sm:px-12 sm:py-24 lg:px-16">
         <h2 className="font-fraunces text-2xl font-bold tracking-tight sm:text-3xl">
           Let&rsquo;s take you on a journey
         </h2>
@@ -271,7 +271,7 @@ function StaticJourney() {
           four small steps.
         </p>
 
-        <div className="mt-10 space-y-14 sm:mt-14 sm:space-y-20">
+        <div className="mt-12 space-y-14 sm:mt-16 sm:space-y-20">
           {FEATURES.map((feature) => (
             <FeatureContent key={feature.label} feature={feature} />
           ))}

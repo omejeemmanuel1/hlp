@@ -11,6 +11,7 @@ import {
 import { Container } from "@/components/layout/Container";
 import { Logo } from "@/components/ui/Logo";
 import { motion, AnimatePresence } from "framer-motion";
+import Image from "next/image";
 
 interface NavItem {
   label: string;
@@ -41,7 +42,12 @@ export function Navbar() {
             className="flex items-center gap-2 focus-visible:outline-white focus-visible:rounded-md transition-opacity hover:opacity-90"
             aria-label="Help Home"
           >
-            <Logo size="md" />
+            <Image
+              src="/help-logo.svg"
+              alt="Help Logo"
+              width={100}
+              height={100}
+            />
           </Link>
 
           {/* Desktop Navigation Links */}

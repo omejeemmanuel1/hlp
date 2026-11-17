@@ -28,8 +28,8 @@ import { cn } from "@/lib/utils";
 
 const EASE = cubicBezier(0.22, 1, 0.36, 1);
 const STEP_COUNT = 4;
-/** Portion of a step's scroll slice spent crossfading in/out. Shared by
- *  both the timeline cards and the phone frames so they stay in lockstep. */
+/** Portion of a step's scroll slice spent crossfading. Shared by both the
+ *  timeline cards and the phone frames so they stay in lockstep. */
 const FADE = 0.08;
 
 interface BuiltForStep {
@@ -77,10 +77,12 @@ const ITALIC_WORDS = ["Connection", "Convenience", "Soft- life"];
 
 /**
  * Shared windowed-opacity calculation: for a given step index, returns 1
- * while that step is the active one, with an eased crossfade of width FADE
- * on either side (or just one side, for the first/last step). Both the
- * timeline card highlight and the phone frame use this exact function so
- * they can never drift out of sync.
+ * while that step is the active one. Crossfades straddle the boundary
+ * between two slices — the outgoing step fades out over exactly the same
+ * scroll window that the incoming step fades in ([start − FADE, start]),
+ * so the phone morphs uniformly from one image to the next with no blank
+ * dip in between. Both the timeline card highlight and the phone frame use
+ * this exact function so they can never drift out of sync.
  */
 function useStepOpacity(progress: MotionValue<number>, index: number) {
   const slice = 1 / STEP_COUNT;
@@ -94,8 +96,8 @@ function useStepOpacity(progress: MotionValue<number>, index: number) {
     isFirst
       ? [0, end - FADE, end]
       : isLast
-        ? [start, start + FADE, 1]
-        : [start, start + FADE, end - FADE, end],
+        ? [start - FADE, start, 1]
+        : [start - FADE, start, end - FADE, end],
     isFirst ? [1, 1, 0] : isLast ? [0, 1, 1] : [0, 1, 1, 0],
     { ease: EASE }
   );

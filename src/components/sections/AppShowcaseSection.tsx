@@ -19,7 +19,7 @@ export function AppShowcaseSection() {
   return (
     <section
       ref={ref}
-      className="relative mx-4 overflow-hidden rounded-2xl sm:mx-6 lg:mx-8"
+      className="relative overflow-hidden"
       aria-label="Help App showcase"
     >
       {/* Purple background with baked-in pattern */}

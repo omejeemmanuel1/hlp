@@ -5,21 +5,18 @@ import {
   Playfair_Display,
   Fraunces,
   Metal_Mania,
+  Lato,
 } from "next/font/google";
-import localFont from "next/font/local";
 import "./globals.css";
 
 /**
- * New Title (Indian Type Foundry, via Fontshare) — the condensed display face
- * used for the navbar menu. Self-hosted because the family is not on Google
- * Fonts; the variable file covers the full 200–700 weight axis, so the menu's
- * Semi Bold is a true 600 instance rather than a synthesised bold.
+ * Lato — the navbar menu face from the design (Semi Bold). Lato ships 400 and
+ * 700 only, so 700 is its true Semi Bold-weight counterpart.
  */
-const newTitle = localFont({
-  src: "../fonts/NewTitle-Variable.woff2",
-  variable: "--font-new-title",
-  weight: "200 700",
-  style: "normal",
+const lato = Lato({
+  variable: "--font-lato",
+  weight: ["400", "700"],
+  subsets: ["latin"],
   display: "swap",
 });
 
@@ -75,7 +72,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${playfairDisplay.variable} ${fraunces.variable} ${metalMania.variable} ${newTitle.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${playfairDisplay.variable} ${fraunces.variable} ${metalMania.variable} ${lato.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
         {children}

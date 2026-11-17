@@ -59,7 +59,7 @@ export function Navbar() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="text-[15px] font-medium text-white/90 hover:text-white transition-colors duration-150 focus-visible:outline-white focus-visible:rounded"
+                className="font-new-title text-base font-semibold tracking-tight text-white/90 hover:text-white transition-colors duration-150 focus-visible:outline-white focus-visible:rounded"
               >
                 {item.label}
               </Link>
@@ -119,7 +119,7 @@ export function Navbar() {
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="text-base font-medium text-white/90 hover:text-white transition-colors py-1"
+                  className="font-new-title text-lg font-semibold tracking-tight text-white/90 hover:text-white transition-colors py-1"
                 >
                   {item.label}
                 </Link>

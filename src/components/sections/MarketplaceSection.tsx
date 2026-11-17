@@ -189,7 +189,7 @@ export function MarketplaceSection() {
         <header className="max-w-2xl">
           <h2
             id="marketplace-heading"
-            className="max-w-md font-fraunces text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
+            className="max-w-lg font-fraunces text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
           >
             Everything Your{" "}
             <span className="italic text-brand-purple">Home</span> Needs

@@ -122,7 +122,7 @@ function FeatureContent({
 }) {
   return (
     <div className="flex h-full items-center">
-      <div className="grid w-full grid-cols-1 gap-4 sm:gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-8 lg:gap-14">
+      <div className="grid w-full grid-cols-1 items-center gap-4 sm:gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-8 lg:gap-14">
         {/* Text block — rail + number, title, copy. The rail spans just this block. */}
         <div className="flex gap-3 sm:gap-5 md:gap-6">
           <ProgressRail progress={progress} />
@@ -139,9 +139,9 @@ function FeatureContent({
           </div>
         </div>
 
-        {/* Story image — full width under the text on mobile; on desktop it
-            stretches to exactly the text block's height, top-aligned. */}
-        <div className="relative h-48 w-full overflow-hidden rounded-md sm:h-60 md:h-auto md:min-h-0 md:self-stretch">
+        {/* Story image — fixed 7:5 frame, vertically centred against the text
+            block, so every card shares the exact same size and position. */}
+        <div className="relative aspect-[7/5] w-full max-h-56 overflow-hidden rounded-md sm:max-h-72 md:max-h-none">
           <Image
             src={feature.image}
             alt={feature.imageAlt}

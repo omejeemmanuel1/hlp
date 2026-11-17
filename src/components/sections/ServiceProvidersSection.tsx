@@ -145,12 +145,14 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
       {/*
         Header uses the same horizontal padding as the scroll rail so the
         heading left edge aligns pixel-perfectly with the first card's left edge.
+        Container = mx-auto max-w-6xl px-4 sm:px-6 lg:px-8
+        → paddingLeft = max(lg-padding, (100vw - max-w) / 2 + lg-padding)
       */}
       <div
         className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
         style={{
-          paddingLeft: "max(1rem, calc((100vw - 1280px) / 2 + 2rem))",
-          paddingRight: "max(1rem, calc((100vw - 1280px) / 2 + 2rem))",
+          paddingLeft: "max(2rem, calc((100vw - 72rem) / 2 + 2rem))",
+          paddingRight: "max(2rem, calc((100vw - 72rem) / 2 + 2rem))",
         }}
       >
         <motion.div
@@ -203,10 +205,10 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
 
       {/* ── Scroll Rail ─────────────────────────────────────────── */}
       {/*
-        The first card's left edge aligns with the Container's left content edge.
-        Container uses: mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8
-        So padding = max(1rem, (100vw - 1280px) / 2 + 2rem) for lg+
-        Cards bleed off the right edge naturally.
+        First card left edge = same left boundary as the header above.
+        Container = mx-auto max-w-6xl (72rem) px-4 sm:px-6 lg:px-8 (2rem)
+        → paddingLeft = max(2rem, (100vw - 72rem) / 2 + 2rem)
+        Cards bleed off the right edge naturally to hint at more content.
       */}
       <div className="relative mt-10 sm:mt-12">
         <div
@@ -220,8 +222,8 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
             isDragging ? "cursor-grabbing select-none" : "cursor-grab"
           )}
           style={{
-            paddingLeft: "max(1rem, calc((100vw - 1280px) / 2 + 2rem))",
-            paddingRight: "max(1rem, calc((100vw - 1280px) / 2 + 2rem))",
+            paddingLeft: "max(2rem, calc((100vw - 72rem) / 2 + 2rem))",
+            paddingRight: "max(2rem, calc((100vw - 72rem) / 2 + 2rem))",
           }}
         >
           <div className="flex gap-3.5 sm:gap-5 pb-2">

@@ -136,7 +136,7 @@ function SectionHeader({ className }: { className?: string }) {
       </div>
 
       {/* Right — description paragraph */}
-      <p className="max-w-md font-lato self-start text-center font-semibold text-xs leading-relaxed text-[#545454] sm:text-sm">
+      <p className="max-w-md font-lato self-start text-right font-semibold text-xs leading-relaxed text-[#545454] sm:text-sm">
         Help App is built on four principles: partnership, seamless connection,
         user autonomy, and safety and trust. We make it easy for people to find
         and reach the services, products they need, without confusion or
@@ -176,11 +176,13 @@ function TimelineStep({
 
   return (
     <li className="flex gap-5">
-      {/* Dot — sits at the top of the card, centred on the rail */}
+      {/* Dot — sits at the top of the card, centred on the rail. `relative`
+          makes the dot a positioned element so it paints ABOVE the absolutely
+          positioned rail instead of underneath it. */}
       <div className="flex w-[18px] shrink-0 justify-center">
         <span
           aria-hidden="true"
-          className="mt-1 block size-[18px] rounded-full bg-brand-purple"
+          className="relative mt-1 block size-[18px] rounded-full bg-brand-purple"
         />
       </div>
 
@@ -189,10 +191,10 @@ function TimelineStep({
         style={{ borderColor, boxShadow }}
         className="flex-1 rounded-[12px] border bg-white px-6 py-4 [@media(min-height:900px)]:py-5"
       >
-        <h3 className="font-lato text-[19px] font-bold leading-[1.2] tracking-tight text-foreground lg:text-[21px]">
+        <h3 className="font-lato text-base font-bold leading-[1.2] tracking-tight text-foreground lg:text-base">
           {step.title}
         </h3>
-        <p className="mt-1.5 font-lato text-sm leading-[1.5] text-muted">
+        <p className="mt-1.5 font-lato text-xs leading-[1.5] text-muted">
           {step.description}
         </p>
       </motion.div>
@@ -218,8 +220,9 @@ function PinnedBuiltFor() {
         <Container className="my-auto flex flex-col px-8 sm:px-12 lg:px-16">
           <SectionHeader />
 
-          {/* Steps + Phone grid */}
-          <div className="mt-3 grid flex-1 grid-cols-[minmax(0,5fr)_minmax(0,5fr)] items-center gap-8 [@media(min-height:900px)]:mt-6 lg:gap-12">
+          {/* Steps + Phone grid — both columns stretch to the same row height
+              (no items-center) so the timeline and the phone stay levelled. */}
+          <div className="mt-3 grid flex-1 grid-cols-[minmax(0,5fr)_minmax(0,5fr)] gap-8 [@media(min-height:900px)]:mt-6 lg:gap-12">
             {/* Left — timeline */}
             <TimelineColumn progress={scrollYProgress} />
 
@@ -234,10 +237,12 @@ function PinnedBuiltFor() {
 
 /** The left column of timeline steps — one continuous rail runs behind the
  *  four dots, and each step's highlight is driven by the same windowed
- *  opacity function used by the phone frames. */
+ *  opacity function used by the phone frames. Stretched to the grid row and
+ *  justify-between so the four cards span the exact same height as the phone
+ *  frame beside them. */
 function TimelineColumn({ progress }: { progress: MotionValue<number> }) {
   return (
-    <ol className="relative flex flex-col gap-4 [@media(min-height:900px)]:gap-8">
+    <ol className="relative flex flex-col justify-between gap-4 [@media(min-height:900px)]:gap-8">
       {/* Continuous rail — from the first dot to the bottom of the last card */}
       <span
         aria-hidden="true"
@@ -250,10 +255,12 @@ function TimelineColumn({ progress }: { progress: MotionValue<number> }) {
   );
 }
 
-/** Right column — stacked phone frames that crossfade based on scroll. */
+/** Right column — stacked phone frames that crossfade based on scroll. The
+ *  column stretches to the grid row height; each frame fills it so the phone
+ *  stays levelled with the timeline column. */
 function PhoneStack({ progress }: { progress: MotionValue<number> }) {
   return (
-    <div className="relative flex items-center justify-center">
+    <div className="relative">
       {STEPS.map((step, i) => (
         <PhoneFrame key={step.title} step={step} index={i} progress={progress} />
       ))}
@@ -262,7 +269,10 @@ function PhoneStack({ progress }: { progress: MotionValue<number> }) {
 }
 
 /** A single phone frame that fades in/out based on scroll range — uses the
- *  exact same windowed opacity function as the timeline cards. */
+ *  exact same windowed opacity function as the timeline cards. The frame is
+ *  height-locked to the column (`h-full` + intrinsic aspect ratio, clamped by
+ *  the column width) and object-cover absorbs any sub-pixel mismatch, so the
+ *  image is always exactly as tall as the step cards beside it. */
 function PhoneFrame({
   step,
   index,
@@ -277,18 +287,17 @@ function PhoneFrame({
   return (
     <motion.div
       style={{ opacity }}
-      className={cn(
-        "w-full max-w-[340px] lg:max-w-[380px]",
-        index === 0 ? "relative" : "absolute inset-0 m-auto"
-      )}
+      className="absolute inset-0"
     >
-      <Image
-        src={step.frameImage}
-        alt={`Help App — ${step.title}`}
-        width={570}
-        height={634}
-        className="h-auto w-full"
-      />
+      <div className="mx-auto aspect-[570/634] h-full max-w-full overflow-hidden rounded-[24px]">
+        <Image
+          src={step.frameImage}
+          alt={`Help App — ${step.title}`}
+          width={570}
+          height={634}
+          className="h-full w-full object-cover"
+        />
+      </div>
     </motion.div>
   );
 }

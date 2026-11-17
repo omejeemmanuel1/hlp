@@ -36,14 +36,14 @@ export function HeroSection() {
       </div>
 
       {/* Foreground Content */}
-      <Container className="relative z-10 pt-28 pb-16 sm:pt-32 sm:pb-20">
+      <Container className="relative z-10 pt-28 pb-16 sm:pt-36 sm:pb-20">
         <div className="flex flex-col items-center text-center">
           {/* Kicker Headline */}
           <motion.p
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="font-serif italic text-white/95 text-2xl sm:text-3xl lg:text-[34px] font-normal tracking-wide mb-3 sm:mb-5 select-none"
+            className="font-fraunces italic text-white/95 text-2xl sm:text-3xl lg:text-[34px] font-extralight mb-3 sm:mb-5 select-none"
           >
             Save Time, Save Money
           </motion.p>
@@ -53,7 +53,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="font-bold text-4xl sm:text-6xl md:text-7xl lg:text-[76px] tracking-tight leading-[1.12] max-w-4xl mx-auto mb-10 sm:mb-14 text-white drop-shadow-sm"
+            className="font-bold font-lato text-3xl sm:text-5xl md:text-6xl lg:text-[76px] tracking-tight leading-[1.12] max-w-4xl mx-auto mb-10 sm:mb-14 text-white drop-shadow-sm"
           >
             Find The Best Artisan <br className="hidden sm:inline" />
             For Your Service Needs

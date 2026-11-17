@@ -13,6 +13,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { Container } from "@/components/layout/Container";
+import { cn } from "@/lib/utils";
 
 /**
  * Journey section — a scroll-pinned story told in four steps.
@@ -111,6 +112,47 @@ function ProgressRail({ progress }: { progress?: MotionValue<number> }) {
   );
 }
 
+/** Heading + lead copy for the section — shared by the pinned and static views. */
+function JourneyHeader() {
+  return (
+    <>
+      <h2 className="font-fraunces text-[2rem] font-bold leading-[1.15] tracking-tight md:text-3xl">
+        Let&rsquo;s take you on a journey
+      </h2>
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-secondary">
+        From a leaking pipe to a power cut, home emergencies never pick a good
+        time. Follow one such day — and see how Help turns it around in four
+        small steps.
+      </p>
+    </>
+  );
+}
+
+/**
+ * Mobile-only white band behind the heading, bled to the viewport edges. From
+ * md up it drops out so the heading sits directly on the greige canvas.
+ * `pull` cancels the parent container's top padding so the band reaches the
+ * top of its section on phones.
+ */
+function HeaderBand({
+  pull,
+  children,
+}: {
+  pull: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={cn(
+        "-mx-8 shrink-0 bg-white px-8 pb-6 sm:-mx-12 sm:px-12 sm:pb-8 md:mx-0 md:bg-transparent md:px-0 md:pb-0",
+        pull
+      )}
+    >
+      {children}
+    </div>
+  );
+}
+
 /** Static layout of one feature — shared by the pinned and reduced-motion views. */
 function FeatureContent({
   feature,
@@ -122,36 +164,37 @@ function FeatureContent({
 }) {
   return (
     <div className="flex h-full items-center">
-      <div className="grid w-full grid-cols-1 gap-4 sm:gap-5 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-stretch md:gap-6 lg:gap-10">
-        {/* Text block — rail + number, title, copy. The rail spans the FULL
-            height of this row (matching the image), and the text content is
-            vertically centered within that full height, not the rail's own
-            content height. */}
-        <div className="flex gap-3 sm:gap-4 md:gap-5 md:h-full">
-          <ProgressRail progress={progress} />
+      {/* Rail + content. The rail stretches to the full height of the step on
+          every screen: beside the copy and the image on desktop, and beside
+          the stacked copy-then-image block on phones. */}
+      <div className="flex w-full gap-3 sm:gap-4 md:gap-5">
+        <ProgressRail progress={progress} />
+
+        <div className="flex w-full min-w-0 flex-col gap-4 sm:gap-5 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-stretch md:gap-6 lg:gap-10">
+          {/* Number, title, copy — above the image on phones, beside it from md up */}
           <div className="flex flex-col justify-center">
-            <p className="font-metal-mania text-outline text-4xl leading-none sm:text-5xl md:text-6xl">
+            <p className="font-metal-mania text-outline text-5xl leading-none md:text-6xl">
               {feature.label}
             </p>
-            <h3 className="mt-2 font-fraunces text-lg font-semibold tracking-tight sm:text-xl">
+            <h3 className="mt-2 font-fraunces text-xl font-semibold tracking-tight">
               {feature.title}
             </h3>
-            <p className="mt-2 max-w-sm text-xs leading-relaxed text-text-secondary sm:text-sm">
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-text-secondary">
               {feature.description}
             </p>
           </div>
-        </div>
 
-        {/* Story image — fixed 7:5 frame. On desktop it defines the row's
-            height; the text column (including the rail) stretches to match. */}
-        <div className="relative aspect-[7/5] w-full max-h-52 overflow-hidden rounded-md sm:max-h-64 md:max-h-none">
-          <Image
-            src={feature.image}
-            alt={feature.imageAlt}
-            fill
-            sizes="(min-width: 768px) 55vw, 100vw"
-            className="object-cover"
-          />
+          {/* Story image — 7:5 frame, inset to the text column on phones. From
+              md up it defines the row height and the rail stretches to match. */}
+          <div className="relative aspect-[7/5] w-full max-h-40 overflow-hidden rounded-md sm:max-h-64 md:max-h-none">
+            <Image
+              src={feature.image}
+              alt={feature.imageAlt}
+              fill
+              sizes="(min-width: 768px) 55vw, 100vw"
+              className="object-cover"
+            />
+          </div>
         </div>
       </div>
     </div>
@@ -222,25 +265,21 @@ function PinnedJourney() {
       <div className="noise-overlay absolute inset-0" aria-hidden="true" />
 
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
-        <Container className="flex flex-1 flex-col justify-center px-8 py-10 sm:px-12 sm:py-14 lg:px-16">
-          <motion.header
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.6, ease: EASE }}
-            className="shrink-0"
-          >
-            <h2 className="font-fraunces text-2xl font-bold tracking-tight sm:text-3xl">
-              Let&rsquo;s take you on a journey
-            </h2>
-            <p className="mt-2 max-w-2xl text-xs leading-relaxed text-text-secondary sm:text-sm">
-              From a leaking pipe to a power cut, home emergencies never pick a
-              good time. Follow one such day — and see how Help turns it around
-              in four small steps.
-            </p>
-          </motion.header>
+        <Container className="flex flex-1 flex-col justify-center px-8 pt-10 pb-6 sm:px-12 sm:py-14 lg:px-16">
+          {/* On phones the heading sits on its own full-bleed white band; from
+              md up it floats directly on the greige canvas. */}
+          <HeaderBand pull="-mt-10 pt-10 sm:-mt-14 sm:pt-14 md:mt-0 md:pt-0">
+            <motion.header
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.6, ease: EASE }}
+            >
+              <JourneyHeader />
+            </motion.header>
+          </HeaderBand>
 
-          <div className="relative mt-12 min-h-0 flex-1 sm:mt-16">
+          <div className="relative mt-8 min-h-0 flex-1 sm:mt-16">
             {FEATURES.map((feature, index) => (
               <FeaturePanel
                 key={feature.label}
@@ -262,16 +301,11 @@ function StaticJourney() {
     <section className="relative bg-journey" aria-label="How Help works, step by step">
       <div className="noise-overlay absolute inset-0" aria-hidden="true" />
       <Container className="relative px-8 py-16 sm:px-12 sm:py-24 lg:px-16">
-        <h2 className="font-fraunces text-2xl font-bold tracking-tight sm:text-3xl">
-          Let&rsquo;s take you on a journey
-        </h2>
-        <p className="mt-2 max-w-2xl text-xs leading-relaxed text-text-secondary sm:text-sm">
-          From a leaking pipe to a power cut, home emergencies never pick a
-          good time. Follow one such day — and see how Help turns it around in
-          four small steps.
-        </p>
+        <HeaderBand pull="-mt-16 pt-16 sm:-mt-24 sm:pt-24 md:mt-0 md:pt-0">
+          <JourneyHeader />
+        </HeaderBand>
 
-        <div className="mt-12 space-y-14 sm:mt-16 sm:space-y-20">
+        <div className="mt-8 space-y-14 sm:mt-16 sm:space-y-20">
           {FEATURES.map((feature) => (
             <FeatureContent key={feature.label} feature={feature} />
           ))}

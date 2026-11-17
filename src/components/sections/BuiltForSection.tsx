@@ -27,10 +27,14 @@ import { cn } from "@/lib/utils";
  */
 
 const EASE = cubicBezier(0.22, 1, 0.36, 1);
+/** Identity easing — for scroll-scrubbed values, so opacity tracks scroll 1:1. */
+const LINEAR = (t: number) => t;
 const STEP_COUNT = 4;
 /** Portion of a step's scroll slice spent crossfading. Shared by both the
- *  timeline cards and the phone frames so they stay in lockstep. */
-const FADE = 0.08;
+ *  timeline cards and the phone frames so they stay in lockstep. Wide enough
+ *  that the morph takes up roughly half the scroll distance between two
+ *  adjacent cards — clearly visible, not a snap. */
+const FADE = 0.12;
 
 interface BuiltForStep {
   title: string;
@@ -83,6 +87,11 @@ const ITALIC_WORDS = ["Connection", "Convenience", "Soft- life"];
  * so the phone morphs uniformly from one image to the next with no blank
  * dip in between. Both the timeline card highlight and the phone frame use
  * this exact function so they can never drift out of sync.
+ *
+ * The ease is deliberately LINEAR, not the section's ease-out EASE: this
+ * value is scrubbed by scroll position, not time, so opacity must track
+ * scroll 1:1 for the morph to feel evenly paced with the scrollbar. An
+ * ease-out curve front-loads the change and makes it read as a snap.
  */
 function useStepOpacity(progress: MotionValue<number>, index: number) {
   const slice = 1 / STEP_COUNT;
@@ -99,7 +108,7 @@ function useStepOpacity(progress: MotionValue<number>, index: number) {
         ? [start - FADE, start, 1]
         : [start - FADE, start, end - FADE, end],
     isFirst ? [1, 1, 0] : isLast ? [0, 1, 1] : [0, 1, 1, 0],
-    { ease: EASE }
+    { ease: LINEAR }
   );
 }
 

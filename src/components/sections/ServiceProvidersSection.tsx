@@ -19,49 +19,47 @@ import { cn } from "@/lib/utils";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
+// Warm palette placeholder colours that complement the section's greige background
+const PLACEHOLDER_COLORS = [
+  "c8b89a/5c4a32", // warm tan → dark brown text
+  "b5a898/4a3828", // muted greige → deep brown text
+  "a89880/3d2e1f", // deeper greige → dark text
+  "c4b4a0/5a4030", // sand → warm brown text
+  "bfaa94/4e3a28", // parchment → brown text
+];
+
 interface ServiceProvider {
   id: string;
   name: string;
-  role: string;
-  image: string;
-  imageAlt: string;
+  /** placehold.co colour pair "bg/text" */
+  placeholderColor: string;
 }
 
 const PROVIDERS: ServiceProvider[] = [
   {
     id: "carpenter",
     name: "Baba Carpenter",
-    role: "Carpentry & Woodwork",
-    image: "/images/provider-1.jpg",
-    imageAlt: "A skilled African carpenter smiling in his woodworking workshop",
+    placeholderColor: PLACEHOLDER_COLORS[0],
   },
   {
     id: "barber",
     name: "Emeka the Barber",
-    role: "Barbering & Grooming",
-    image: "/images/provider-2.jpg",
-    imageAlt: "A professional barber carefully trimming a client's hair with clippers",
+    placeholderColor: PLACEHOLDER_COLORS[1],
   },
   {
     id: "makeup",
     name: "Tope's Makeup Gallery",
-    role: "Beauty & Hair Styling",
-    image: "/images/provider-3.jpg",
-    imageAlt: "A client consulting with her stylist in a salon while getting her hair styled",
+    placeholderColor: PLACEHOLDER_COLORS[2],
   },
   {
     id: "cleaning",
     name: "Mama Shade Cleaning",
-    role: "Deep Cleaning & Maintenance",
-    image: "/images/provider-4.jpg",
-    imageAlt: "A professional cleaner in protective gear cleaning windows and blinds",
+    placeholderColor: PLACEHOLDER_COLORS[3],
   },
   {
     id: "plumber",
     name: "Chinedu the Plumber",
-    role: "Plumbing & Repairs",
-    image: "/images/provider-5.jpg",
-    imageAlt: "A certified Help plumber in purple uniform arriving at a client's door with tools",
+    placeholderColor: PLACEHOLDER_COLORS[4],
   },
 ];
 
@@ -104,12 +102,13 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
   const scrollByAmount = (direction: "left" | "right") => {
     const el = scrollRef.current;
     if (!el) return;
-    const cardWidth = 340;
+    // Scroll one card width + gap
+    const cardWidth = 350 + 24;
     const amount = direction === "left" ? -cardWidth : cardWidth;
     el.scrollBy({ left: amount, behavior: "smooth" });
   };
 
-  /* Drag to scroll */
+  /* Drag-to-scroll */
   const handleMouseDown = (e: React.MouseEvent) => {
     const el = scrollRef.current;
     if (!el) return;
@@ -128,24 +127,23 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
     el.scrollLeft = scrollLeftState - walk;
   };
 
-  const handleMouseUpOrLeave = () => {
-    setIsDragging(false);
-  };
+  const handleMouseUpOrLeave = () => setIsDragging(false);
 
   return (
     <section
       ref={sectionRef}
       className={cn(
-        "relative overflow-hidden bg-providers py-16 sm:py-20 lg:py-24",
+        "relative overflow-hidden py-16 sm:py-20 lg:py-24",
         className
       )}
+      style={{ backgroundColor: "#ded8cb6b" }}
       aria-label="Professional Service Providers"
     >
       {/* Multitone noise overlay matching Figma settings (Size 1.1, Density 46%, Opacity 39%) */}
       <div className="noise-overlay-providers absolute inset-0 pointer-events-none" aria-hidden="true" />
 
+      {/* ── Header ─────────────────────────────────────────────── */}
       <Container className="relative">
-        {/* Header row: Title + Copy + Scroll Controls */}
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -153,17 +151,17 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
             transition={{ duration: 0.6, ease: EASE }}
             className="max-w-2xl"
           >
-            <h2 className="font-fraunces text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl">
+            <h2 className="font-fraunces text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
               All your professional Service Providers in one place
             </h2>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-text-secondary sm:text-base">
-              Connect with trusted, background-checked artisans and service specialists near you.
-              From carpentry and plumbing to barbering and beauty, get quality work delivered at transparent rates.
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+              Lorem ipsum dolor sit amet consectetur. Vitae arcu quis mauris sapien leo placerat
+              pellentesque. Pellentesque malesuada id euismod vel sem duis morbi quam.
             </p>
           </motion.div>
 
-          {/* Carousel Arrows */}
-          <div className="hidden items-center gap-3 md:flex">
+          {/* Arrow controls — desktop only */}
+          <div className="hidden items-center gap-3 md:flex shrink-0">
             <button
               type="button"
               onClick={() => scrollByAmount("left")}
@@ -171,12 +169,12 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
               className={cn(
                 "flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-200",
                 canScrollLeft
-                  ? "border-border-strong bg-white/80 text-foreground shadow-sm hover:bg-white hover:scale-105 active:scale-95"
-                  : "cursor-not-allowed border-border/60 bg-white/30 text-muted opacity-40"
+                  ? "border-border bg-white/80 text-foreground shadow-sm hover:bg-white hover:scale-105 active:scale-95"
+                  : "cursor-not-allowed border-border/40 bg-white/20 text-muted opacity-40"
               )}
-              aria-label="Scroll left"
+              aria-label="Scroll providers left"
             >
-              <HugeiconsIcon icon={ArrowLeft01Icon} size={20} />
+              <HugeiconsIcon icon={ArrowLeft01Icon} size={18} />
             </button>
             <button
               type="button"
@@ -185,19 +183,25 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
               className={cn(
                 "flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-200",
                 canScrollRight
-                  ? "border-border-strong bg-white/80 text-foreground shadow-sm hover:bg-white hover:scale-105 active:scale-95"
-                  : "cursor-not-allowed border-border/60 bg-white/30 text-muted opacity-40"
+                  ? "border-border bg-white/80 text-foreground shadow-sm hover:bg-white hover:scale-105 active:scale-95"
+                  : "cursor-not-allowed border-border/40 bg-white/20 text-muted opacity-40"
               )}
-              aria-label="Scroll right"
+              aria-label="Scroll providers right"
             >
-              <HugeiconsIcon icon={ArrowRight01Icon} size={20} />
+              <HugeiconsIcon icon={ArrowRight01Icon} size={18} />
             </button>
           </div>
         </div>
       </Container>
 
-      {/* Horizontal Carousel Scroller without visible scrollbar */}
-      <div className="relative mt-10 sm:mt-12 lg:mt-14">
+      {/* ── Scroll Rail ─────────────────────────────────────────── */}
+      {/*
+        The first card's left edge aligns with the Container's left content edge.
+        Container uses: mx-auto max-w-screen-xl px-4 sm:px-6 lg:px-8
+        So padding = max(1rem, (100vw - 1280px) / 2 + 2rem) for lg+
+        Cards bleed off the right edge naturally.
+      */}
+      <div className="relative mt-10 sm:mt-12">
         <div
           ref={scrollRef}
           onMouseDown={handleMouseDown}
@@ -205,44 +209,47 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
           onMouseUp={handleMouseUpOrLeave}
           onMouseLeave={handleMouseUpOrLeave}
           className={cn(
-            "no-scrollbar flex w-full overflow-x-auto scroll-smooth",
+            "no-scrollbar flex w-full overflow-x-auto",
             isDragging ? "cursor-grabbing select-none" : "cursor-grab"
           )}
           style={{
-            /* Align the first card with Container's left boundary:
-               mx-auto max-w-6xl with px-4 sm:px-6 lg:px-8 */
-            paddingLeft: "max(1rem, calc((100vw - 72rem) / 2 + 1rem))",
-            paddingRight: "max(1rem, calc((100vw - 72rem) / 2 + 1rem))",
+            paddingLeft: "max(1rem, calc((100vw - 1280px) / 2 + 2rem))",
+            paddingRight: "max(1rem, calc((100vw - 1280px) / 2 + 2rem))",
           }}
         >
-          <div className="flex gap-4 sm:gap-5 lg:gap-6 pb-2">
+          <div className="flex gap-3.5 sm:gap-5 pb-2">
             {PROVIDERS.map((provider, index) => (
               <motion.div
                 key={provider.id}
-                initial={{ opacity: 0, y: 30 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-                transition={{ duration: 0.5, ease: EASE, delay: index * 0.08 }}
-                className="group relative aspect-[4/5] w-[260px] shrink-0 overflow-hidden rounded-[20px] bg-secondary sm:w-[300px] md:w-[330px] lg:w-[350px] shadow-sm hover:shadow-md transition-shadow"
+                initial={{ opacity: 0, y: 32 }}
+                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
+                transition={{ duration: 0.55, ease: EASE, delay: index * 0.09 }}
+                className={cn(
+                  "group relative shrink-0 overflow-hidden rounded-2xl shadow-sm",
+                  "w-[220px] sm:w-[280px] md:w-[310px] lg:w-[345px]",
+                  "aspect-[4/5]"
+                )}
               >
-                {/* Photo */}
+                {/* Placeholder image */}
                 <Image
-                  src={provider.image}
-                  alt={provider.imageAlt}
+                  src={`https://placehold.co/345x431/${provider.placeholderColor}?text=`}
+                  alt={provider.name}
                   fill
-                  sizes="(min-width: 1024px) 350px, (min-width: 768px) 330px, 280px"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+                  sizes="(min-width: 1024px) 345px, (min-width: 768px) 310px, (min-width: 640px) 280px, 220px"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                   draggable={false}
+                  unoptimized
                 />
 
-                {/* Subtle vignette at the bottom for badge legibility */}
+                {/* Bottom vignette for badge legibility */}
                 <div
-                  className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-black/50 via-black/20 to-transparent pointer-events-none"
+                  className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/55 via-black/20 to-transparent pointer-events-none"
                   aria-hidden="true"
                 />
 
-                {/* Frosted Pill Badge */}
-                <div className="absolute bottom-4 left-4 z-10 flex items-center rounded-full border border-white/20 bg-black/45 px-3.5 py-1.5 backdrop-blur-md shadow-sm sm:bottom-5 sm:left-5">
-                  <span className="text-xs font-medium text-white sm:text-sm tracking-wide">
+                {/* Frosted pill badge */}
+                <div className="absolute bottom-4 left-4 z-10 flex items-center rounded-full border border-white/25 bg-black/50 px-4 py-1.5 backdrop-blur-md shadow-sm sm:bottom-5 sm:left-5">
+                  <span className="text-[11px] font-medium text-white sm:text-xs tracking-wide whitespace-nowrap">
                     {provider.name}
                   </span>
                 </div>

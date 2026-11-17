@@ -3,55 +3,59 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useInView } from "framer-motion";
+import { Container } from "@/components/layout/Container";
 
 /**
- * Purple App Showcase — a full-width visual hero showing the Help app
- * on a deep purple background with a decorative African pattern.
- * The phone mockup is centered and overflows the section bottom slightly.
+ * Purple App Showcase — a centered visual showcase showing the Help app
+ * framed within a purple patterned card with generous padding around it,
+ * scaled to fit comfortably within the viewport.
  */
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
 export function AppShowcaseSection() {
   const ref = useRef<HTMLElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const isInView = useInView(ref, { once: true, amount: 0.2 });
 
   return (
     <section
       ref={ref}
-      className="relative overflow-hidden"
+      className="flex min-h-[70vh] items-center justify-center py-8 sm:py-12 md:py-16"
       aria-label="Help App showcase"
     >
-      {/* Purple background with baked-in pattern */}
-      <div className="relative flex min-h-[420px] items-end justify-center sm:min-h-[500px] lg:min-h-[600px]">
-        {/* Background image — the purple.png already has the decorative pattern */}
-        <Image
-          src="/images/purple.png"
-          alt=""
-          fill
-          sizes="100vw"
-          className="object-cover"
-          priority
-          aria-hidden="true"
-        />
-
-        {/* Phone mockup — centered, overflowing bottom */}
-        <motion.div
-          initial={{ opacity: 0, y: 60 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 60 }}
-          transition={{ duration: 0.7, ease: EASE, delay: 0.1 }}
-          className="relative z-10 w-[260px] translate-y-8 sm:w-[300px] sm:translate-y-12 lg:w-[340px] lg:translate-y-16"
-        >
+      <Container className="flex items-center justify-center">
+        {/* Purple card container with rounded corners and overflow hidden */}
+        <div className="relative flex min-h-[300px] w-full max-w-[880px] items-end justify-center overflow-hidden rounded-2xl sm:aspect-[1140/672] sm:min-h-0 sm:rounded-3xl lg:rounded-[32px]">
+          {/* Background pattern image */}
           <Image
-            src="/images/iMockup - iPhone 13.png"
-            alt="Help App home screen showing artisan categories, trending products, and service bookings"
-            width={422}
-            height={605}
-            className="h-auto w-full drop-shadow-2xl"
+            src="/images/purple.png"
+            alt=""
+            fill
+            sizes="(min-width: 1024px) 880px, 90vw"
+            className="object-cover"
             priority
+            aria-hidden="true"
           />
-        </motion.div>
-      </div>
+
+          {/* Centered phone mockup — scaled to fit proportionally */}
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
+            transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
+            className="relative z-10 w-[55%] max-w-[190px] translate-y-2 sm:w-[40%] sm:max-w-[230px] sm:translate-y-3 md:w-[34%] md:max-w-[260px] md:translate-y-4"
+          >
+            <Image
+              src="/images/iMockup - iPhone 13.png"
+              alt="Help App home screen showing artisan categories, trending products, and service bookings"
+              width={422}
+              height={605}
+              className="h-auto w-full drop-shadow-2xl"
+              priority
+            />
+          </motion.div>
+        </div>
+      </Container>
     </section>
   );
 }
+

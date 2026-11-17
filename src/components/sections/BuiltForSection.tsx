@@ -89,14 +89,14 @@ function SectionHeader({ className }: { className?: string }) {
     >
       {/* Left — title + italic words */}
       <div>
-        <h2 className="font-fraunces text-4xl font-bold tracking-tight sm:text-5xl">
+        <h2 className="font-fraunces text-3xl font-bold tracking-tight sm:text-4xl">
           Built For
         </h2>
-        <div className="mt-4 space-y-1">
+        <div className="mt-3 space-y-1">
           {ITALIC_WORDS.map((word) => (
             <p
               key={word}
-              className="font-serif text-xl italic text-text-secondary sm:text-2xl"
+              className="font-serif text-lg italic text-text-secondary sm:text-xl"
             >
               {word}
             </p>
@@ -105,7 +105,7 @@ function SectionHeader({ className }: { className?: string }) {
       </div>
 
       {/* Right — description paragraph */}
-      <p className="max-w-lg self-start text-base leading-relaxed text-text-secondary md:text-center md:text-lg">
+      <p className="max-w-lg self-start text-sm leading-relaxed text-text-secondary md:text-center">
         Help App is built on four principles: partnership, seamless connection,
         user autonomy, and safety and trust. We make it easy for people to find
         and reach the services, products they need, without confusion or
@@ -117,7 +117,11 @@ function SectionHeader({ className }: { className?: string }) {
 
 /* ─── Desktop: scroll-pinned timeline ──────────────────────────── */
 
-/** A single timeline step with dot, line, title, and description. */
+/**
+ * A single timeline step with dot, line, title, and description.
+ * The dot is always purple; only the surrounding card gains a visible
+ * border/shadow "card appearance" once the step becomes active.
+ */
 function TimelineStep({
   step,
   index,
@@ -128,40 +132,32 @@ function TimelineStep({
   isActive: boolean;
 }) {
   return (
-    <div className="relative flex gap-6">
+    <div className="relative flex gap-4">
       {/* Dot + vertical line */}
       <div className="flex flex-col items-center">
-        <div
-          className={cn(
-            "h-3.5 w-3.5 shrink-0 rounded-full border-2 transition-colors duration-500",
-            isActive
-              ? `${step.dotColor} border-transparent`
-              : "border-muted bg-transparent"
-          )}
-        />
+        <div className="h-2.5 w-2.5 shrink-0 rounded-full bg-purple-600" />
         {index < STEP_COUNT - 1 && (
-          <div className="mt-1 w-px flex-1 bg-border-strong/40" />
+          <div className="mt-1 w-px flex-1 bg-purple-200" />
         )}
       </div>
 
-      {/* Content */}
-      <div className={cn("pb-10", index === STEP_COUNT - 1 && "pb-0")}>
-        <h3
+      {/* Card content */}
+      <div className={cn("flex-1", index === STEP_COUNT - 1 ? "pb-0" : "pb-4")}>
+        <div
           className={cn(
-            "text-lg font-bold tracking-tight transition-colors duration-500",
-            isActive ? "text-foreground" : "text-muted"
+            "rounded-xl border px-4 py-3 transition-all duration-500",
+            isActive
+              ? "border-border-strong/10 bg-white shadow-sm"
+              : "border-transparent bg-transparent shadow-none"
           )}
         >
-          {step.title}
-        </h3>
-        <p
-          className={cn(
-            "mt-2 max-w-sm text-sm leading-relaxed transition-colors duration-500",
-            isActive ? "text-text-secondary" : "text-muted/60"
-          )}
-        >
-          {step.description}
-        </p>
+          <h3 className="text-base font-bold tracking-tight text-foreground">
+            {step.title}
+          </h3>
+          <p className="mt-1 max-w-sm text-xs leading-relaxed text-text-secondary/70">
+            {step.description}
+          </p>
+        </div>
       </div>
     </div>
   );
@@ -182,11 +178,11 @@ function PinnedBuiltFor() {
       aria-label="Built For — four steps to get help"
     >
       <div className="sticky top-0 h-svh overflow-hidden">
-        <Container className="flex h-full flex-col justify-center py-12">
+        <Container className="flex h-full flex-col justify-center py-10">
           <SectionHeader />
 
           {/* Steps + Phone grid */}
-          <div className="mt-10 grid flex-1 grid-cols-[minmax(0,5fr)_minmax(0,5fr)] items-center gap-10 lg:mt-14 lg:gap-16">
+          <div className="mt-8 grid flex-1 grid-cols-[minmax(0,5fr)_minmax(0,5fr)] items-center gap-10 lg:mt-10 lg:gap-16">
             {/* Left — timeline */}
             <TimelineColumn progress={scrollYProgress} />
 
@@ -324,7 +320,7 @@ function PhoneFrame({
     <motion.div
       style={{ opacity }}
       className={cn(
-        "w-full max-w-[340px] lg:max-w-[380px]",
+        "w-full max-w-[260px] lg:max-w-[300px]",
         index === 0 ? "relative" : "absolute inset-0 m-auto"
       )}
     >

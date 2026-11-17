@@ -121,26 +121,27 @@ function FeatureContent({
   progress?: MotionValue<number>;
 }) {
   return (
-    <div className="flex h-full gap-3 sm:gap-5 md:gap-6 lg:gap-10">
-      {/* Progress rail — runs down the left edge of the card */}
-      <ProgressRail progress={progress} />
-
-      <div className="grid min-h-0 flex-1 content-center grid-cols-1 gap-4 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-8 lg:gap-14">
-        {/* Text — number, title, copy */}
-        <div>
-          <p className="font-metal-mania text-outline text-5xl leading-none sm:text-6xl md:text-7xl">
-            {feature.label}
-          </p>
-          <h3 className="mt-4 font-fraunces text-2xl font-semibold tracking-tight sm:text-3xl">
-            {feature.title}
-          </h3>
-          <p className="mt-3 max-w-sm text-sm leading-relaxed text-text-secondary sm:text-base">
-            {feature.description}
-          </p>
+    <div className="flex h-full items-center">
+      <div className="grid w-full grid-cols-1 gap-4 sm:gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-8 lg:gap-14">
+        {/* Text block — rail + number, title, copy. The rail spans just this block. */}
+        <div className="flex gap-3 sm:gap-5 md:gap-6">
+          <ProgressRail progress={progress} />
+          <div>
+            <p className="font-metal-mania text-outline text-5xl leading-none sm:text-6xl md:text-7xl">
+              {feature.label}
+            </p>
+            <h3 className="mt-4 font-fraunces text-2xl font-semibold tracking-tight sm:text-3xl">
+              {feature.title}
+            </h3>
+            <p className="mt-3 max-w-sm text-sm leading-relaxed text-text-secondary sm:text-base">
+              {feature.description}
+            </p>
+          </div>
         </div>
 
-        {/* Story image — full width under the text on mobile, right column on desktop */}
-        <div className="relative h-48 w-full overflow-hidden rounded-md sm:h-60 md:h-full">
+        {/* Story image — full width under the text on mobile; on desktop it
+            stretches to exactly the text block's height, top-aligned. */}
+        <div className="relative h-48 w-full overflow-hidden rounded-md sm:h-60 md:h-auto md:min-h-0 md:self-stretch">
           <Image
             src={feature.image}
             alt={feature.imageAlt}
@@ -170,6 +171,7 @@ function FeaturePanel({
   const isFirst = index === 0;
   const isLast = index === STEP_COUNT - 1;
 
+  // Content swaps in place — no positional movement, only a crossfade.
   const opacity = useTransform(
     progress,
     isFirst
@@ -181,20 +183,9 @@ function FeaturePanel({
     { ease: EASE }
   );
 
-  const y = useTransform(
-    progress,
-    isFirst
-      ? [0, end - FADE, end]
-      : isLast
-        ? [start, start + FADE, 1]
-        : [start, start + FADE, end - FADE, end],
-    isFirst ? [0, 0, -48] : isLast ? [48, 0, 0] : [48, 0, 0, -48],
-    { ease: EASE }
-  );
-
   return (
     <motion.div
-      style={{ opacity, y }}
+      style={{ opacity }}
       className="pointer-events-none absolute inset-0"
     >
       <FeatureContent feature={feature} progress={progress} />

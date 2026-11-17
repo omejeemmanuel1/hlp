@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useRef } from "react";
 import Image from "next/image";
 import {
   cubicBezier,
@@ -127,7 +127,7 @@ function SectionHeader({ className }: { className?: string }) {
           {ITALIC_WORDS.map((word) => (
             <p
               key={word}
-              className="font-fraunces text-base italic text-text-secondary sm:text-lg"
+              className="font-fraunces text-base italic font-extralight text-black sm:text-lg"
             >
               {word}
             </p>
@@ -136,7 +136,7 @@ function SectionHeader({ className }: { className?: string }) {
       </div>
 
       {/* Right — description paragraph */}
-      <p className="max-w-md self-start text-xs leading-relaxed text-text-secondary sm:text-sm">
+      <p className="max-w-md font-lato self-start text-center font-semibold text-xs leading-relaxed text-[#545454] sm:text-sm">
         Help App is built on four principles: partnership, seamless connection,
         user autonomy, and safety and trust. We make it easy for people to find
         and reach the services, products they need, without confusion or
@@ -148,47 +148,55 @@ function SectionHeader({ className }: { className?: string }) {
 
 /* ─── Desktop: scroll-pinned timeline ──────────────────────────── */
 
-/** A single timeline step with dot, line, title, and description. The dot
- *  is always purple; the card border/shadow fades in using `activeAmount`,
- *  the same continuous value driving the phone crossfade opposite it. */
+/** A single timeline step: purple dot on the shared rail, then a white step
+ *  card. Only the active card carries the hairline border and soft shadow —
+ *  every card keeps its white surface and full-strength text, exactly as the
+ *  design's "current step" state shows. */
 function TimelineStep({
   step,
+  progress,
   index,
-  activeAmount,
 }: {
   step: BuiltForStep;
   index: number;
-  activeAmount: number;
+  progress: MotionValue<number>;
 }) {
+  const activeAmount = useStepOpacity(progress, index);
+  const borderColor = useTransform(
+    activeAmount,
+    (v) => `rgba(0, 0, 0, ${0.075 * v})`
+  );
+  const boxShadow = useTransform(
+    activeAmount,
+    (v) =>
+      `0 1px 2px rgba(0, 0, 0, ${0.05 * v}), 0 8px 20px -8px rgba(0, 0, 0, ${
+        0.1 * v
+      })`
+  );
+
   return (
-    <div className="relative flex gap-4">
-      {/* Dot + vertical line */}
-      <div className="flex flex-col items-center">
-        <div className="h-2.5 w-2.5 shrink-0 rounded-full bg-purple-600" />
-        {index < STEP_COUNT - 1 && (
-          <div className="mt-1 w-px flex-1 bg-purple-200" />
-        )}
+    <li className="flex gap-5">
+      {/* Dot — sits at the top of the card, centred on the rail */}
+      <div className="flex w-[18px] shrink-0 justify-center">
+        <span
+          aria-hidden="true"
+          className="mt-1 block size-[18px] rounded-full bg-brand-purple"
+        />
       </div>
 
-      {/* Card content */}
-      <div className={cn("flex-1", index === STEP_COUNT - 1 ? "pb-0" : "pb-3")}>
-        <div
-          className="rounded-xl border px-4 py-1"
-          style={{
-            borderColor: `rgba(0,0,0,${0.08 * activeAmount})`,
-            backgroundColor: `rgba(255,255,255,${activeAmount})`,
-            boxShadow: `0 1px 3px rgba(0,0,0,${0.06 * activeAmount})`,
-          }}
-        >
-          <h3 className="text-base font-bold tracking-tight text-foreground">
-            {step.title}
-          </h3>
-          <p className="mt-1 max-w-sm text-xs leading-relaxed text-text-secondary/70">
-            {step.description}
-          </p>
-        </div>
-      </div>
-    </div>
+      {/* Card */}
+      <motion.div
+        style={{ borderColor, boxShadow }}
+        className="flex-1 rounded-[12px] border bg-white px-6 py-4 [@media(min-height:900px)]:py-5"
+      >
+        <h3 className="font-lato text-[19px] font-bold leading-[1.2] tracking-tight text-foreground lg:text-[21px]">
+          {step.title}
+        </h3>
+        <p className="mt-1.5 font-lato text-sm leading-[1.5] text-muted">
+          {step.description}
+        </p>
+      </motion.div>
+    </li>
   );
 }
 
@@ -206,12 +214,12 @@ function PinnedBuiltFor() {
       className="relative hidden h-[300vh] md:block"
       aria-label="Built For — four steps to get help"
     >
-      <div className="sticky top-0 z-10 flex min-h-screen flex-col justify-center bg-background py-8 sm:py-10">
+      <div className="sticky top-0 z-10 flex min-h-screen flex-col justify-center bg-canvas py-5 [@media(min-height:900px)]:py-8">
         <Container className="my-auto flex flex-col px-8 sm:px-12 lg:px-16">
           <SectionHeader />
 
           {/* Steps + Phone grid */}
-          <div className="mt-6 grid flex-1 grid-cols-[minmax(0,5fr)_minmax(0,5fr)] items-center gap-8 lg:mt-8 lg:gap-12">
+          <div className="mt-3 grid flex-1 grid-cols-[minmax(0,5fr)_minmax(0,5fr)] items-center gap-8 [@media(min-height:900px)]:mt-6 lg:gap-12">
             {/* Left — timeline */}
             <TimelineColumn progress={scrollYProgress} />
 
@@ -224,38 +232,22 @@ function PinnedBuiltFor() {
   );
 }
 
-/** The left column of timeline steps — each step's highlight is driven by
- *  the same windowed opacity function used by the phone frames. */
+/** The left column of timeline steps — one continuous rail runs behind the
+ *  four dots, and each step's highlight is driven by the same windowed
+ *  opacity function used by the phone frames. */
 function TimelineColumn({ progress }: { progress: MotionValue<number> }) {
   return (
-    <div className="flex flex-col">
+    <ol className="relative flex flex-col gap-4 [@media(min-height:900px)]:gap-8">
+      {/* Continuous rail — from the first dot to the bottom of the last card */}
+      <span
+        aria-hidden="true"
+        className="absolute bottom-0 left-[7px] top-[13px] w-1 rounded-full bg-timeline-rail"
+      />
       {STEPS.map((step, i) => (
-        <TimelineStepAnimated key={step.title} step={step} index={i} progress={progress} />
+        <TimelineStep key={step.title} step={step} index={i} progress={progress} />
       ))}
-    </div>
+    </ol>
   );
-}
-
-/** Reads the shared step-opacity MotionValue into React state so the card
- *  can re-render with it as an inline style. */
-function TimelineStepAnimated({
-  step,
-  index,
-  progress,
-}: {
-  step: BuiltForStep;
-  index: number;
-  progress: MotionValue<number>;
-}) {
-  const opacity = useStepOpacity(progress, index);
-  const [amount, setAmount] = useState(index === 0 ? 1 : 0);
-
-  useEffect(() => {
-    const unsubscribe = opacity.on("change", (v) => setAmount(v));
-    return unsubscribe;
-  }, [opacity]);
-
-  return <TimelineStep step={step} index={index} activeAmount={amount} />;
 }
 
 /** Right column — stacked phone frames that crossfade based on scroll. */
@@ -305,7 +297,10 @@ function PhoneFrame({
 
 function MobileBuiltFor() {
   return (
-    <section className="md:hidden" aria-label="Built For — four steps to get help">
+    <section
+      className="bg-canvas md:hidden"
+      aria-label="Built For — four steps to get help"
+    >
       <Container className="px-8 py-14 sm:px-12">
         <SectionHeader />
 

@@ -37,8 +37,7 @@
   --color-journey-bg: #ded8cb; /* Warm greige — journey section canvas */
   --color-canvas: #fcfcfc; /* Near-white canvas — Built For section */
 
-  /* Timeline — Built For step rail and dots */
-  --color-timeline-dot: #9c28b1;
+  /* Timeline — Built For step rail */
   --color-timeline-rail: #f5eaf7;
 
   /* Frame colors — Built For section phone outlines */
@@ -130,7 +129,6 @@
   --color-canvas: var(--color-canvas);
 
   /* Timeline */
-  --color-timeline-dot: var(--color-timeline-dot);
   --color-timeline-rail: var(--color-timeline-rail);
 
   /* Frame colors */

@@ -4,7 +4,8 @@ import { motion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
 import { QrCode } from "@/components/ui/QrCode";
 
-const HERO_VIDEO_SRC = "/videos/background.mp4";
+const HERO_VIDEO_SRC =
+  "https://pobm3obj92cwbvpd.private.blob.vercel-storage.com/background.webm?vercel-blob-delegation=eyJzdG9yZUlkIjoic3RvcmVfcG9iTTNPQmo5MmN3QnZQRCIsIm93bmVySWQiOiJ0ZWFtX3VEb3V1WTVJdWVpaDcxVEFlQXNrazdWVSIsInBhdGhuYW1lIjoiKiIsIm9wZXJhdGlvbnMiOlsiZ2V0IiwiaGVhZCJdLCJ2YWxpZFVudGlsIjoxNzk0OTc3NTMyMTg4LCJpYXQiOjE3OTQ5MzQzMzc5ODl9.on5ZSOMS62tBErG9f9F69i2znTjbiMu3XdhJU4JYbds&vercel-blob-signature=S2o4cRObsg2l18i5IUNh4IBtE2Wgd71VPwzyK2E2OuQ";
 const HERO_POSTER_SRC = "/videos/background-poster.jpg";
 
 /**

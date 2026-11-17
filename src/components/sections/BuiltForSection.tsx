@@ -17,13 +17,8 @@ import { cn } from "@/lib/utils";
 /**
  * "Built For" section — scroll-driven interactive showcase of the Help app's
  * four key steps. Desktop: pinned phone frame changes color as the user scrolls
- * through the timeline. Mobile: stacked cards with visible colored frames beneath.
- *
- * The card highlight (left column) and the phone crossfade (right column) are
- * both driven from the exact same per-step windowed opacity function, so they
- * are mathematically locked to the same scroll position — no drift between
- * "when a card lights up" and "when its phone appears", including on the
- * last step.
+ * through the timeline. Mobile: a pinned card stack — each card sticks in place
+ * while the next card slides up and covers it, continuing down the stack.
  */
 
 const EASE = cubicBezier(0.22, 1, 0.36, 1);
@@ -67,14 +62,6 @@ const STEPS: BuiltForStep[] = [
       "Whether you are booking a service or ordering a product, you get it fast. Providers arrive on time, and riders bring your order straight to your door without delay",
     frameImage: "/images/light_Blue_Frame.png",
   },
-];
-
-/** Tailwind bg classes for the mobile stacked-card backgrounds, by index. */
-const MOBILE_CARD_BG = [
-  "bg-frame-blue",
-  "bg-frame-green",
-  "bg-frame-yellow",
-  "bg-frame-lightblue",
 ];
 
 const ITALIC_WORDS = ["Connection", "Convenience", "Soft- life"];
@@ -296,10 +283,7 @@ function PhoneFrame({
   const opacity = useStepOpacity(progress, index);
 
   return (
-    <motion.div
-      style={{ opacity }}
-      className="absolute inset-0"
-    >
+    <motion.div style={{ opacity }} className="absolute inset-0">
       <div className="mx-auto aspect-[570/634] h-full max-w-full overflow-hidden rounded-[24px]">
         <Image
           src={step.frameImage}
@@ -313,7 +297,15 @@ function PhoneFrame({
   );
 }
 
-/* ─── Mobile: stacked cards ──────────────────────────────────────── */
+/* ─── Mobile: pinned card stack ─────────────────────────────────────
+ * Each card is `sticky` at the same offset, stacked with an increasing
+ * z-index. As the page scrolls, the current (topmost) card stays pinned
+ * in place while the buffer space below it scrolls past; once that buffer
+ * is used up, the *next* card — later in the DOM, higher z-index — reaches
+ * its own sticky point and slides up to cover the previous one completely.
+ * The covered card gets a gentle scale-down + dim just before it's hidden,
+ * for the same layered "cards stacking" depth real card-deck effects have.
+ * ------------------------------------------------------------------ */
 
 function MobileBuiltFor() {
   return (
@@ -324,10 +316,14 @@ function MobileBuiltFor() {
       <Container className="px-8 py-14 sm:px-12">
         <SectionHeader />
 
-        {/* Steps — stacked vertically */}
-        <div className="mt-8 space-y-8">
+        <div className="relative mt-8">
           {STEPS.map((step, i) => (
-            <MobileStepCard key={step.title} step={step} index={i} />
+            <MobileStackedCard
+              key={step.title}
+              step={step}
+              index={i}
+              isLast={i === STEPS.length - 1}
+            />
           ))}
         </div>
       </Container>
@@ -335,42 +331,60 @@ function MobileBuiltFor() {
   );
 }
 
-/** Mobile step card — numbered header, text, then phone in colored card with
- *  the remaining cards peeking out beneath as a stack. */
-function MobileStepCard({
+/** One card in the mobile stack. `wrapperRef` + `useScroll` on the wrapper
+ *  gives a 0→1 progress for exactly this card's own pinned window, used to
+ *  scale/dim it down just before the next card covers it. */
+function MobileStackedCard({
   step,
   index,
+  isLast,
 }: {
   step: BuiltForStep;
   index: number;
+  isLast: boolean;
 }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: wrapperRef,
+    // Progress 0 at the moment this card reaches its sticky position,
+    // 1 once it's about to be fully covered by the next card.
+    offset: ["start start", "end start"],
+  });
 
-  /* The remaining cards after this one, to show as the stack beneath */
-  const remainingBgs = MOBILE_CARD_BG.slice(index + 1);
+  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
+  const opacity = useTransform(scrollYProgress, [0, 0.8, 1], [1, 1, 0.5]);
+  const translateY = useTransform(scrollYProgress, [0, 1], [0, -8]);
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 32 }}
-      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
-      transition={{ duration: 0.6, ease: EASE }}
+    <div
+      ref={wrapperRef}
+      className="sticky top-20"
+      style={{
+        zIndex: index + 1,
+        // Extra scroll room beneath each card (except the last) so it has
+        // somewhere to stay pinned before the next one slides over it.
+        marginBottom: isLast ? 0 : "42vh",
+      }}
     >
-      {/* Step number + text */}
-      <div className={cn("rounded-t-xl p-6", MOBILE_CARD_BG[index])}>
-        <span className="text-sm font-bold text-white/90">
-          {String(index + 1).padStart(2, "0")}
-        </span>
-        <h3 className="mt-1 text-xl font-bold text-white">{step.title}</h3>
-        <p className="mt-2 text-sm leading-relaxed text-white/80">
-          {step.description}
-        </p>
-      </div>
+      <motion.div
+        style={isLast ? undefined : { scale, opacity, y: translateY }}
+        className="overflow-hidden rounded-[24px] bg-white shadow-[0_8px_30px_-8px_rgba(0,0,0,0.15)]"
+      >
+        {/* Number + title + description */}
+        <div className="px-6 pt-6">
+          <span className="font-fraunces text-3xl font-bold text-foreground">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+          <h3 className="mt-2 font-lato text-xl font-bold text-foreground">
+            {step.title}
+          </h3>
+          <p className="mt-2 font-lato text-sm leading-relaxed text-muted">
+            {step.description}
+          </p>
+        </div>
 
-      {/* Phone image inside the colored card */}
-      <div className={cn("px-6 pb-6", MOBILE_CARD_BG[index])}>
-        <div className="overflow-hidden rounded-xl bg-white/10">
+        {/* Phone image — already carries its own colored background */}
+        <div className="mt-5">
           <Image
             src={step.frameImage}
             alt={`Help App — ${step.title}`}
@@ -379,25 +393,8 @@ function MobileStepCard({
             className="h-auto w-full"
           />
         </div>
-      </div>
-
-      {/* Stacked card edges peeking beneath */}
-      {remainingBgs.length > 0 && (
-        <div className="relative mx-2 flex flex-col">
-          {remainingBgs.map((bg, j) => (
-            <div
-              key={bg + j}
-              className={cn("h-2 rounded-b-lg", bg, j > 0 && "mx-1")}
-              style={{
-                marginLeft: `${(j + 1) * 4}px`,
-                marginRight: `${(j + 1) * 4}px`,
-                opacity: 1 - j * 0.2,
-              }}
-            />
-          ))}
-        </div>
-      )}
-    </motion.div>
+      </motion.div>
+    </div>
   );
 }
 
@@ -406,9 +403,47 @@ function MobileStepCard({
 export function BuiltForSection() {
   const prefersReducedMotion = useReducedMotion();
 
-  /* On reduced motion, show the mobile layout for everyone */
+  /* On reduced motion, show a simple stacked layout — no scroll pinning. */
   if (prefersReducedMotion) {
-    return <MobileBuiltFor />;
+    return (
+      <section
+        className="bg-canvas"
+        aria-label="Built For — four steps to get help"
+      >
+        <Container className="px-8 py-14 sm:px-12">
+          <SectionHeader />
+          <div className="mt-8 space-y-6">
+            {STEPS.map((step, i) => (
+              <div
+                key={step.title}
+                className="overflow-hidden rounded-[24px] bg-white shadow-[0_8px_30px_-8px_rgba(0,0,0,0.15)]"
+              >
+                <div className="px-6 pt-6">
+                  <span className="font-fraunces text-3xl font-bold text-foreground">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <h3 className="mt-2 font-lato text-xl font-bold text-foreground">
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 font-lato text-sm leading-relaxed text-muted">
+                    {step.description}
+                  </p>
+                </div>
+                <div className="mt-5">
+                  <Image
+                    src={step.frameImage}
+                    alt={`Help App — ${step.title}`}
+                    width={570}
+                    height={634}
+                    className="h-auto w-full"
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+        </Container>
+      </section>
+    );
   }
 
   return (

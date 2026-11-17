@@ -3,7 +3,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
-import { Image01Icon } from "@hugeicons/core-free-icons";
+import {
+  ArrowLeft01Icon,
+  ArrowRight01Icon,
+  Image01Icon,
+} from "@hugeicons/core-free-icons";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/utils";
 
@@ -18,7 +22,10 @@ import { cn } from "@/lib/utils";
 
 interface Category {
   id: string;
+  /** Full label, used from the tablet breakpoint up. */
   label: string;
+  /** Shorter label for the two-column mobile tab grid. */
+  shortLabel: string;
   /** Placeholder tiles for now — real imagery lands later. */
   items: string[];
 }
@@ -27,6 +34,7 @@ const CATEGORIES: Category[] = [
   {
     id: "beauty",
     label: "Beauty & Personal Care",
+    shortLabel: "Beauty & Personal Care",
     items: [
       "Skincare set",
       "Signature fragrance",
@@ -39,6 +47,7 @@ const CATEGORIES: Category[] = [
   {
     id: "cleaning",
     label: "Cleaning & Housekeeping",
+    shortLabel: "Cleaning & Housekeeping",
     items: [
       "Deep home clean",
       "Laundry care",
@@ -51,6 +60,7 @@ const CATEGORIES: Category[] = [
   {
     id: "installations",
     label: "Installations & Repairs",
+    shortLabel: "Installations & Repairs",
     items: [
       "Air-conditioner fitting",
       "Electrical repair",
@@ -63,6 +73,7 @@ const CATEGORIES: Category[] = [
   {
     id: "events",
     label: "Event & Interior decoration",
+    shortLabel: "Events & Decorations",
     items: [
       "Event styling",
       "Interior decor",
@@ -82,10 +93,24 @@ const TILE_TONES = [
   "bg-accent-subtle",
 ];
 
-/** x-position of the scroller's content origin — offsets are read against it. */
-function contentOrigin(scroller: HTMLDivElement) {
+/**
+ * The mobile frame stacks the tabs 2×2 with "Events" above "Installations",
+ * while the desktop frame runs them in one row with Installations third.
+ */
+const TAB_ORDER: Record<string, string> = {
+  events: "order-3 sm:order-4",
+  installations: "order-4 sm:order-3",
+};
+
+/** Viewport x where the strip's content begins once it's scrolled to 0. */
+function gutterLeft(scroller: HTMLDivElement) {
   const padding = Number.parseFloat(getComputedStyle(scroller).paddingLeft) || 0;
-  return scroller.getBoundingClientRect().left - scroller.scrollLeft + padding;
+  return scroller.getBoundingClientRect().left + padding;
+}
+
+/** Furthest the strip can travel — the last category may never reach the gutter. */
+function maxScroll(scroller: HTMLDivElement) {
+  return Math.max(0, scroller.scrollWidth - scroller.clientWidth);
 }
 
 function scrollBehaviour(): ScrollBehavior {
@@ -99,16 +124,14 @@ export function MarketplaceSection() {
 
   const scrollerRef = useRef<HTMLDivElement>(null);
   const groupRefs = useRef<(HTMLDivElement | null)[]>([]);
-  const tabListRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   /**
    * Set while a tab click is gliding the strip. It pins the indicator to the
    * clicked category so it doesn't flicker through the ones it passes on the
-   * way, and clears once the strip arrives (or the glide times out).
+   * way, and clears on `scrollend` — with a timeout as a safety net for
+   * engines that don't emit it.
    */
-  const glide = useRef<{ left: number; startedAt: number } | null>(null);
-  const scrollFrame = useRef(0);
+  const glide = useRef<{ startedAt: number } | null>(null);
 
   const syncActiveCategory = useCallback(() => {
     const scroller = scrollerRef.current;
@@ -116,45 +139,59 @@ export function MarketplaceSection() {
 
     const pending = glide.current;
     if (pending) {
-      const arrived = Math.abs(scroller.scrollLeft - pending.left) <= 4;
-      const expired = Date.now() - pending.startedAt > 900;
-      if (!arrived && !expired) return;
+      if (Date.now() - pending.startedAt <= 2000) return;
       glide.current = null;
     }
 
-    const origin = contentOrigin(scroller);
+    // The active category is the last one whose leading edge has passed the
+    // gutter — i.e. the one currently sitting under the left edge of the strip.
+    const gutter = gutterLeft(scroller);
     let nextIndex = 0;
     groupRefs.current.forEach((group, index) => {
-      if (group && group.getBoundingClientRect().left - origin <= 4) {
+      if (group && group.getBoundingClientRect().left - gutter <= 4) {
         nextIndex = index;
       }
     });
+
+    // Ran out of content before the last category could reach the gutter, so
+    // the tail of the strip belongs to the last category.
+    if (scroller.scrollLeft >= maxScroll(scroller) - 4) {
+      nextIndex = Math.max(nextIndex, groupRefs.current.length - 1);
+    }
+
     setActiveIndex(nextIndex);
   }, []);
 
-  // Coalesce scroll events into one measurement per frame.
-  const handleScroll = useCallback(() => {
-    if (scrollFrame.current) return;
-    scrollFrame.current = requestAnimationFrame(() => {
-      scrollFrame.current = 0;
-      syncActiveCategory();
-    });
-  }, [syncActiveCategory]);
+  /**
+   * Browsers already coalesce scroll events to one per frame, so measure
+   * straight from the handler. Deferring to rAF only risked losing the final
+   * measurement of a glide — the one that decides where the indicator lands.
+   */
+  useEffect(() => {
+    const scroller = scrollerRef.current;
+    if (!scroller) return;
 
-  useEffect(() => () => cancelAnimationFrame(scrollFrame.current), []);
+    const settle = () => {
+      glide.current = null;
+      syncActiveCategory();
+    };
+
+    scroller.addEventListener("scroll", syncActiveCategory, { passive: true });
+    scroller.addEventListener("scrollend", settle);
+    return () => {
+      scroller.removeEventListener("scroll", syncActiveCategory);
+      scroller.removeEventListener("scrollend", settle);
+    };
+  }, [syncActiveCategory]);
 
   const goToCategory = useCallback((index: number) => {
     const scroller = scrollerRef.current;
     const group = groupRefs.current[index];
     if (!scroller || !group) return;
 
-    const padding = Number.parseFloat(getComputedStyle(scroller).paddingLeft) || 0;
-    const left = Math.max(
-      0,
-      scroller.scrollLeft +
-        group.getBoundingClientRect().left -
-        scroller.getBoundingClientRect().left -
-        padding
+    const left = Math.min(
+      Math.max(0, scroller.scrollLeft + group.getBoundingClientRect().left - gutterLeft(scroller)),
+      maxScroll(scroller)
     );
 
     setActiveIndex(index);
@@ -165,74 +202,91 @@ export function MarketplaceSection() {
       return;
     }
 
-    glide.current = { left, startedAt: Date.now() };
+    glide.current = { startedAt: Date.now() };
     scroller.scrollTo({ left, behavior: scrollBehaviour() });
   }, []);
 
-  // Keep the active tab visible when the tab bar itself overflows (mobile).
-  useEffect(() => {
-    const list = tabListRef.current;
-    const tab = tabRefs.current[activeIndex];
-    if (!list || !tab || list.scrollWidth <= list.clientWidth) return;
+  /** Mobile pagers — step the strip by exactly one card. */
+  const stepByCard = useCallback((direction: -1 | 1) => {
+    const scroller = scrollerRef.current;
+    const group = groupRefs.current[activeIndex];
+    if (!scroller) return;
 
-    const left = tab.offsetLeft - (list.clientWidth - tab.clientWidth) / 2;
-    list.scrollTo({ left: Math.max(0, left), behavior: scrollBehaviour() });
+    const card = group?.firstElementChild as HTMLElement | null;
+    const gap = group
+      ? Number.parseFloat(getComputedStyle(group).columnGap) || 16
+      : 16;
+    const distance = card ? card.offsetWidth + gap : scroller.clientWidth * 0.6;
+
+    scroller.scrollBy({ left: direction * distance, behavior: scrollBehaviour() });
   }, [activeIndex]);
 
   return (
     <section
       id="marketplace"
       aria-labelledby="marketplace-heading"
-      className="bg-background py-14 sm:py-20 lg:py-24"
+      className="bg-background py-10 sm:py-16 lg:py-24"
     >
       <Container>
         <header className="max-w-2xl">
           <h2
             id="marketplace-heading"
-            className="max-w-lg font-fraunces text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl"
+            className="font-fraunces text-[26px] font-bold leading-[1.08] tracking-tight sm:text-4xl lg:text-[44px]"
           >
             Everything Your{" "}
-            <span className="italic text-brand-purple">Home</span> Needs
+            {/* Mobile stacks "Home" onto the second line; desktop keeps it
+                beside "Your" and breaks before "Needs" — as drawn. */}
+            <br className="md:hidden" />
+            <span className="italic text-brand-purple">Home</span>
+            <br className="hidden md:inline" /> Needs
           </h2>
-          <p className="mt-4 max-w-xl font-lato text-sm leading-relaxed text-text-secondary sm:text-base">
+          <p className="mt-3 max-w-3xl font-lato text-sm leading-relaxed text-text-secondary sm:mt-4 sm:text-base">
             From beauty and personal care to repairs and event styling — browse
             verified artisans by category, see the work they deliver, and book
             in a few taps.
           </p>
         </header>
 
-        {/* Category tabs — the underline springs between labels */}
+        {/* Category tabs — two columns on mobile, one row from tablet up */}
         <nav
-          ref={tabListRef}
           aria-label="Browse by category"
-          className="no-scrollbar relative mt-8 flex gap-6 overflow-x-auto sm:mt-10 sm:gap-8"
+          className="mt-6 grid grid-cols-2 gap-x-5 gap-y-4 sm:mt-9 sm:flex sm:flex-wrap sm:gap-x-6 sm:gap-y-4"
         >
           {CATEGORIES.map((category, index) => {
             const isActive = index === activeIndex;
             return (
               <button
                 key={category.id}
-                ref={(element) => {
-                  tabRefs.current[index] = element;
-                }}
                 type="button"
                 onClick={() => goToCategory(index)}
                 aria-current={isActive ? "true" : undefined}
                 className={cn(
-                  "relative shrink-0 cursor-pointer pb-3 font-lato text-sm font-semibold transition-colors duration-200 focus-visible:rounded",
-                  isActive
-                    ? "text-brand-purple"
-                    : "text-text-secondary hover:text-foreground"
+                  "group cursor-pointer text-left font-lato text-sm font-semibold transition-colors duration-200",
+                  TAB_ORDER[category.id]
                 )}
               >
-                {category.label}
-                {isActive && (
-                  <motion.span
-                    layoutId="marketplace-active-tab"
-                    className="absolute inset-x-0 bottom-0 h-[3px] rounded-pill bg-brand-purple"
-                    transition={{ type: "spring", stiffness: 420, damping: 38 }}
-                  />
-                )}
+                <span
+                  className={cn(
+                    "relative inline-block pb-2 transition-colors duration-200",
+                    isActive
+                      ? "text-brand-purple"
+                      : "text-text-secondary group-hover:text-foreground"
+                  )}
+                >
+                  <span className="sm:hidden">{category.shortLabel}</span>
+                  <span className="hidden sm:inline">{category.label}</span>
+                  {isActive && (
+                    <motion.span
+                      layoutId="marketplace-active-tab"
+                      className="absolute inset-x-0 bottom-0 h-1 rounded-pill bg-brand-purple"
+                      transition={{
+                        type: "spring",
+                        stiffness: 420,
+                        damping: 38,
+                      }}
+                    />
+                  )}
+                </span>
               </button>
             );
           })}
@@ -243,8 +297,7 @@ export function MarketplaceSection() {
           Container (max-w-6xl, px-4/6/8) so cards line up with the heading. */}
       <div
         ref={scrollerRef}
-        onScroll={handleScroll}
-        className="no-scrollbar mt-6 flex gap-4 overflow-x-auto scroll-smooth pb-2 pl-4 pr-4 sm:mt-8 sm:gap-6 sm:pl-6 sm:pr-6 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:pr-8"
+        className="no-scrollbar mt-5 flex gap-5 overflow-x-auto scroll-smooth pb-1 pl-4 pr-4 sm:mt-8 sm:gap-5 sm:pl-6 sm:pr-6 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:pr-8"
       >
         {CATEGORIES.map((category, categoryIndex) => (
           <div
@@ -260,7 +313,7 @@ export function MarketplaceSection() {
                 role="img"
                 aria-label={`${item} — image placeholder`}
                 className={cn(
-                  "flex aspect-[4/5] w-[68vw] shrink-0 items-center justify-center rounded-md border border-border/70 sm:w-[250px] lg:w-[268px]",
+                  "flex aspect-[4/5] w-[56vw] shrink-0 items-center justify-center rounded-md border border-border/70 sm:w-[300px] lg:w-[350px]",
                   TILE_TONES[(categoryIndex + itemIndex) % TILE_TONES.length]
                 )}
               >
@@ -274,6 +327,26 @@ export function MarketplaceSection() {
           </div>
         ))}
       </div>
+
+      {/* Mobile pager — desktop scrolls with the trackpad, so it stays hidden */}
+      <Container className="mt-5 flex gap-3 sm:hidden">
+        <button
+          type="button"
+          onClick={() => stepByCard(-1)}
+          aria-label="Show previous items"
+          className="flex size-9 cursor-pointer items-center justify-center rounded-full border border-border-strong text-foreground/70 transition-colors hover:bg-surface"
+        >
+          <HugeiconsIcon icon={ArrowLeft01Icon} size={16} />
+        </button>
+        <button
+          type="button"
+          onClick={() => stepByCard(1)}
+          aria-label="Show next items"
+          className="flex size-9 cursor-pointer items-center justify-center rounded-full border border-border-strong text-foreground/70 transition-colors hover:bg-surface"
+        >
+          <HugeiconsIcon icon={ArrowRight01Icon} size={16} />
+        </button>
+      </Container>
     </section>
   );
 }

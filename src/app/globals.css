@@ -29,6 +29,12 @@
 
   --color-journey-bg: #ded8cb;       /* Warm greige — journey section canvas */
 
+  /* Frame colors — Built For section phone outlines */
+  --color-frame-blue: #3B82F6;
+  --color-frame-green: #22C55E;
+  --color-frame-yellow: #EAB308;
+  --color-frame-lightblue: #38BDF8;
+
   /* Text */
   --color-text: #1a1a16;             /* Near-black, warm tinted */
   --color-text-secondary: #4a4a42;
@@ -106,6 +112,12 @@
 
   /* Section surfaces */
   --color-journey: var(--color-journey-bg);
+
+  /* Frame colors */
+  --color-frame-blue: var(--color-frame-blue);
+  --color-frame-green: var(--color-frame-green);
+  --color-frame-yellow: var(--color-frame-yellow);
+  --color-frame-lightblue: var(--color-frame-lightblue);
 
   /* Fonts */
   --font-fraunces: var(--font-fraunces);

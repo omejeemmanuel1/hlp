@@ -1,6 +1,8 @@
 import { Navbar } from "@/components/sections/Navbar";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { JourneySection } from "@/components/sections/JourneySection";
+import { AppShowcaseSection } from "@/components/sections/AppShowcaseSection";
+import { BuiltForSection } from "@/components/sections/BuiltForSection";
 import { Footer } from "@/components/sections/Footer";
 
 /**
@@ -14,6 +16,8 @@ export default function HomePage() {
       <main className="flex-1">
         <HeroSection />
         <JourneySection />
+        <AppShowcaseSection />
+        <BuiltForSection />
       </main>
       <Footer />
     </>

@@ -122,26 +122,29 @@ function FeatureContent({
 }) {
   return (
     <div className="flex h-full items-center">
-      <div className="grid w-full grid-cols-1 items-center gap-4 sm:gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-8 lg:gap-14">
-        {/* Text block — rail + number, title, copy. The rail spans just this block. */}
-        <div className="flex gap-3 sm:gap-5 md:gap-6">
+      <div className="grid w-full grid-cols-1 gap-4 sm:gap-5 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-stretch md:gap-6 lg:gap-10">
+        {/* Text block — rail + number, title, copy. The rail spans the FULL
+            height of this row (matching the image), and the text content is
+            vertically centered within that full height, not the rail's own
+            content height. */}
+        <div className="flex gap-3 sm:gap-4 md:gap-5 md:h-full">
           <ProgressRail progress={progress} />
-          <div>
-            <p className="font-metal-mania text-outline text-5xl leading-none sm:text-6xl md:text-7xl">
+          <div className="flex flex-col justify-center">
+            <p className="font-metal-mania text-outline text-4xl leading-none sm:text-5xl md:text-6xl">
               {feature.label}
             </p>
-            <h3 className="mt-4 font-fraunces text-2xl font-semibold tracking-tight sm:text-3xl">
+            <h3 className="mt-2 font-fraunces text-lg font-semibold tracking-tight sm:text-xl">
               {feature.title}
             </h3>
-            <p className="mt-3 max-w-sm text-sm leading-relaxed text-text-secondary sm:text-base">
+            <p className="mt-2 max-w-sm text-xs leading-relaxed text-text-secondary sm:text-sm">
               {feature.description}
             </p>
           </div>
         </div>
 
-        {/* Story image — fixed 7:5 frame, vertically centred against the text
-            block, so every card shares the exact same size and position. */}
-        <div className="relative aspect-[7/5] w-full max-h-56 overflow-hidden rounded-md sm:max-h-72 md:max-h-none">
+        {/* Story image — fixed 7:5 frame. On desktop it defines the row's
+            height; the text column (including the rail) stretches to match. */}
+        <div className="relative aspect-[7/5] w-full max-h-52 overflow-hidden rounded-md sm:max-h-64 md:max-h-none">
           <Image
             src={feature.image}
             alt={feature.imageAlt}
@@ -227,17 +230,17 @@ function PinnedJourney() {
             transition={{ duration: 0.6, ease: EASE }}
             className="shrink-0"
           >
-            <h2 className="font-fraunces text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+            <h2 className="font-fraunces text-2xl font-bold tracking-tight sm:text-3xl">
               Let&rsquo;s take you on a journey
             </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-secondary sm:text-base">
+            <p className="mt-2 max-w-2xl text-xs leading-relaxed text-text-secondary sm:text-sm">
               From a leaking pipe to a power cut, home emergencies never pick a
               good time. Follow one such day — and see how Help turns it around
               in four small steps.
             </p>
           </motion.header>
 
-          <div className="relative mt-6 min-h-0 flex-1 sm:mt-10">
+          <div className="relative mt-5 min-h-0 flex-1 sm:mt-8">
             {FEATURES.map((feature, index) => (
               <FeaturePanel
                 key={feature.label}
@@ -259,16 +262,16 @@ function StaticJourney() {
     <section className="relative bg-journey" aria-label="How Help works, step by step">
       <div className="noise-overlay absolute inset-0" aria-hidden="true" />
       <Container className="relative py-16 sm:py-24">
-        <h2 className="font-fraunces text-3xl font-bold tracking-tight sm:text-4xl lg:text-5xl">
+        <h2 className="font-fraunces text-2xl font-bold tracking-tight sm:text-3xl">
           Let&rsquo;s take you on a journey
         </h2>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-text-secondary sm:text-base">
+        <p className="mt-2 max-w-2xl text-xs leading-relaxed text-text-secondary sm:text-sm">
           From a leaking pipe to a power cut, home emergencies never pick a
           good time. Follow one such day — and see how Help turns it around in
           four small steps.
         </p>
 
-        <div className="mt-12 space-y-16 sm:mt-16 sm:space-y-24">
+        <div className="mt-10 space-y-14 sm:mt-14 sm:space-y-20">
           {FEATURES.map((feature) => (
             <FeatureContent key={feature.label} feature={feature} />
           ))}

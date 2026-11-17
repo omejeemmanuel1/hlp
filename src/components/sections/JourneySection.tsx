@@ -5,8 +5,10 @@ import Image from "next/image";
 import {
   cubicBezier,
   motion,
+  useMotionValue,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
@@ -68,6 +70,47 @@ const FEATURES: JourneyFeature[] = [
   },
 ];
 
+/**
+ * Progress rail — fills in exact quarters, one quarter per step. The fill for
+ * step i rises only while that step is crossfading in, then holds until the
+ * next transition begins. Ranges are computed once at module scope.
+ */
+const RAIL_RANGES = (() => {
+  const step = 1 / STEP_COUNT;
+  const input: number[] = [0];
+  const output: number[] = [step];
+  for (let i = 1; i < STEP_COUNT; i++) {
+    input.push(i * step, i * step + FADE);
+    output.push(i * step, (i + 1) * step);
+  }
+  input.push(1);
+  output.push(1);
+  return { input, output };
+})();
+
+function ProgressRail({ progress }: { progress?: MotionValue<number> }) {
+  const idle = useMotionValue(0);
+  const fill = useTransform(
+    progress ?? idle,
+    RAIL_RANGES.input,
+    RAIL_RANGES.output,
+    { ease: EASE }
+  );
+
+  return (
+    <div className="w-1 shrink-0 self-stretch rounded-pill bg-border-strong/60">
+      {progress ? (
+        <motion.div
+          style={{ scaleY: fill }}
+          className="h-full w-full origin-top rounded-pill bg-foreground/70"
+        />
+      ) : (
+        <div className="h-full w-full rounded-pill bg-foreground/70" />
+      )}
+    </div>
+  );
+}
+
 /** Static layout of one feature — shared by the pinned and reduced-motion views. */
 function FeatureContent({
   feature,
@@ -78,21 +121,12 @@ function FeatureContent({
   progress?: MotionValue<number>;
 }) {
   return (
-    <div className="grid h-full grid-cols-1 items-center gap-6 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-10 lg:gap-16">
-      {/* Left — step number, title, copy */}
-      <div className="flex gap-4 sm:gap-6">
-        {/* Progress rail — fills as the journey advances */}
-        <div className="w-1 shrink-0 self-stretch rounded-pill bg-border-strong/60">
-          {progress ? (
-            <motion.div
-              style={{ scaleY: progress }}
-              className="h-full w-full origin-top rounded-pill bg-foreground/70"
-            />
-          ) : (
-            <div className="h-full w-full rounded-pill bg-foreground/70" />
-          )}
-        </div>
+    <div className="flex h-full gap-3 sm:gap-5 md:gap-6 lg:gap-10">
+      {/* Progress rail — runs down the left edge of the card */}
+      <ProgressRail progress={progress} />
 
+      <div className="grid min-h-0 flex-1 content-center grid-cols-1 gap-4 md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:gap-8 lg:gap-14">
+        {/* Text — number, title, copy */}
         <div>
           <p className="font-metal-mania text-outline text-5xl leading-none sm:text-6xl md:text-7xl">
             {feature.label}
@@ -104,17 +138,17 @@ function FeatureContent({
             {feature.description}
           </p>
         </div>
-      </div>
 
-      {/* Right — story image */}
-      <div className="relative h-52 w-full overflow-hidden rounded-md sm:h-72 md:h-full">
-        <Image
-          src={feature.image}
-          alt={feature.imageAlt}
-          fill
-          sizes="(min-width: 768px) 55vw, 100vw"
-          className="object-cover"
-        />
+        {/* Story image — full width under the text on mobile, right column on desktop */}
+        <div className="relative h-48 w-full overflow-hidden rounded-md sm:h-60 md:h-full">
+          <Image
+            src={feature.image}
+            alt={feature.imageAlt}
+            fill
+            sizes="(min-width: 768px) 55vw, 100vw"
+            className="object-cover"
+          />
+        </div>
       </div>
     </div>
   );
@@ -176,6 +210,15 @@ function PinnedJourney() {
     offset: ["start start", "end end"],
   });
 
+  // Spring-smooth the raw scroll progress: wheel flicks become a glide, and
+  // the crossfades + rail settle gently instead of tracking the scrollbar 1:1.
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 80,
+    damping: 28,
+    mass: 0.8,
+    restDelta: 0.001,
+  });
+
   return (
     <section
       ref={sectionRef}
@@ -209,7 +252,7 @@ function PinnedJourney() {
                 key={feature.label}
                 feature={feature}
                 index={index}
-                progress={scrollYProgress}
+                progress={smoothProgress}
               />
             ))}
           </div>

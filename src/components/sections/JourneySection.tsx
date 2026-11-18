@@ -96,14 +96,14 @@ function ProgressRail({ progress }: { progress?: MotionValue<number> }) {
   );
 
   return (
-    <div className="w-2.5 shrink-0 self-stretch rounded-full bg-[#e6e6e6] overflow-hidden">
+    <div className="w-2 sm:w-2.5 shrink-0 self-stretch rounded-full bg-[#e6e6e6] overflow-hidden">
       {progress ? (
         <motion.div
           style={{ scaleY: fill }}
-          className="h-full w-full origin-top rounded-full bg-brand-purple/80"
+          className="h-full w-full origin-top rounded-full bg-foreground/75"
         />
       ) : (
-        <div className="h-full w-full rounded-full bg-brand-purple/80" />
+        <div className="h-full w-full rounded-full bg-foreground/75" />
       )}
     </div>
   );
@@ -146,10 +146,10 @@ function FeatureContent({
             <p className="font-metal-mania text-outline text-6xl leading-none select-none sm:text-7xl lg:text-[96px]">
               {feature.label}
             </p>
-            <h3 className="mt-1 font-lato text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[40px] lg:leading-[1.15]">
+            <h3 className="mt-2 font-fraunces text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[34px]">
               {feature.title}
             </h3>
-            <p className="mt-3 max-w-md font-lato text-sm leading-relaxed text-muted sm:text-base lg:text-[18px]">
+            <p className="mt-3 max-w-sm font-lato text-sm leading-relaxed text-muted sm:text-base lg:text-[17px]">
               {feature.description}
             </p>
           </div>
@@ -232,8 +232,8 @@ function PinnedJourney() {
       {/* Multitone noise matching Figma settings */}
       <div className="noise-overlay-providers absolute inset-0 pointer-events-none" aria-hidden="true" />
 
-      <div className="sticky top-0 flex h-svh flex-col justify-center overflow-hidden">
-        <Container className="flex flex-1 flex-col justify-center py-10 sm:py-14 lg:py-16">
+      <div className="sticky top-0 flex h-svh flex-col justify-start overflow-hidden pt-16 sm:pt-20 lg:pt-24 pb-8 sm:pb-12">
+        <Container className="flex flex-1 flex-col justify-start">
           <motion.header
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -243,7 +243,7 @@ function PinnedJourney() {
             <JourneyHeader />
           </motion.header>
 
-          <div className="relative mt-8 min-h-[360px] flex-1 sm:mt-12 sm:min-h-[440px] lg:mt-14">
+          <div className="relative mt-10 sm:mt-14 lg:mt-16 flex-1 min-h-[360px] sm:min-h-[440px]">
             {FEATURES.map((feature, index) => (
               <FeaturePanel
                 key={feature.label}
@@ -262,7 +262,7 @@ function PinnedJourney() {
 /** Reduced-motion fallback */
 function StaticJourney() {
   return (
-    <section className="relative bg-journey py-16 sm:py-20 lg:py-24" aria-label="How Help works, step by step">
+    <section className="relative bg-journey pt-20 pb-16 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-24" aria-label="How Help works, step by step">
       <div className="noise-overlay-providers absolute inset-0 pointer-events-none" aria-hidden="true" />
       <Container>
         <JourneyHeader />

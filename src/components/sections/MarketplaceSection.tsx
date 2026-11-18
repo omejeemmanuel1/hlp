@@ -231,7 +231,7 @@ export function MarketplaceSection() {
         <header className="max-w-2xl">
           <h2
             id="marketplace-heading"
-            className="font-fraunces text-[26px] font-bold leading-[1.08] tracking-tight sm:text-4xl lg:text-[44px]"
+            className="font-fraunces text-[22px] font-bold leading-[1.08] tracking-tight sm:text-3xl lg:text-[36px]"
           >
             Everything Your{" "}
             {/* Mobile stacks "Home" onto the second line; desktop keeps it
@@ -297,7 +297,7 @@ export function MarketplaceSection() {
           Container (max-w-6xl, px-4/6/8) so cards line up with the heading. */}
       <div
         ref={scrollerRef}
-        className="no-scrollbar mt-5 flex gap-5 overflow-x-auto scroll-smooth pb-1 pl-4 pr-4 sm:mt-8 sm:gap-5 sm:pl-6 sm:pr-6 lg:pl-[max(2rem,calc((100vw-72rem)/2+2rem))] lg:pr-8"
+        className="no-scrollbar mt-5 flex gap-5 overflow-x-auto scroll-smooth pb-1 pl-6 pr-6 sm:mt-8 sm:gap-5 sm:pl-10 sm:pr-10 lg:pl-[max(4rem,calc((100vw-72rem)/2+4rem))] lg:pr-8"
       >
         {CATEGORIES.map((category, categoryIndex) => (
           <div
@@ -313,7 +313,7 @@ export function MarketplaceSection() {
                 role="img"
                 aria-label={`${item} — image placeholder`}
                 className={cn(
-                  "flex aspect-[4/5] w-[56vw] shrink-0 items-center justify-center rounded-md border border-border/70 sm:w-[300px] lg:w-[350px]",
+                  "flex aspect-[4/5] w-[46vw] shrink-0 items-center justify-center rounded-md border border-border/70 sm:w-[220px] lg:w-[260px]",
                   TILE_TONES[(categoryIndex + itemIndex) % TILE_TONES.length]
                 )}
               >

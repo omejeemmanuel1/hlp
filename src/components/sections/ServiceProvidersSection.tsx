@@ -132,7 +132,7 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
     <section
       ref={sectionRef}
       className={cn(
-        "relative overflow-hidden py-16 sm:py-20 lg:py-24",
+        "relative overflow-hidden py-12 sm:py-16 lg:py-20",
         className
       )}
       style={{ backgroundColor: "#ded8cb6b" }}
@@ -161,10 +161,10 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
           transition={{ duration: 0.6, ease: EASE }}
           className="max-w-2xl"
         >
-          <h2 className="font-fraunces text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
+          <h2 className="font-fraunces text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl lg:leading-[1.15]">
             All your professional Service Providers in one place
           </h2>
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted sm:text-base">
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
             Lorem ipsum dolor sit amet consectetur. Vitae arcu quis mauris sapien leo placerat
             pellentesque. Pellentesque malesuada id euismod vel sem duis morbi quam.
           </p>
@@ -222,8 +222,8 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
             isDragging ? "cursor-grabbing select-none" : "cursor-grab"
           )}
           style={{
-            paddingLeft: "max(2rem, calc((100vw - 72rem) / 2 + 2rem))",
-            paddingRight: "max(2rem, calc((100vw - 72rem) / 2 + 2rem))",
+            paddingLeft: "max(2.5rem, calc((100vw - 72rem) / 2 + 4rem))",
+            paddingRight: "max(2.5rem, calc((100vw - 72rem) / 2 + 4rem))",
           }}
         >
           <div className="flex gap-3.5 sm:gap-5 pb-2">
@@ -235,7 +235,7 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
                 transition={{ duration: 0.55, ease: EASE, delay: index * 0.09 }}
                 className={cn(
                   "group relative shrink-0 overflow-hidden rounded-2xl shadow-sm",
-                  "w-[220px] sm:w-[280px] md:w-[310px] lg:w-[345px]",
+                  "w-[180px] sm:w-[220px] md:w-[250px] lg:w-[280px]",
                   "aspect-[4/5]"
                 )}
               >

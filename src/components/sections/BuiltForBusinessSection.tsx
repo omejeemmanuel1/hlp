@@ -55,7 +55,7 @@ export function BuiltForBusinessSection({
   return (
     <section
       ref={sectionRef}
-      className={cn("bg-background py-16 sm:py-20 lg:py-28", className)}
+      className={cn("bg-background py-12 sm:py-16 lg:py-20", className)}
       aria-label="Built For Your Business"
     >
       <Container>
@@ -65,7 +65,7 @@ export function BuiltForBusinessSection({
             initial={{ opacity: 0, y: 24 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
             transition={{ duration: 0.6, ease: EASE }}
-            className="font-fraunces text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-5xl capitalize"
+            className="font-fraunces text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl capitalize"
           >
             Built For Your Business
           </motion.h2>
@@ -97,7 +97,7 @@ export function BuiltForBusinessSection({
             >
               <Link
                 href={card.href}
-                className="group relative block aspect-square w-full overflow-hidden rounded-xl bg-secondary shadow-md transition-shadow duration-300 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-secondary shadow-md transition-shadow duration-300 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 {/* Background Image */}
                 <Image
@@ -109,15 +109,15 @@ export function BuiltForBusinessSection({
                 />
 
                 {/* Bottom Action Bar */}
-                <div className="absolute inset-x-0 bottom-0 flex h-20 items-center justify-between bg-black/80 px-5 backdrop-blur-xs transition-colors duration-300 group-hover:bg-black/85 sm:h-24 sm:px-8">
-                  <span className="font-lato text-lg font-bold tracking-wide text-white sm:text-xl lg:text-2xl">
+                <div className="absolute inset-x-0 bottom-0 flex h-14 items-center justify-between bg-black/80 px-4 backdrop-blur-xs transition-colors duration-300 group-hover:bg-black/85 sm:h-16 sm:px-6">
+                  <span className="font-lato text-sm font-bold tracking-wide text-white sm:text-base">
                     {card.title}
                   </span>
 
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/60 text-white transition-all duration-300 group-hover:scale-105 group-hover:border-white group-hover:bg-white group-hover:text-black sm:h-12 sm:w-12">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/60 text-white transition-all duration-300 group-hover:scale-105 group-hover:border-white group-hover:bg-white group-hover:text-black sm:h-9 sm:w-9">
                     <HugeiconsIcon
                       icon={ArrowUpRight01Icon}
-                      size={22}
+                      size={18}
                       className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
                   </div>

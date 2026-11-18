@@ -265,7 +265,7 @@ function PinnedJourney() {
       <div className="noise-overlay absolute inset-0" aria-hidden="true" />
 
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
-        <Container className="flex flex-1 flex-col justify-center px-8 pt-10 pb-6 sm:px-12 sm:py-14 lg:px-16">
+        <Container className="flex flex-1 flex-col justify-center pt-10 pb-6 sm:py-14">
           {/* On phones the heading sits on its own full-bleed white band; from
               md up it floats directly on the greige canvas. */}
           <HeaderBand pull="-mt-10 pt-10 sm:-mt-14 sm:pt-14 md:mt-0 md:pt-0">
@@ -300,7 +300,7 @@ function StaticJourney() {
   return (
     <section className="relative bg-journey" aria-label="How Help works, step by step">
       <div className="noise-overlay absolute inset-0" aria-hidden="true" />
-      <Container className="relative px-8 py-16 sm:px-12 sm:py-24 lg:px-16">
+      <Container className="relative py-16 sm:py-24">
         <HeaderBand pull="-mt-16 pt-16 sm:-mt-24 sm:pt-24 md:mt-0 md:pt-0">
           <JourneyHeader />
         </HeaderBand>

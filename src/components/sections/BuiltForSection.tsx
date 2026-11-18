@@ -215,7 +215,7 @@ function PinnedBuiltFor() {
       aria-label="Built For — four steps to get help"
     >
       <div className="sticky top-0 z-10 flex min-h-screen flex-col justify-center bg-canvas py-5 [@media(min-height:900px)]:py-8">
-        <Container className="my-auto flex flex-col px-8 sm:px-12 lg:px-16">
+        <Container className="my-auto flex flex-col">
           <SectionHeader />
 
           {/* Steps + Phone grid — both columns stretch to the same row height
@@ -313,7 +313,7 @@ function MobileBuiltFor() {
       className="bg-canvas md:hidden"
       aria-label="Built For — four steps to get help"
     >
-      <Container className="px-8 py-14 sm:px-12">
+      <Container className="py-14">
         <SectionHeader />
 
         <div className="relative mt-8">
@@ -410,7 +410,7 @@ export function BuiltForSection() {
         className="bg-canvas"
         aria-label="Built For — four steps to get help"
       >
-        <Container className="px-8 py-14 sm:px-12">
+        <Container className="py-14">
           <SectionHeader />
           <div className="mt-8 space-y-6">
             {STEPS.map((step, i) => (

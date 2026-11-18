@@ -297,7 +297,7 @@ export function MarketplaceSection() {
           Container (max-w-6xl, px-4/6/8) so cards line up with the heading. */}
       <div
         ref={scrollerRef}
-        className="no-scrollbar mt-5 flex gap-5 overflow-x-auto scroll-smooth pb-1 pl-6 pr-6 sm:mt-8 sm:gap-5 sm:pl-10 sm:pr-10 lg:pl-[max(4rem,calc((100vw-72rem)/2+4rem))] lg:pr-8"
+        className="no-scrollbar mt-5 flex gap-5 overflow-x-auto scroll-smooth pb-1 pl-6 pr-6 sm:mt-8 sm:gap-5 sm:pl-8 sm:pr-8 lg:pl-[max(3rem,calc((100vw-72rem)/2+3rem))] lg:pr-[max(3rem,calc((100vw-72rem)/2+3rem))]"
       >
         {CATEGORIES.map((category, categoryIndex) => (
           <div

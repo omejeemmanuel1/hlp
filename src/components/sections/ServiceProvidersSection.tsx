@@ -151,8 +151,8 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
       <div
         className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
         style={{
-          paddingLeft: "max(1.5rem, calc((100vw - 72rem) / 2 + 2rem))",
-          paddingRight: "max(1.5rem, calc((100vw - 72rem) / 2 + 2rem))",
+          paddingLeft: "max(1.5rem, calc((100vw - 72rem) / 2 + 3rem))",
+          paddingRight: "max(1.5rem, calc((100vw - 72rem) / 2 + 3rem))",
         }}
       >
         <motion.div
@@ -222,8 +222,8 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
             isDragging ? "cursor-grabbing select-none" : "cursor-grab"
           )}
           style={{
-            paddingLeft: "max(1.5rem, calc((100vw - 72rem) / 2 + 2rem))",
-            paddingRight: "max(1.5rem, calc((100vw - 72rem) / 2 + 2rem))",
+            paddingLeft: "max(1.5rem, calc((100vw - 72rem) / 2 + 3rem))",
+            paddingRight: "max(1.5rem, calc((100vw - 72rem) / 2 + 3rem))",
           }}
         >
           <div className="flex gap-3.5 sm:gap-5 pb-2">

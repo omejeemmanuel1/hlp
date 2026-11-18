@@ -151,8 +151,8 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
       <div
         className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
         style={{
-          paddingLeft: "max(2rem, calc((100vw - 72rem) / 2 + 2rem))",
-          paddingRight: "max(2rem, calc((100vw - 72rem) / 2 + 2rem))",
+          paddingLeft: "max(1.5rem, calc((100vw - 72rem) / 2 + 2rem))",
+          paddingRight: "max(1.5rem, calc((100vw - 72rem) / 2 + 2rem))",
         }}
       >
         <motion.div
@@ -222,8 +222,8 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
             isDragging ? "cursor-grabbing select-none" : "cursor-grab"
           )}
           style={{
-            paddingLeft: "max(2.5rem, calc((100vw - 72rem) / 2 + 4rem))",
-            paddingRight: "max(2.5rem, calc((100vw - 72rem) / 2 + 4rem))",
+            paddingLeft: "max(1.5rem, calc((100vw - 72rem) / 2 + 2rem))",
+            paddingRight: "max(1.5rem, calc((100vw - 72rem) / 2 + 2rem))",
           }}
         >
           <div className="flex gap-3.5 sm:gap-5 pb-2">
@@ -234,9 +234,9 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
                 transition={{ duration: 0.55, ease: EASE, delay: index * 0.09 }}
                 className={cn(
-                  "group relative shrink-0 overflow-hidden rounded-2xl shadow-sm",
-                  "w-[180px] sm:w-[220px] md:w-[250px] lg:w-[280px]",
-                  "aspect-[4/5]"
+                  "group relative shrink-0 overflow-hidden rounded-sm shadow-sm",
+                  "w-45 sm:w-55 md:w-62.5 lg:w-70",
+                  "aspect-4/5"
                 )}
               >
                 {/* Placeholder image */}
@@ -252,7 +252,7 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
 
                 {/* Bottom vignette for badge legibility */}
                 <div
-                  className="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/55 via-black/20 to-transparent pointer-events-none"
+                  className="absolute inset-x-0 bottom-0 h-32 bg-linear-to-t from-black/55 via-black/20 to-transparent pointer-events-none"
                   aria-hidden="true"
                 />
 

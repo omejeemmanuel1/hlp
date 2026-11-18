@@ -97,7 +97,7 @@ export function BuiltForBusinessSection({
             >
               <Link
                 href={card.href}
-                className="group relative block aspect-[4/3] w-full overflow-hidden rounded-xl bg-secondary shadow-md transition-shadow duration-300 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                className="group relative block aspect-square w-full overflow-hidden rounded-sm bg-secondary shadow-md transition-shadow duration-300 hover:shadow-xl focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
               >
                 {/* Background Image */}
                 <Image

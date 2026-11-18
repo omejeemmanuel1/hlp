@@ -61,11 +61,10 @@ export function Navbar() {
               <Image
                 src="/help-logo.svg"
                 alt="Help Logo"
-                width={100}
+                width={61}
                 height={36}
-                loading="eager"
+                priority
                 className="brightness-0 invert"
-                style={{ width: "auto", height: "36px" }}
               />
             </Link>
           </div>

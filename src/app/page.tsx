@@ -5,6 +5,7 @@ import { AppShowcaseSection } from "@/components/sections/AppShowcaseSection";
 import { BuiltForSection } from "@/components/sections/BuiltForSection";
 import { MarketplaceSection } from "@/components/sections/MarketplaceSection";
 import { ServiceProvidersSection } from "@/components/sections/ServiceProvidersSection";
+import { BuiltForBusinessSection } from "@/components/sections/BuiltForBusinessSection";
 
 /**
  * Landing page — sections are built top-to-bottom as Figma designs are provided.
@@ -21,6 +22,7 @@ export default function HomePage() {
         <BuiltForSection />
         <MarketplaceSection />
         <ServiceProvidersSection />
+        <BuiltForBusinessSection />
       </main>
     </>
   );

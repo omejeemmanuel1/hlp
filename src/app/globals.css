@@ -36,6 +36,8 @@
 
   --color-journey-bg: #ded8cb; /* Warm greige — journey section canvas */
   --color-providers-bg: #ded8cb6b; /* Warm greige at 42% — service providers section */
+  --color-faq-bg: #efeee8; /* FAQ section background */
+  --color-faq-answer-bg: #f6f7f9; /* FAQ answer box background */
   --color-canvas: #fcfcfc; /* Near-white canvas — Built For section */
 
   /* Timeline — Built For step rail */
@@ -128,6 +130,8 @@
   /* Section surfaces */
   --color-journey: var(--color-journey-bg);
   --color-providers: var(--color-providers-bg);
+  --color-faq: var(--color-faq-bg);
+  --color-faq-answer: var(--color-faq-answer-bg);
   --color-canvas: var(--color-canvas);
 
   /* Timeline */

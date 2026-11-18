@@ -16,18 +16,19 @@ import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/utils";
 
 /**
- * Journey section — "Let's take you on a journey"
- * A scroll-pinned story told in four steps matching Figma node 24624:102746.
- * As the user scrolls, each step transitions in place while the vertical progress
- * rail smoothly fills.
+ * Journey section — a scroll-pinned story told in four steps.
+ * While the section is pinned, continuing to scroll advances the story:
+ * each feature slides in over the previous one while a progress rail fills.
+ * Reduced-motion users get the same story as a static, stacked layout.
  */
 
 const STEP_COUNT = 4;
-/** Portion of a step's scroll range spent crossfading in/out. */
-const FADE = 0.2;
+/** Portion of a step's scroll range spent crossfading in/out — wider = calmer. */
+const FADE = 0.22;
 const EASE = cubicBezier(0.22, 1, 0.36, 1);
 
 interface JourneyFeature {
+  /** Zero-padded step label, e.g. "01". */
   label: string;
   title: string;
   description: string;
@@ -46,32 +47,34 @@ const FEATURES: JourneyFeature[] = [
   },
   {
     label: "02",
-    title: "Search for Help",
+    title: "Help Is a Few Taps Away",
     description:
-      "Lorem ipsum dolor sit amet consectetur. Vitae arcu quis mauris sapien leo placerat pellentesque. Pellentesque malesuada id euismod vel sem duis morbi quam.",
+      "She opens the Help app, describes the problem, and picks a time that suits her. Verified plumbers nearby respond within minutes — no calls, no chasing, no guesswork.",
     image: "/images/image_2.png",
-    imageAlt: "The customer searches and books a trusted artisan on the Help app",
+    imageAlt: "The same woman booking a plumber on the Help app from her sofa",
   },
   {
     label: "03",
-    title: "Help has Arrived !",
+    title: "The Right Artisan Arrives",
     description:
-      "Lorem ipsum dolor sit amet consectetur. Vitae arcu quis mauris sapien leo placerat pellentesque. Pellentesque malesuada id euismod vel sem duis morbi quam.",
+      "A vetted plumber arrives at the door, tools in hand, exactly when promised. Every artisan on Help is background-checked, skilled, and rated by real customers.",
     image: "/images/image_3.png",
-    imageAlt: "A verified Help specialist arrives promptly at the door ready to work",
+    imageAlt: "A Help plumber in a branded purple uniform greeting the customer at her door",
   },
   {
     label: "04",
-    title: "Enjoyment Continues",
+    title: "Back to Life as Usual",
     description:
-      "Lorem ipsum dolor sit amet consectetur. Vitae arcu quis mauris sapien leo placerat pellentesque. Pellentesque malesuada id euismod vel sem duis morbi quam.",
+      "The leak is fixed, the floor is dry, and the day is saved. That is what Help really sells — not repairs, but the return of your time and your peace of mind.",
     image: "/images/image_4.png",
-    imageAlt: "The customer relaxing comfortably at home after the issue is resolved",
+    imageAlt: "The woman relaxing on her sofa with a mug, smiling now that the repair is done",
   },
 ];
 
 /**
- * Progress rail ranges: fills progressively from 25% to 100% across the 4 steps.
+ * Progress rail — fills in exact quarters, one quarter per step. The fill for
+ * step i rises only while that step is crossfading in, then holds until the
+ * next transition begins. Ranges are computed once at module scope.
  */
 const RAIL_RANGES = (() => {
   const step = 1 / STEP_COUNT;
@@ -96,73 +99,100 @@ function ProgressRail({ progress }: { progress?: MotionValue<number> }) {
   );
 
   return (
-    <div className="w-2 sm:w-2.5 shrink-0 self-stretch rounded-full bg-[#e6e6e6] overflow-hidden">
+    <div className="w-2 shrink-0 self-stretch rounded-pill bg-border-strong/60">
       {progress ? (
         <motion.div
           style={{ scaleY: fill }}
-          className="h-full w-full origin-top rounded-full bg-foreground/75"
+          className="h-full w-full origin-top rounded-pill bg-foreground/70"
         />
       ) : (
-        <div className="h-full w-full rounded-full bg-foreground/75" />
+        <div className="h-full w-full rounded-pill bg-foreground/70" />
       )}
     </div>
   );
 }
 
-/** Heading + copy matching the Figma typography and layout */
+/** Heading + lead copy for the section — shared by the pinned and static views. */
 function JourneyHeader() {
   return (
-    <div className="max-w-3xl">
-      <h2 className="font-fraunces text-3xl font-bold tracking-tight text-foreground sm:text-4xl lg:text-[40px]">
-        Let’s take you on a journey
+    <>
+      <h2 className="font-fraunces text-[2rem] font-bold leading-[1.15] tracking-tight md:text-3xl">
+        Let&rsquo;s take you on a journey
       </h2>
-      <p className="mt-3 font-lato text-base font-medium leading-relaxed text-muted sm:text-lg lg:text-[20px] lg:leading-[28px]">
-        Lorem ipsum dolor sit amet consectetur. Vitae arcu quis mauris sapien leo
-        placerat pellentesque. Pellentesque malesuada id euismod vel sem duis
-        morbi quam.
+      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-secondary">
+        From a leaking pipe to a power cut, home emergencies never pick a good
+        time. Follow one such day — and see how Help turns it around in four
+        small steps.
       </p>
+    </>
+  );
+}
+
+/**
+ * Mobile-only white band behind the heading, bled to the viewport edges. From
+ * md up it drops out so the heading sits directly on the greige canvas.
+ * `pull` cancels the parent container's top padding so the band reaches the
+ * top of its section on phones.
+ */
+function HeaderBand({
+  pull,
+  children,
+}: {
+  pull: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={cn(
+        "-mx-8 shrink-0 bg-white px-8 pb-6 sm:-mx-12 sm:px-12 sm:pb-8 md:mx-0 md:bg-transparent md:px-0 md:pb-0",
+        pull
+      )}
+    >
+      {children}
     </div>
   );
 }
 
-/** Content block for one feature step */
+/** Static layout of one feature — shared by the pinned and reduced-motion views. */
 function FeatureContent({
   feature,
   progress,
 }: {
   feature: JourneyFeature;
+  /** When provided, the rail fill is driven by overall scroll progress. */
   progress?: MotionValue<number>;
 }) {
   return (
-    <div className="flex h-full w-full items-center">
-      <div className="flex w-full items-stretch gap-4 sm:gap-6 md:gap-8">
-        {/* Progress Rail (10px wide) */}
+    <div className="flex h-full items-center">
+      {/* Rail + content. The rail stretches to the full height of the step on
+          every screen: beside the copy and the image on desktop, and beside
+          the stacked copy-then-image block on phones. */}
+      <div className="flex w-full gap-3 sm:gap-4 md:gap-5">
         <ProgressRail progress={progress} />
 
-        {/* Content & Media Grid */}
-        <div className="flex w-full min-w-0 flex-col gap-6 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] md:items-center md:gap-8 lg:gap-12">
-          {/* Text Info */}
+        <div className="flex w-full min-w-0 flex-col gap-4 sm:gap-5 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-stretch md:gap-6 lg:gap-10">
+          {/* Number, title, copy — above the image on phones, beside it from md up */}
           <div className="flex flex-col justify-center">
-            <p className="font-metal-mania text-outline text-6xl leading-none select-none sm:text-7xl lg:text-[96px]">
+            <p className="font-metal-mania text-outline text-5xl leading-none md:text-6xl">
               {feature.label}
             </p>
-            <h3 className="mt-2 font-fraunces text-2xl font-semibold tracking-tight text-foreground sm:text-3xl lg:text-[34px]">
+            <h3 className="mt-2 font-fraunces text-xl font-semibold tracking-tight">
               {feature.title}
             </h3>
-            <p className="mt-3 max-w-sm font-lato text-sm leading-relaxed text-muted sm:text-base lg:text-[17px]">
+            <p className="mt-2 max-w-sm text-sm leading-relaxed text-text-secondary">
               {feature.description}
             </p>
           </div>
 
-          {/* Story Photo */}
-          <div className="relative aspect-[698/487] w-full overflow-hidden rounded-xl bg-secondary shadow-md sm:rounded-2xl">
+          {/* Story image — 7:5 frame, inset to the text column on phones. From
+              md up it defines the row height and the rail stretches to match. */}
+          <div className="relative aspect-[7/5] w-full max-h-40 overflow-hidden rounded-md sm:max-h-64 md:max-h-none">
             <Image
               src={feature.image}
               alt={feature.imageAlt}
               fill
-              sizes="(min-width: 1024px) 58vw, (min-width: 768px) 50vw, 100vw"
+              sizes="(min-width: 768px) 55vw, 100vw"
               className="object-cover"
-              priority={feature.label === "01"}
             />
           </div>
         </div>
@@ -171,7 +201,7 @@ function FeatureContent({
   );
 }
 
-/** One absolutely-positioned step panel crossfading with scroll progress */
+/** One absolutely-positioned step, revealed and dismissed by scroll progress. */
 function FeaturePanel({
   feature,
   index,
@@ -187,6 +217,7 @@ function FeaturePanel({
   const isFirst = index === 0;
   const isLast = index === STEP_COUNT - 1;
 
+  // Content swaps in place — no positional movement, only a crossfade.
   const opacity = useTransform(
     progress,
     isFirst
@@ -208,7 +239,7 @@ function FeaturePanel({
   );
 }
 
-/** Pinned Viewport: Header remains anchored while the 4 steps advance on scroll */
+/** Pinned viewport: heading stays put while the steps change beneath it. */
 function PinnedJourney() {
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -216,34 +247,39 @@ function PinnedJourney() {
     offset: ["start start", "end end"],
   });
 
+  // Spring-smooth the raw scroll progress: wheel flicks become a glide, and
+  // the crossfades + rail settle gently instead of tracking the scrollbar 1:1.
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 45,
-    damping: 24,
-    mass: 0.9,
+    stiffness: 40,
+    damping: 25,
+    mass: 1,
     restDelta: 0.0005,
   });
 
   return (
     <section
       ref={sectionRef}
-      className="relative h-[420vh] bg-journey"
+      className="relative h-[500vh] bg-journey"
       aria-label="How Help works, step by step"
     >
-      {/* Multitone noise matching Figma settings */}
-      <div className="noise-overlay-providers absolute inset-0 pointer-events-none" aria-hidden="true" />
+      <div className="noise-overlay absolute inset-0" aria-hidden="true" />
 
-      <div className="sticky top-0 flex h-svh flex-col justify-start overflow-hidden pt-16 sm:pt-20 lg:pt-24 pb-8 sm:pb-12">
-        <Container className="flex flex-1 flex-col justify-start">
-          <motion.header
-            initial={{ opacity: 0, y: 18 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.6, ease: EASE }}
-          >
-            <JourneyHeader />
-          </motion.header>
+      <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
+        <Container className="flex flex-1 flex-col justify-center px-8 pt-10 pb-6 sm:px-12 sm:py-14 lg:px-16">
+          {/* On phones the heading sits on its own full-bleed white band; from
+              md up it floats directly on the greige canvas. */}
+          <HeaderBand pull="-mt-10 pt-10 sm:-mt-14 sm:pt-14 md:mt-0 md:pt-0">
+            <motion.header
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.5 }}
+              transition={{ duration: 0.6, ease: EASE }}
+            >
+              <JourneyHeader />
+            </motion.header>
+          </HeaderBand>
 
-          <div className="relative mt-10 sm:mt-14 lg:mt-16 flex-1 min-h-[360px] sm:min-h-[440px]">
+          <div className="relative mt-8 min-h-0 flex-1 sm:mt-16">
             {FEATURES.map((feature, index) => (
               <FeaturePanel
                 key={feature.label}
@@ -259,15 +295,17 @@ function PinnedJourney() {
   );
 }
 
-/** Reduced-motion fallback */
+/** Reduced-motion fallback — the same story, simply stacked. */
 function StaticJourney() {
   return (
-    <section className="relative bg-journey pt-20 pb-16 sm:pt-24 sm:pb-20 lg:pt-28 lg:pb-24" aria-label="How Help works, step by step">
-      <div className="noise-overlay-providers absolute inset-0 pointer-events-none" aria-hidden="true" />
-      <Container>
-        <JourneyHeader />
+    <section className="relative bg-journey" aria-label="How Help works, step by step">
+      <div className="noise-overlay absolute inset-0" aria-hidden="true" />
+      <Container className="relative px-8 py-16 sm:px-12 sm:py-24 lg:px-16">
+        <HeaderBand pull="-mt-16 pt-16 sm:-mt-24 sm:pt-24 md:mt-0 md:pt-0">
+          <JourneyHeader />
+        </HeaderBand>
 
-        <div className="mt-12 space-y-16 sm:mt-16 sm:space-y-20">
+        <div className="mt-8 space-y-14 sm:mt-16 sm:space-y-20">
           {FEATURES.map((feature) => (
             <FeatureContent key={feature.label} feature={feature} />
           ))}

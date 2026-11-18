@@ -238,7 +238,7 @@ export function FAQSection() {
   };
 
   return (
-    <section ref={ref} className="bg-faq py-16 sm:py-20 lg:py-28">
+    <section ref={ref} className="py-16 sm:py-20 lg:py-28" style={{ backgroundColor: "#efeee8" }}>
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 32 }}

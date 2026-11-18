@@ -46,7 +46,9 @@ export function Navbar() {
               src="/help-logo.svg"
               alt="Help Logo"
               width={100}
-              height={100}
+              height={36}
+              loading="eager"
+              style={{ width: "auto", height: "36px" }}
             />
           </Link>
 

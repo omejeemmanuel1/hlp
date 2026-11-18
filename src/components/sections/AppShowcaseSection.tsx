@@ -25,7 +25,7 @@ export function AppShowcaseSection() {
     >
       <Container className="flex items-center justify-center">
         {/* Purple card container with rounded corners and overflow hidden */}
-        <div className="relative flex min-h-[300px] w-full max-w-[880px] items-end justify-center overflow-hidden rounded-2xl sm:aspect-[1140/672] sm:min-h-0 sm:rounded-3xl lg:rounded-[32px]">
+        <div className="relative flex min-h-[300px] w-full max-w-[880px] items-end justify-center overflow-hidden rounded-sm sm:aspect-[1140/672] sm:min-h-0">
           {/* Background pattern image */}
           <Image
             src="/images/purple.png"

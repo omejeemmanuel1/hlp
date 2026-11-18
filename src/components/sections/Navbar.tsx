@@ -64,6 +64,7 @@ export function Navbar() {
                 width={100}
                 height={36}
                 loading="eager"
+                className="brightness-0 invert"
                 style={{ width: "auto", height: "36px" }}
               />
             </Link>

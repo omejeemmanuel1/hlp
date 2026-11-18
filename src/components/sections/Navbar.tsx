@@ -36,21 +36,38 @@ export function Navbar() {
     <header className="absolute top-0 left-0 right-0 z-50 w-full transition-all duration-200">
       <Container>
         <div className="flex h-20 sm:h-24 items-center justify-between">
-          {/* Brand Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-2 focus-visible:outline-white focus-visible:rounded-md transition-opacity hover:opacity-90"
-            aria-label="Help Home"
-          >
-            <Image
-              src="/help-logo.svg"
-              alt="Help Logo"
-              width={100}
-              height={36}
-              loading="eager"
-              style={{ width: "auto", height: "36px" }}
-            />
-          </Link>
+          {/* Left: Mobile Hamburger + Brand Logo */}
+          <div className="flex items-center gap-3">
+            {/* Mobile Menu Toggle Button */}
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              aria-expanded={mobileMenuOpen}
+              aria-label="Toggle Navigation Menu"
+              className="sm:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg text-white hover:bg-white/10 transition-colors focus-visible:outline-white cursor-pointer"
+            >
+              <HugeiconsIcon
+                icon={mobileMenuOpen ? Cancel01Icon : Menu01Icon}
+                size={22}
+              />
+            </button>
+
+            {/* Brand Logo */}
+            <Link
+              href="/"
+              className="flex items-center gap-2 focus-visible:outline-white focus-visible:rounded-md transition-opacity hover:opacity-90"
+              aria-label="Help Home"
+            >
+              <Image
+                src="/help-logo.svg"
+                alt="Help Logo"
+                width={100}
+                height={36}
+                loading="eager"
+                style={{ width: "auto", height: "36px" }}
+              />
+            </Link>
+          </div>
 
           {/* Desktop Navigation Links */}
           <nav
@@ -68,39 +85,15 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Right Action CTA */}
-          <div className="hidden sm:flex items-center">
+          {/* Right Action CTA (Both Desktop & Mobile) */}
+          <div className="flex items-center">
             <Link
               href="#open-app"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/40 bg-white/10 px-5 py-2 text-sm font-medium text-white backdrop-blur-md transition-all duration-200 hover:bg-white/20 hover:border-white/60 focus-visible:outline-white cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-white/40 bg-white/10 px-3.5 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-medium text-white backdrop-blur-md transition-all duration-200 hover:bg-white/20 hover:border-white/60 focus-visible:outline-white cursor-pointer active:scale-95"
             >
               <span>Open App</span>
-              <HugeiconsIcon icon={ArrowUpRight01Icon} size={15} />
+              <HugeiconsIcon icon={ArrowUpRight01Icon} size={14} />
             </Link>
-          </div>
-
-          {/* Mobile Menu Toggle Button */}
-          <div className="flex sm:hidden items-center gap-2">
-            <Link
-              href="#open-app"
-              className="inline-flex items-center gap-1 rounded-full border border-white/40 bg-white/10 px-3.5 py-1.5 text-xs font-medium text-white backdrop-blur-md"
-            >
-              <span>Open App</span>
-              <HugeiconsIcon icon={ArrowUpRight01Icon} size={13} />
-            </Link>
-
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              aria-expanded={mobileMenuOpen}
-              aria-label="Toggle Navigation Menu"
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-white/30 bg-white/10 text-white backdrop-blur-md transition-colors hover:bg-white/20 focus-visible:outline-white cursor-pointer"
-            >
-              <HugeiconsIcon
-                icon={mobileMenuOpen ? Cancel01Icon : Menu01Icon}
-                size={20}
-              />
-            </button>
           </div>
         </div>
       </Container>

@@ -25,14 +25,14 @@ export function AppShowcaseSection() {
     >
       <Container className="flex items-center justify-center">
         {/* Purple card container with rounded corners and overflow hidden */}
-        <div className="relative flex min-h-[260px] w-full max-w-4xl items-end justify-center overflow-hidden rounded-2xl sm:aspect-[1140/672] sm:min-h-0 sm:rounded-3xl lg:rounded-[32px] isolate [transform:translateZ(0)]">
+        <div className="relative flex min-h-65 w-full max-w-4xl items-end justify-center overflow-hidden rounded-sm sm:aspect-1240/672 sm:min-h-0 sm:rounded-sm  isolate transform-[translateZ(0)]">
           {/* Background pattern image */}
           <Image
             src="/images/purple.png"
             alt=""
             fill
             sizes="(min-width: 1024px) 896px, 90vw"
-            className="object-cover rounded-2xl sm:rounded-3xl lg:rounded-[32px]"
+            className="object-cover"
             priority
             aria-hidden="true"
           />
@@ -42,7 +42,7 @@ export function AppShowcaseSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
-            className="relative z-10 w-[50%] max-w-50 translate-y-2 sm:w-[38%] sm:max-w-57.5 sm:translate-y-3 md:w-[32%] md:max-w-[250px] md:translate-y-4"
+            className="relative z-10 w-[50%] max-w-50 translate-y-2 sm:w-[38%] sm:max-w-57.5 sm:translate-y-3 md:w-[32%] md:max-w-62.5 md:translate-y-4"
           >
             <Image
               src="/images/iMockup - iPhone 13.png"

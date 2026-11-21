@@ -80,12 +80,12 @@ const CATEGORIES: Category[] = [
     label: "Event & Interior decoration",
     shortLabel: "Events & Decorations",
     items: [
-      { title: "Event styling" },
-      { title: "Interior decor" },
-      { title: "Table settings" },
-      { title: "Floral design" },
-      { title: "Lighting setup" },
-      { title: "Catering setup" },
+      { title: "Event styling", image: "/images/events/event_1.jpg" },
+      { title: "Interior decor", image: "/images/events/event_2.jpg" },
+      { title: "Table settings", image: "/images/events/event_3.jpg" },
+      { title: "Floral design", image: "/images/events/event_4.jpg" },
+      { title: "Lighting setup", image: "/images/events/event_5.jpg" },
+      { title: "Catering setup", image: "/images/events/event_6.jpg" },
     ],
   },
 ];

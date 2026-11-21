@@ -30,25 +30,26 @@ const PLACEHOLDER_COLORS = [
 interface ServiceProvider {
   id: string;
   name: string;
+  image?: string;
   /** placehold.co colour pair "bg/text" */
-  placeholderColor: string;
+  placeholderColor?: string;
 }
 
 const PROVIDERS: ServiceProvider[] = [
   {
     id: "carpenter",
     name: "Baba Carpenter",
-    placeholderColor: PLACEHOLDER_COLORS[0],
+    image: "/images/carpenter.jpg",
   },
   {
     id: "barber",
     name: "Emeka the Barber",
-    placeholderColor: PLACEHOLDER_COLORS[1],
+    image: "/images/barber.jpg",
   },
   {
     id: "makeup",
     name: "Tope's Makeup Gallery",
-    placeholderColor: PLACEHOLDER_COLORS[2],
+    image: "/images/makeup_artist.jpg",
   },
   {
     id: "cleaning",
@@ -238,15 +239,18 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
                   "aspect-4/5"
                 )}
               >
-                {/* Placeholder image */}
+                {/* Image */}
                 <Image
-                  src={`https://placehold.co/345x431/${provider.placeholderColor}?text=`}
+                  src={
+                    provider.image ||
+                    `https://placehold.co/345x431/${provider.placeholderColor}?text=`
+                  }
                   alt={provider.name}
                   fill
                   sizes="(min-width: 1024px) 345px, (min-width: 768px) 310px, (min-width: 640px) 280px, 220px"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   draggable={false}
-                  unoptimized
+                  unoptimized={!provider.image}
                 />
 
                 {/* Bottom vignette for badge legibility */}

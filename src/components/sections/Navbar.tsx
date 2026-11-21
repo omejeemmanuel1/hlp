@@ -61,8 +61,8 @@ export function Navbar() {
               <Image
                 src="/help-logo.svg"
                 alt="Help Logo"
-                width={61}
-                height={36}
+                width={100}
+                height={60}
                 priority
                 className="brightness-0 invert"
               />

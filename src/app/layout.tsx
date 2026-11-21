@@ -7,7 +7,9 @@ import {
   Metal_Mania,
   Lato,
 } from "next/font/google";
+import "lenis/dist/lenis.css";
 import "./globals.css";
+import { SmoothScroll } from "@/components/layout/SmoothScroll";
 
 /**
  * Lato — the navbar menu face from the design (Semi Bold). Lato ships 400 and
@@ -75,7 +77,7 @@ export default function RootLayout({
       className={`${geistSans.variable} ${geistMono.variable} ${playfairDisplay.variable} ${fraunces.variable} ${metalMania.variable} ${lato.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col bg-background text-foreground">
-        {children}
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );

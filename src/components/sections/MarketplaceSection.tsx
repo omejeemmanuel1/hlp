@@ -54,12 +54,12 @@ const CATEGORIES: Category[] = [
     label: "Cleaning & Housekeeping",
     shortLabel: "Cleaning & Housekeeping",
     items: [
-      { title: "Deep home clean" },
-      { title: "Laundry care" },
-      { title: "Kitchen sanitising" },
-      { title: "Carpet wash" },
-      { title: "Window cleaning" },
-      { title: "Move-out clean" },
+      { title: "Deep home clean", image: "/images/cleaning/cleaning_1.jpg" },
+      { title: "Laundry care", image: "/images/cleaning/cleaning_2.jpg" },
+      { title: "Kitchen sanitising", image: "/images/cleaning/cleaning_3.jpg" },
+      { title: "Carpet wash", image: "/images/cleaning/cleaning_4.jpg" },
+      { title: "Window cleaning", image: "/images/cleaning/cleaning_5.jpg" },
+      { title: "Move-out clean", image: "/images/cleaning/cleaning_6.jpg" },
     ],
   },
   {

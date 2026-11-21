@@ -24,19 +24,19 @@ export function Button({
 
   const variants = {
     primary:
-      "bg-[var(--color-primary)] text-[var(--color-primary-foreground)] hover:bg-[var(--color-primary-hover)] focus-visible:outline-[var(--color-primary)]",
+      "bg-primary text-primary-foreground hover:bg-primary-hover focus-visible:outline-primary",
     secondary:
-      "bg-[var(--color-secondary)] text-[var(--color-secondary-foreground)] hover:bg-[var(--color-secondary-hover)] focus-visible:outline-[var(--color-secondary)]",
+      "bg-secondary text-secondary-foreground hover:bg-secondary-hover focus-visible:outline-secondary",
     outline:
-      "border border-[var(--color-border)] bg-transparent text-[var(--color-text)] hover:bg-[var(--color-surface)] focus-visible:outline-[var(--color-primary)]",
+      "border border-border bg-transparent text-foreground hover:bg-surface focus-visible:outline-primary",
     ghost:
-      "bg-transparent text-[var(--color-text)] hover:bg-[var(--color-surface)] focus-visible:outline-[var(--color-primary)]",
+      "bg-transparent text-foreground hover:bg-surface focus-visible:outline-primary",
   };
 
   const sizes = {
-    sm: "h-8 px-3 text-sm rounded-[var(--radius-sm)]",
-    md: "h-10 px-5 text-sm rounded-[var(--radius-md)]",
-    lg: "h-12 px-7 text-base rounded-[var(--radius-md)]",
+    sm: "h-8 px-3 text-sm rounded-sm",
+    md: "h-10 px-5 text-sm rounded-md",
+    lg: "h-12 px-7 text-base rounded-md",
   };
 
   return (

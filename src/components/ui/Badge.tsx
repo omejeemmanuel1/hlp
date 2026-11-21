@@ -16,12 +16,9 @@ export function Badge({
   className,
 }: BadgeProps) {
   const variants = {
-    default:
-      "bg-[var(--color-surface)] text-[var(--color-text)] border border-[var(--color-border)]",
-    accent:
-      "bg-[var(--color-accent-subtle)] text-[var(--color-accent)] border border-[var(--color-accent-border)]",
-    muted:
-      "bg-transparent text-[var(--color-muted)] border border-[var(--color-border)]",
+    default: "bg-surface text-foreground border border-border",
+    accent: "bg-accent-subtle text-accent border border-accent-border",
+    muted: "bg-transparent text-muted border border-border",
   };
 
   return (

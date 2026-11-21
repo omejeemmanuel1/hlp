@@ -132,10 +132,9 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
     <section
       ref={sectionRef}
       className={cn(
-        "relative overflow-hidden py-12 sm:py-16 lg:py-20",
+        "relative overflow-hidden bg-providers py-12 sm:py-16 lg:py-20",
         className
       )}
-      style={{ backgroundColor: "#ded8cb6b" }}
       aria-label="Professional Service Providers"
     >
       {/* Multitone noise overlay matching Figma settings (Size 1.1, Density 46%, Opacity 39%) */}
@@ -161,7 +160,7 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
           transition={{ duration: 0.6, ease: EASE }}
           className="max-w-2xl"
         >
-          <h2 className="font-fraunces text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl lg:leading-[1.15]">
+          <h2 className="font-fraunces text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl lg:leading-tight">
             All your professional Service Providers in one place
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
@@ -245,7 +244,7 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
                   alt={provider.name}
                   fill
                   sizes="(min-width: 1024px) 345px, (min-width: 768px) 310px, (min-width: 640px) 280px, 220px"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   draggable={false}
                   unoptimized
                 />
@@ -258,7 +257,7 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
 
                 {/* Frosted pill badge */}
                 <div className="absolute bottom-4 left-4 z-10 flex items-center rounded-full border border-white/25 bg-black/50 px-4 py-1.5 backdrop-blur-md shadow-sm sm:bottom-5 sm:left-5">
-                  <span className="text-[11px] font-medium text-white sm:text-xs tracking-wide whitespace-nowrap">
+                  <span className="text-xs font-medium text-white tracking-wide whitespace-nowrap">
                     {provider.name}
                   </span>
                 </div>

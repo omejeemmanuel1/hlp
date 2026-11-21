@@ -179,7 +179,7 @@ interface AccordionItemProps {
 
 function AccordionItem({ item, isOpen, onToggle }: AccordionItemProps) {
   return (
-    <div className="border-b border-[#e6e6e6] last:border-b-0">
+    <div className="border-b border-border last:border-b-0">
       {/* Question row */}
       <button
         onClick={onToggle}
@@ -191,7 +191,7 @@ function AccordionItem({ item, isOpen, onToggle }: AccordionItemProps) {
         </span>
 
         {/* Toggle button — circular, bordered, 44×44px */}
-        <span className="flex-shrink-0 w-11 h-11 rounded-full border border-[#e6e6e6] bg-white flex items-center justify-center overflow-hidden">
+        <span className="flex-shrink-0 w-11 h-11 rounded-full border border-border bg-white flex items-center justify-center overflow-hidden">
           {isOpen ? <MinusIconSmall /> : <PlusIconSmall />}
         </span>
       </button>
@@ -207,8 +207,8 @@ function AccordionItem({ item, isOpen, onToggle }: AccordionItemProps) {
             transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="overflow-hidden"
           >
-            <div className="mx-7 mb-5 bg-[#f6f7f9] border border-[#e6e6e6]">
-              <p className="font-lato text-sm text-muted leading-relaxed tracking-[0.2px] p-4">
+            <div className="mx-7 mb-5 bg-faq-answer border border-border">
+              <p className="font-lato text-sm text-muted leading-relaxed tracking-wide p-4">
                 {item.answer}
               </p>
             </div>
@@ -238,7 +238,7 @@ export function FAQSection() {
   };
 
   return (
-    <section ref={ref} className="py-16 sm:py-20 lg:py-28" style={{ backgroundColor: "#efeee8" }}>
+    <section ref={ref} className="bg-faq py-16 sm:py-20 lg:py-28">
       <Container>
         <motion.div
           initial={{ opacity: 0, y: 32 }}
@@ -251,22 +251,22 @@ export function FAQSection() {
           ---------------------------------------------------------------- */}
           <div className="flex flex-col">
             {/* Heading */}
-            <h2 className="font-fraunces font-bold text-2xl sm:text-3xl lg:text-4xl text-foreground leading-[1.207] tracking-[0.72px] capitalize">
+            <h2 className="font-fraunces font-bold text-2xl sm:text-3xl lg:text-4xl text-foreground leading-tight tracking-wide capitalize">
               Do you have Questions ?
             </h2>
 
             {/* Sub-heading */}
-            <p className="mt-3 font-lato text-base text-muted leading-7 tracking-[0.2px]">
+            <p className="mt-3 font-lato text-base text-muted leading-7 tracking-wide">
               We have answers for you
             </p>
 
             {/* Tab switcher pill */}
-            <div className="mt-6 flex bg-white border border-[#e6e6e6] rounded-full h-[48px] w-fit overflow-hidden p-[6px] gap-1">
+            <div className="mt-6 flex bg-white border border-border rounded-full h-12 w-fit overflow-hidden p-1.5 gap-1">
               <button
                 onClick={() => handleTabChange("clients")}
-                className={`px-4 rounded-full font-lato font-semibold text-sm leading-5 tracking-[0.32px] transition-all duration-300 whitespace-nowrap ${
+                className={`px-4 rounded-full font-lato font-semibold text-sm leading-5 tracking-wide transition-all duration-300 whitespace-nowrap ${
                   activeTab === "clients"
-                    ? "bg-white shadow-[0px_1px_11.1px_rgba(0,0,0,0.1)] text-foreground"
+                    ? "bg-white shadow-sm text-foreground"
                     : "text-muted"
                 }`}
               >
@@ -274,9 +274,9 @@ export function FAQSection() {
               </button>
               <button
                 onClick={() => handleTabChange("providers")}
-                className={`px-4 rounded-full font-lato font-semibold text-sm leading-5 tracking-[0.32px] transition-all duration-300 whitespace-nowrap ${
+                className={`px-4 rounded-full font-lato font-semibold text-sm leading-5 tracking-wide transition-all duration-300 whitespace-nowrap ${
                   activeTab === "providers"
-                    ? "bg-white shadow-[0px_1px_11.1px_rgba(0,0,0,0.1)] text-foreground"
+                    ? "bg-white shadow-sm text-foreground"
                     : "text-muted"
                 }`}
               >
@@ -285,7 +285,7 @@ export function FAQSection() {
             </div>
 
             {/* Phone app screenshot */}
-            <div className="mt-8 relative w-[280px] lg:w-[323px] aspect-square rounded-[12.667px] overflow-hidden flex-shrink-0">
+            <div className="mt-8 relative w-72 lg:w-80 aspect-square rounded-xl overflow-hidden shrink-0">
               <Image
                 src="https://placehold.co/323x323/e8e4dc/333333?text=App+Screenshot"
                 alt="Help App screenshot"
@@ -303,7 +303,7 @@ export function FAQSection() {
             initial={{ opacity: 0, y: 24 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-white border border-[#e6e6e6] rounded-lg overflow-hidden"
+            className="bg-white border border-border rounded-lg overflow-hidden"
           >
             <AnimatePresence mode="wait">
               <motion.div

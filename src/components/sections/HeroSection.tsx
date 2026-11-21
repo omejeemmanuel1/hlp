@@ -43,7 +43,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="font-fraunces italic text-white/95 text-lg sm:text-3xl lg:text-[34px] font-extralight mb-2 sm:mb-5 select-none"
+            className="font-fraunces italic text-white/95 text-lg sm:text-3xl lg:text-4xl font-extralight mb-2 sm:mb-5 select-none"
           >
             Save Time, Save Money
           </motion.p>
@@ -53,7 +53,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="font-bold font-lato text-2xl sm:text-5xl md:text-6xl lg:text-[76px] tracking-tight leading-[1.18] max-w-4xl mx-auto mb-5 sm:mb-14 text-white drop-shadow-sm"
+            className="font-bold font-lato text-2xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-tight max-w-4xl mx-auto mb-5 sm:mb-14 text-white drop-shadow-sm"
           >
             Find The Best Artisan <br className="hidden sm:inline" />
             <span className="sm:hidden">For Your Service <br /> Needs</span>
@@ -68,7 +68,7 @@ export function HeroSection() {
             className="flex flex-col sm:flex-row items-center gap-0 sm:gap-6"
           >
             {/* QR Code Container */}
-            <div className="bg-white rounded-2xl sm:rounded-sm p-2.5 sm:p-2 flex items-center justify-center transition-transform duration-200 hover:scale-[1.02] shadow-xl">
+            <div className="bg-white rounded-2xl sm:rounded-sm p-2.5 sm:p-2 flex items-center justify-center transition-transform duration-200 hover:scale-105 shadow-xl">
               <QrCode
                 size={100}
                 className="w-24 h-24 sm:w-30 sm:h-30 text-black"

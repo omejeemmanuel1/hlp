@@ -134,7 +134,7 @@ function SectionHeader({ className }: { className?: string }) {
       </div>
 
       {/* Right — description paragraph */}
-      <p className="max-w-md font-lato self-start text-right font-semibold text-xs leading-relaxed text-[#545454] sm:text-sm">
+      <p className="max-w-md font-lato self-start text-right font-semibold text-xs leading-relaxed text-text-secondary sm:text-sm">
         Help App is built on four principles: partnership, seamless connection,
         user autonomy, and safety and trust. We make it easy for people to find
         and reach the services, products they need, without confusion or
@@ -177,22 +177,22 @@ function TimelineStep({
       {/* Dot — sits at the top of the card, centred on the rail. `relative`
           makes the dot a positioned element so it paints ABOVE the absolutely
           positioned rail instead of underneath it. */}
-      <div className="flex w-[18px] shrink-0 justify-center">
+      <div className="flex w-4.5 shrink-0 justify-center">
         <span
           aria-hidden="true"
-          className="relative mt-1 block size-[18px] rounded-full bg-brand-purple"
+          className="relative mt-1 block size-4.5 rounded-full bg-brand-purple"
         />
       </div>
 
       {/* Card */}
       <motion.div
         style={{ borderColor, boxShadow }}
-        className="flex-1 rounded-[12px] border bg-white px-6 py-4 [@media(min-height:900px)]:py-5"
+        className="flex-1 rounded-xl border bg-white px-6 py-4 [@media(min-height:900px)]:py-5"
       >
-        <h3 className="font-lato text-base font-bold leading-[1.2] tracking-tight text-foreground lg:text-base">
+        <h3 className="font-lato text-base font-bold leading-tight tracking-tight text-foreground lg:text-base">
           {step.title}
         </h3>
-        <p className="mt-1.5 font-lato text-xs leading-[1.5] text-muted">
+        <p className="mt-1.5 font-lato text-xs leading-normal text-muted">
           {step.description}
         </p>
       </motion.div>
@@ -220,7 +220,7 @@ function PinnedBuiltFor() {
 
           {/* Steps + Phone grid — both columns stretch to the same row height
               (no items-center) so the timeline and the phone stay levelled. */}
-          <div className="mt-3 grid flex-1 grid-cols-[minmax(0,5fr)_minmax(0,5fr)] gap-8 [@media(min-height:900px)]:mt-6 lg:gap-12">
+          <div className="mt-3 grid flex-1 grid-cols-2 gap-8 [@media(min-height:900px)]:mt-6 lg:gap-12">
             {/* Left — timeline */}
             <TimelineColumn progress={scrollYProgress} />
 
@@ -244,7 +244,7 @@ function TimelineColumn({ progress }: { progress: MotionValue<number> }) {
       {/* Continuous rail — from the first dot to the bottom of the last card */}
       <span
         aria-hidden="true"
-        className="absolute bottom-0 left-[7px] top-[13px] w-1 rounded-full bg-timeline-rail"
+        className="absolute bottom-0 left-1.75 top-3.5 w-1 rounded-full bg-timeline-rail"
       />
       {STEPS.map((step, i) => (
         <TimelineStep key={step.title} step={step} index={i} progress={progress} />
@@ -284,7 +284,7 @@ function PhoneFrame({
 
   return (
     <motion.div style={{ opacity }} className="absolute inset-0">
-      <div className="mx-auto aspect-[570/634] h-full max-w-full overflow-hidden rounded-[24px]">
+      <div className="mx-auto aspect-570/634 h-full max-w-full overflow-hidden rounded-3xl">
         <Image
           src={step.frameImage}
           alt={`Help App — ${step.title}`}
@@ -368,7 +368,7 @@ function MobileStackedCard({
     >
       <motion.div
         style={isLast ? undefined : { scale, opacity, y: translateY }}
-        className="overflow-hidden rounded-[24px] bg-white shadow-[0_8px_30px_-8px_rgba(0,0,0,0.15)]"
+        className="overflow-hidden rounded-3xl bg-white shadow-lg"
       >
         {/* Number + title + description */}
         <div className="px-6 pt-6">
@@ -416,7 +416,7 @@ export function BuiltForSection() {
             {STEPS.map((step, i) => (
               <div
                 key={step.title}
-                className="overflow-hidden rounded-[24px] bg-white shadow-[0_8px_30px_-8px_rgba(0,0,0,0.15)]"
+                className="overflow-hidden rounded-3xl bg-white shadow-lg"
               >
                 <div className="px-6 pt-6">
                   <span className="font-fraunces text-3xl font-bold text-foreground">

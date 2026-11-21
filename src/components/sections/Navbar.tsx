@@ -78,7 +78,7 @@ export function Navbar() {
               <Link
                 key={item.label}
                 href={item.href}
-                className="font-lato text-[15px] font-bold text-white/90 hover:text-white transition-colors duration-150 focus-visible:outline-white focus-visible:rounded"
+                className="font-lato text-sm font-bold text-white/90 hover:text-white transition-colors duration-150 focus-visible:outline-white focus-visible:rounded"
               >
                 {item.label}
               </Link>

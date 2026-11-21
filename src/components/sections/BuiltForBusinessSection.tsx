@@ -114,7 +114,7 @@ export function BuiltForBusinessSection({
                     {card.title}
                   </span>
 
-                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-white/60 text-white transition-all duration-300 group-hover:scale-105 group-hover:border-white group-hover:bg-white group-hover:text-black sm:h-9 sm:w-9">
+                  <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-white/60 text-white transition-all duration-300 group-hover:scale-105 group-hover:border-white group-hover:bg-white group-hover:text-black sm:h-9 sm:w-9">
                     <HugeiconsIcon
                       icon={ArrowUpRight01Icon}
                       size={18}

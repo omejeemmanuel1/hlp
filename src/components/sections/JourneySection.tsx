@@ -116,7 +116,7 @@ function ProgressRail({ progress }: { progress?: MotionValue<number> }) {
 function JourneyHeader() {
   return (
     <>
-      <h2 className="font-fraunces text-[2rem] font-bold leading-[1.15] tracking-tight md:text-3xl">
+      <h2 className="font-fraunces text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
         Let&rsquo;s take you on a journey
       </h2>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-secondary">

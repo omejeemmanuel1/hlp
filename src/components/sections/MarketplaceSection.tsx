@@ -231,7 +231,7 @@ export function MarketplaceSection() {
         <header className="max-w-2xl">
           <h2
             id="marketplace-heading"
-            className="font-fraunces text-[22px] font-bold leading-[1.08] tracking-tight sm:text-3xl lg:text-[36px]"
+            className="font-fraunces text-2xl font-bold leading-tight tracking-tight sm:text-3xl lg:text-4xl"
           >
             Everything Your{" "}
             {/* Mobile stacks "Home" onto the second line; desktop keeps it
@@ -313,7 +313,7 @@ export function MarketplaceSection() {
                 role="img"
                 aria-label={`${item} — image placeholder`}
                 className={cn(
-                  "flex aspect-[4/5] w-[46vw] shrink-0 items-center justify-center rounded-md border border-border/70 sm:w-[220px] lg:w-[260px]",
+                  "flex aspect-[4/5] w-[46vw] shrink-0 items-center justify-center rounded-md border border-border/70 sm:w-56 lg:w-64",
                   TILE_TONES[(categoryIndex + itemIndex) % TILE_TONES.length]
                 )}
               >

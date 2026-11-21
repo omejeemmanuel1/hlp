@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
@@ -20,14 +21,18 @@ import { cn } from "@/lib/utils";
  * scrolling and clicking always agree on the purple indicator.
  */
 
+interface MarketplaceItem {
+  title: string;
+  image?: string;
+}
+
 interface Category {
   id: string;
   /** Full label, used from the tablet breakpoint up. */
   label: string;
   /** Shorter label for the two-column mobile tab grid. */
   shortLabel: string;
-  /** Placeholder tiles for now — real imagery lands later. */
-  items: string[];
+  items: MarketplaceItem[];
 }
 
 const CATEGORIES: Category[] = [
@@ -36,12 +41,12 @@ const CATEGORIES: Category[] = [
     label: "Beauty & Personal Care",
     shortLabel: "Beauty & Personal Care",
     items: [
-      "Skincare set",
-      "Signature fragrance",
-      "Salon hair styling",
-      "Makeup kit",
-      "Nail care",
-      "Spa treatment",
+      { title: "Skincare set", image: "/images/beauty-products/beauty_1.jpg" },
+      { title: "Signature fragrance", image: "/images/beauty-products/beauty_2.jpg" },
+      { title: "Salon hair styling", image: "/images/beauty-products/beauty_3.jpg" },
+      { title: "Makeup kit", image: "/images/beauty-products/beauty_4.jpg" },
+      { title: "Nail care", image: "/images/beauty-products/beauty_5.jpg" },
+      { title: "Spa treatment", image: "/images/beauty-products/beauty_6.jpg" },
     ],
   },
   {
@@ -49,12 +54,12 @@ const CATEGORIES: Category[] = [
     label: "Cleaning & Housekeeping",
     shortLabel: "Cleaning & Housekeeping",
     items: [
-      "Deep home clean",
-      "Laundry care",
-      "Kitchen sanitising",
-      "Carpet wash",
-      "Window cleaning",
-      "Move-out clean",
+      { title: "Deep home clean" },
+      { title: "Laundry care" },
+      { title: "Kitchen sanitising" },
+      { title: "Carpet wash" },
+      { title: "Window cleaning" },
+      { title: "Move-out clean" },
     ],
   },
   {
@@ -62,12 +67,12 @@ const CATEGORIES: Category[] = [
     label: "Installations & Repairs",
     shortLabel: "Installations & Repairs",
     items: [
-      "Air-conditioner fitting",
-      "Electrical repair",
-      "Plumbing fix",
-      "Carpentry work",
-      "TV mounting",
-      "Interior painting",
+      { title: "Air-conditioner fitting" },
+      { title: "Electrical repair" },
+      { title: "Plumbing fix" },
+      { title: "Carpentry work" },
+      { title: "TV mounting" },
+      { title: "Interior painting" },
     ],
   },
   {
@@ -75,12 +80,12 @@ const CATEGORIES: Category[] = [
     label: "Event & Interior decoration",
     shortLabel: "Events & Decorations",
     items: [
-      "Event styling",
-      "Interior decor",
-      "Table settings",
-      "Floral design",
-      "Lighting setup",
-      "Catering setup",
+      { title: "Event styling" },
+      { title: "Interior decor" },
+      { title: "Table settings" },
+      { title: "Floral design" },
+      { title: "Lighting setup" },
+      { title: "Catering setup" },
     ],
   },
 ];
@@ -309,19 +314,29 @@ export function MarketplaceSection() {
           >
             {category.items.map((item, itemIndex) => (
               <div
-                key={item}
+                key={item.title}
                 role="img"
-                aria-label={`${item} — image placeholder`}
+                aria-label={`${item.title} — ${item.image ? "product image" : "placeholder"}`}
                 className={cn(
-                  "flex aspect-[4/5] w-[46vw] shrink-0 items-center justify-center rounded-md border border-border/70 sm:w-56 lg:w-64",
-                  TILE_TONES[(categoryIndex + itemIndex) % TILE_TONES.length]
+                  "relative flex aspect-[4/5] w-[46vw] shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/70 sm:w-56 lg:w-64",
+                  !item.image && TILE_TONES[(categoryIndex + itemIndex) % TILE_TONES.length]
                 )}
               >
-                <HugeiconsIcon
-                  icon={Image01Icon}
-                  size={24}
-                  className="text-foreground/15"
-                />
+                {item.image ? (
+                  <Image
+                    src={item.image}
+                    alt={item.title}
+                    fill
+                    sizes="(min-width: 1024px) 256px, (min-width: 640px) 224px, 46vw"
+                    className="object-cover transition-transform duration-300 hover:scale-105"
+                  />
+                ) : (
+                  <HugeiconsIcon
+                    icon={Image01Icon}
+                    size={24}
+                    className="text-foreground/15"
+                  />
+                )}
               </div>
             ))}
           </div>

@@ -67,12 +67,12 @@ const CATEGORIES: Category[] = [
     label: "Installations & Repairs",
     shortLabel: "Installations & Repairs",
     items: [
-      { title: "Air-conditioner fitting" },
-      { title: "Electrical repair" },
-      { title: "Plumbing fix" },
-      { title: "Carpentry work" },
-      { title: "TV mounting" },
-      { title: "Interior painting" },
+      { title: "Air-conditioner fitting", image: "/images/installation/repair_1.jpg" },
+      { title: "Electrical repair", image: "/images/installation/repair_2.jpg" },
+      { title: "Plumbing fix", image: "/images/installation/repair_3.jpg" },
+      { title: "Carpentry work", image: "/images/installation/repair_4.jpg" },
+      { title: "TV mounting", image: "/images/installation/repair_5.jpg" },
+      { title: "Interior painting", image: "/images/installation/repair_6.jpg" },
     ],
   },
   {

@@ -59,7 +59,7 @@ const PROVIDERS: ServiceProvider[] = [
   {
     id: "plumber",
     name: "Chinedu the Plumber",
-    placeholderColor: PLACEHOLDER_COLORS[4],
+    image: "/images/plumber.jpg",
   },
 ];
 

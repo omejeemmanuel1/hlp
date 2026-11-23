@@ -146,10 +146,10 @@ function ProgressRail({ progress }: { progress?: MotionValue<number> }) {
 function JourneyHeader() {
   return (
     <>
-      <h2 className="font-fraunces text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
+      <h2 className="font-fraunces text-xl font-bold leading-tight tracking-tight sm:text-3xl">
         Let&rsquo;s take you on a journey
       </h2>
-      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-secondary">
+      <p className="mt-2 max-w-2xl text-xs leading-relaxed text-text-secondary sm:text-sm">
         From a leaking pipe to a power cut, home emergencies never pick a good
         time. Follow one such day — and see how Help turns it around in four
         small steps.
@@ -174,7 +174,7 @@ function HeaderBand({
   return (
     <div
       className={cn(
-        "-mx-8 shrink-0 bg-white px-8 pb-6 sm:-mx-12 sm:px-12 sm:pb-8 md:mx-0 md:bg-transparent md:px-0 md:pb-0",
+        "-mx-8 shrink-0 bg-white px-8 pb-5 sm:-mx-12 sm:px-12 sm:pb-8 md:mx-0 md:bg-transparent md:px-0 md:pb-0",
         pull
       )}
     >
@@ -200,16 +200,16 @@ function FeatureContent({
       <div className="flex w-full gap-3 sm:gap-4 md:gap-5">
         <ProgressRail progress={progress} />
 
-        <div className="flex w-full min-w-0 flex-col gap-7 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-stretch md:gap-6 lg:gap-10">
+        <div className="flex w-full min-w-0 flex-col gap-7 [@media(max-height:700px)]:gap-4 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-stretch md:gap-6 lg:gap-10">
           {/* Number, title, copy — above the image on phones, beside it from md up */}
           <div className="flex flex-col justify-center">
-            <p className="font-metal-mania text-outline text-5xl leading-none md:text-6xl">
+            <p className="font-metal-mania text-outline text-5xl leading-none [@media(max-height:700px)]:text-4xl md:text-6xl">
               {feature.label}
             </p>
             <h3 className="mt-2 font-fraunces text-xl font-semibold tracking-tight">
               {feature.title}
             </h3>
-            <div className="mt-2 max-w-sm space-y-3 text-sm leading-relaxed text-text-secondary">
+            <div className="mt-2 max-w-sm space-y-2.5 text-[13px] leading-relaxed text-text-secondary [@media(max-height:700px)]:space-y-1.5 [@media(max-height:700px)]:text-xs [@media(max-height:700px)]:leading-snug sm:space-y-3 sm:text-sm">
               {feature.body.map((block) => (
                 <p
                   key={block.text}
@@ -221,11 +221,14 @@ function FeatureContent({
             </div>
           </div>
 
-          {/* Story image — 4:3 on phones (per the mobile design), with the
-              design's padding-top between it and the copy. It shrinks only if
-              a short viewport runs out of room. From md up it is a 7:5 frame
-              that defines the row height and the rail stretches to match. */}
-          <div className="relative aspect-[4/3] w-full min-h-32 shrink overflow-hidden rounded-md md:aspect-[7/5] md:min-h-0">
+          {/* Story image — 4:3 on phones when there's room, but it shrinks to
+              whatever height is left under the copy so longer steps never push
+              it past the pinned viewport's bottom edge (no minimum, otherwise
+              that floor becomes the overflow). On short viewports the copy
+              above it also tightens, so there is always a usable image left.
+              From md up it is a 7:5 frame that defines the row height and the
+              rail stretches to match. */}
+          <div className="relative aspect-[4/3] w-full min-h-0 shrink overflow-hidden rounded-md md:aspect-[7/5] md:shrink-0">
             <Image
               src={feature.image}
               alt={feature.imageAlt}
@@ -304,10 +307,10 @@ function PinnedJourney() {
       <div className="noise-overlay absolute inset-0" aria-hidden="true" />
 
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
-        <Container className="flex flex-1 flex-col justify-center pt-10 pb-6 sm:py-14">
+        <Container className="flex flex-1 flex-col justify-center pt-8 pb-5 sm:py-14">
           {/* On phones the heading sits on its own full-bleed white band; from
               md up it floats directly on the greige canvas. */}
-          <HeaderBand pull="-mt-10 pt-10 sm:-mt-14 sm:pt-14 md:mt-0 md:pt-0">
+          <HeaderBand pull="-mt-8 pt-8 sm:-mt-14 sm:pt-14 md:mt-0 md:pt-0">
             <motion.header
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -318,7 +321,7 @@ function PinnedJourney() {
             </motion.header>
           </HeaderBand>
 
-          <div className="relative mt-8 min-h-0 flex-1 sm:mt-16">
+          <div className="relative mt-6 min-h-0 flex-1 sm:mt-16">
             {FEATURES.map((feature, index) => (
               <FeaturePanel
                 key={feature.label}

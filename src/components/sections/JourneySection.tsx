@@ -149,7 +149,7 @@ function JourneyHeader() {
       <h2 className="font-fraunces text-xl font-bold leading-tight tracking-tight sm:text-3xl">
         Let&rsquo;s take you on a journey
       </h2>
-      <p className="mt-2 max-w-2xl text-xs leading-relaxed text-text-secondary sm:text-sm">
+      <p className="mt-2 max-w-2xl text-xs leading-relaxed text-text-secondary sm:text-base">
         From a leaking pipe to a power cut, home emergencies never pick a good
         time. Follow one such day — and see how Help turns it around in four
         small steps.
@@ -206,10 +206,10 @@ function FeatureContent({
             <p className="font-metal-mania text-outline text-5xl leading-none [@media(max-height:700px)]:text-4xl md:text-6xl">
               {feature.label}
             </p>
-            <h3 className="mt-2 font-fraunces text-xl font-semibold tracking-tight">
+            <h3 className="mt-2 font-fraunces text-xl font-semibold tracking-tight sm:text-2xl">
               {feature.title}
             </h3>
-            <div className="mt-2 max-w-sm space-y-2.5 text-[13px] leading-relaxed text-text-secondary [@media(max-height:700px)]:space-y-1.5 [@media(max-height:700px)]:text-xs [@media(max-height:700px)]:leading-snug sm:space-y-3 sm:text-sm">
+            <div className="mt-2 max-w-sm space-y-2.5 text-[13px] leading-relaxed text-text-secondary [@media(max-height:700px)]:space-y-1.5 [@media(max-height:700px)]:text-xs [@media(max-height:700px)]:leading-snug sm:max-w-md sm:space-y-3 sm:text-base">
               {feature.body.map((block) => (
                 <p
                   key={block.text}

@@ -13,6 +13,7 @@ import {
 } from "framer-motion";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/utils";
+import { useBuiltForStackCard } from "@/lib/use-built-for-stack-card";
 
 /**
  * "Built For" section — scroll-driven interactive showcase of the Help app's
@@ -35,7 +36,40 @@ interface BuiltForStep {
   title: string;
   description: string;
   frameImage: string;
+  tone: "blue" | "green" | "yellow" | "cyan";
 }
+
+interface SectionHeaderProps {
+  className?: string;
+}
+
+interface MobileStackedCardProps {
+  step: BuiltForStep;
+  index: number;
+  progress: MotionValue<number>;
+}
+
+interface MobileCardBodyProps {
+  step: BuiltForStep;
+  index: number;
+  fill?: boolean;
+}
+
+const CARD_TONES: Record<BuiltForStep["tone"], string> = {
+  blue: "bg-built-for-card-blue",
+  green: "bg-built-for-card-green",
+  yellow: "bg-built-for-card-yellow",
+  cyan: "bg-built-for-card-cyan",
+};
+
+const FRAME_TONES: Record<BuiltForStep["tone"], string> = {
+  blue: "bg-built-for-frame-blue",
+  green: "bg-built-for-frame-green",
+  yellow: "bg-built-for-frame-yellow",
+  cyan: "bg-built-for-frame-cyan",
+};
+
+const CARD_LAYERS = ["z-30", "z-20", "z-10", "z-0"];
 
 const STEPS: BuiltForStep[] = [
   {
@@ -43,24 +77,28 @@ const STEPS: BuiltForStep[] = [
     description:
       "Create an account in the role of your choice, either as a client or customer who wants to book a provider or order a product, or as a provider or vendor who wants to get booked or sell products.",
     frameImage: "/images/blue_Frame.png",
+    tone: "blue",
   },
   {
     title: "Browse Services Or Products",
     description:
       "Browse trusted service providers for jobs like cleaning, repairs, and beauty, or explore products from vendors near you, including food, groceries, and everyday items",
     frameImage: "/images/green_Frame.png",
+    tone: "green",
   },
   {
     title: "Book or Order",
     description:
       "Found what you need? Book a service provider for the job, or order a product and have it delivered to you. Pick a time or add items to your cart, check your details, and confirm when you are ready.",
     frameImage: "/images/yellow_Frame.png",
+    tone: "yellow",
   },
   {
     title: "Fast & Speedy Delivery",
     description:
       "Whether you are booking a service or ordering a product, you get it fast. Providers arrive on time, and riders bring your order straight to your door without delay",
     frameImage: "/images/light_Blue_Frame.png",
+    tone: "cyan",
   },
 ];
 
@@ -101,7 +139,7 @@ function useStepOpacity(progress: MotionValue<number>, index: number) {
 
 /* ─── Shared header ──────────────────────────────────────────────── */
 
-function SectionHeader({ className }: { className?: string }) {
+function SectionHeader({ className }: SectionHeaderProps) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, amount: 0.1 });
 
@@ -134,7 +172,7 @@ function SectionHeader({ className }: { className?: string }) {
       </div>
 
       {/* Right — description paragraph */}
-      <p className="max-w-md font-lato self-start text-right font-semibold text-xs leading-relaxed text-text-secondary sm:text-sm">
+      <p className="max-w-md font-lato self-start text-left font-semibold text-xs leading-relaxed text-text-secondary sm:text-sm md:text-right">
         Help App is built on four principles: partnership, seamless connection,
         user autonomy, and safety and trust. We make it easy for people to find
         and reach the services, products they need, without confusion or
@@ -187,7 +225,7 @@ function TimelineStep({
       {/* Card */}
       <motion.div
         style={{ borderColor, boxShadow }}
-        className="flex-1 rounded-xl border bg-background px-5 py-3 [@media(min-height:900px)]:py-4 [@media(max-height:600px)]:py-2"
+        className="flex-1 rounded-sm border bg-background px-5 py-3 [@media(min-height:900px)]:py-4 [@media(max-height:600px)]:py-2"
       >
         <h3 className="font-lato text-base font-bold leading-tight tracking-tight text-foreground lg:text-base">
           {step.title}
@@ -220,7 +258,7 @@ function PinnedBuiltFor() {
 
           {/* Steps + Phone grid — both columns stretch to the same row height
               (no items-center) so the timeline and the phone stay levelled. */}
-          <div className="mt-2 grid flex-1 grid-cols-2 gap-8 [@media(min-height:900px)]:mt-4 lg:gap-12">
+          <div className="mt-6 grid flex-1 grid-cols-2 gap-8 [@media(min-height:900px)]:mt-8 [@media(max-height:600px)]:mt-4 lg:gap-12">
             {/* Left — timeline */}
             <TimelineColumn progress={scrollYProgress} />
 
@@ -284,7 +322,12 @@ function PhoneFrame({
 
   return (
     <motion.div style={{ opacity }} className="absolute inset-0">
-      <div className="mx-auto aspect-570/634 h-full max-w-full overflow-hidden rounded-3xl">
+      <div
+        className={cn(
+          "mx-auto aspect-570/634 h-full max-w-full overflow-hidden rounded-sm",
+          FRAME_TONES[step.tone],
+        )}
+      >
         <Image
           src={step.frameImage}
           alt={`Help App — ${step.title}`}
@@ -298,16 +341,17 @@ function PhoneFrame({
 }
 
 /* ─── Mobile: pinned card stack ─────────────────────────────────────
- * Each card is `sticky` at the same offset, stacked with an increasing
- * z-index. As the page scrolls, the current (topmost) card stays pinned
- * in place while the buffer space below it scrolls past; once that buffer
- * is used up, the *next* card — later in the DOM, higher z-index — reaches
- * its own sticky point and slides up to cover the previous one completely.
- * The covered card gets a gentle scale-down + dim just before it's hidden,
- * for the same layered "cards stacking" depth real card-deck effects have.
+ * The next cards sit ten pixels below the front card. The entire deck stays
+ * pinned while the front card lifts out and the following card moves up.
  * ------------------------------------------------------------------ */
 
 function MobileBuiltFor() {
+  const stackRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({
+    target: stackRef,
+    offset: ["start start", "end end"],
+  });
+
   return (
     <section
       className="bg-canvas md:hidden"
@@ -316,66 +360,50 @@ function MobileBuiltFor() {
       <Container className="py-14">
         <SectionHeader />
 
-        <div className="relative mt-8">
-          {STEPS.map((step, i) => (
-            <MobileStackedCard
-              key={step.title}
-              step={step}
-              index={i}
-              isLast={i === STEPS.length - 1}
-            />
-          ))}
+        <div ref={stackRef} className="relative mt-8 h-built-for-stack-scroll">
+          <div className="sticky top-built-for-stack-top">
+            <div className="relative isolate h-built-for-stack overflow-hidden">
+              {STEPS.map((step, i) => (
+                <MobileStackedCard
+                  key={step.title}
+                  step={step}
+                  index={i}
+                  progress={scrollYProgress}
+                />
+              ))}
+            </div>
+          </div>
         </div>
       </Container>
     </section>
   );
 }
 
-/** One card in the mobile stack. `wrapperRef` + `useScroll` on the wrapper
- *  gives a 0→1 progress for exactly this card's own pinned window, used to
- *  scale/dim it down just before the next card covers it. */
+/** The front card lifts out; each following card moves up one peek distance. */
 function MobileStackedCard({
   step,
   index,
-  isLast,
-}: {
-  step: BuiltForStep;
-  index: number;
-  isLast: boolean;
-}) {
-  const wrapperRef = useRef<HTMLDivElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: wrapperRef,
-    // Progress 0 at the moment this card reaches its sticky position,
-    // 1 once it's about to be fully covered by the next card.
-    offset: ["start start", "end start"],
+  progress,
+}: MobileStackedCardProps) {
+  const { cardRef, controls } = useBuiltForStackCard({
+    progress,
+    index,
+    count: STEP_COUNT,
   });
 
-  const scale = useTransform(scrollYProgress, [0, 1], [1, 0.94]);
-  const opacity = useTransform(scrollYProgress, [0, 0.8, 1], [1, 1, 0.5]);
-  const translateY = useTransform(scrollYProgress, [0, 1], [0, -8]);
-
   return (
-    <div
-      ref={wrapperRef}
-      className="sticky top-20"
-      style={{
-        zIndex: index + 1,
-        // Extra scroll room beneath each card (except the last) so it has
-        // somewhere to stay pinned before the next one slides over it.
-        marginBottom: isLast ? 0 : "42vh",
-      }}
+    <motion.div
+      ref={cardRef}
+      animate={controls}
+      initial={false}
+      className={cn(
+        "built-for-stack-card absolute inset-x-0 top-0 flex h-built-for-stack-card flex-col overflow-hidden rounded-sm",
+        CARD_TONES[step.tone],
+        CARD_LAYERS[index],
+      )}
     >
-      {/* Fixed height + flex column: every card is exactly the same size, so
-          the incoming card always covers the previous one completely — no
-          sliver of the shorter card peeking out from underneath. */}
-      <motion.div
-        style={isLast ? undefined : { scale, opacity, y: translateY }}
-        className="flex h-[calc(100svh-6.5rem)] flex-col overflow-hidden rounded-3xl bg-white shadow-lg"
-      >
-        <MobileCardBody step={step} index={index} fill />
-      </motion.div>
-    </div>
+      <MobileCardBody step={step} index={index} fill />
+    </motion.div>
   );
 }
 
@@ -386,28 +414,30 @@ function MobileCardBody({
   step,
   index,
   fill = false,
-}: {
-  step: BuiltForStep;
-  index: number;
-  fill?: boolean;
-}) {
+}: MobileCardBodyProps) {
   return (
     <>
       {/* Number + title + description */}
-      <div className="px-6 pt-6">
-        <span className="font-fraunces text-3xl font-bold text-foreground">
+      <div className="px-4 pt-4">
+        <span className="font-lato text-3xl font-bold text-foreground">
           {String(index + 1).padStart(2, "0")}
         </span>
         <h3 className="mt-2 font-lato text-xl font-bold text-foreground">
           {step.title}
         </h3>
-        <p className="mt-2 font-lato text-sm leading-relaxed text-muted">
+        <p className="mt-2 font-lato text-sm leading-relaxed text-text-secondary">
           {step.description}
         </p>
       </div>
 
       {/* Phone image — already carries its own colored background */}
-      <div className={cn("mt-5", fill && "min-h-0 flex-1 overflow-hidden")}>
+      <div
+        className={cn(
+          "mx-2 mb-1 mt-4 overflow-hidden rounded-sm",
+          FRAME_TONES[step.tone],
+          fill && "built-for-mobile-image min-h-0 flex-1",
+        )}
+      >
         <Image
           src={step.frameImage}
           alt={`Help App — ${step.title}`}
@@ -438,7 +468,10 @@ export function BuiltForSection() {
             {STEPS.map((step, i) => (
               <div
                 key={step.title}
-                className="overflow-hidden rounded-3xl bg-white shadow-lg"
+                className={cn(
+                  "overflow-hidden rounded-sm",
+                  CARD_TONES[step.tone],
+                )}
               >
                 <MobileCardBody step={step} index={i} />
               </div>

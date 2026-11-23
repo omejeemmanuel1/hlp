@@ -71,54 +71,6 @@ const FAQ_DATA: Record<TabKey, FAQItem[]> = {
 // Inline SVG Icons (from Figma vuesax/linear assets)
 // ---------------------------------------------------------------------------
 
-function MinusIcon() {
-  return (
-    <svg
-      width="40"
-      height="40"
-      viewBox="0 0 40 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M10 20H30"
-        stroke="black"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function PlusIcon() {
-  return (
-    <svg
-      width="40"
-      height="40"
-      viewBox="0 0 40 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M10 20H30"
-        stroke="black"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M20 30V10"
-        stroke="black"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-// Scaled-down versions for the UI (28×28 viewBox drawn in 40×40 space)
 function MinusIconSmall() {
   return (
     <svg
@@ -172,49 +124,56 @@ function PlusIconSmall() {
 
 interface AccordionItemProps {
   item: FAQItem;
-  index: number;
   isOpen: boolean;
+  isLast: boolean;
   onToggle: () => void;
 }
 
-function AccordionItem({ item, isOpen, onToggle }: AccordionItemProps) {
+function AccordionItem({ item, isOpen, isLast, onToggle }: AccordionItemProps) {
   return (
-    <div className="border-b border-border last:border-b-0">
-      {/* Question row */}
-      <button
-        onClick={onToggle}
-        className="w-full flex items-center justify-between gap-4 px-7 py-5 text-left cursor-pointer"
-        aria-expanded={isOpen}
-      >
-        <span className="font-lato font-bold text-base text-foreground leading-normal">
-          {item.question}
-        </span>
+    <div>
+      <div className="px-7 py-5">
+        {/* Question row — the question sits in its own outlined pill, with the
+            +/- control in a circle immediately after it (design, not
+            right-aligned to the card) */}
+        <button
+          onClick={onToggle}
+          className="flex w-full items-center gap-3.5 text-left cursor-pointer"
+          aria-expanded={isOpen}
+        >
+          <span className="inline-flex items-center rounded-full border border-border bg-white px-5 py-2.5 font-lato font-bold text-base text-foreground leading-normal">
+            {item.question}
+          </span>
 
-        {/* Toggle button — circular, bordered, 44×44px */}
-        <span className="flex-shrink-0 w-11 h-11 rounded-full border border-border bg-white flex items-center justify-center overflow-hidden">
-          {isOpen ? <MinusIconSmall /> : <PlusIconSmall />}
-        </span>
-      </button>
+          {/* Toggle button — circular, bordered, 44×44px */}
+          <span className="flex size-11 flex-shrink-0 items-center justify-center rounded-full border border-border bg-white overflow-hidden">
+            {isOpen ? <MinusIconSmall /> : <PlusIconSmall />}
+          </span>
+        </button>
 
-      {/* Answer panel */}
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            key="answer"
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden"
-          >
-            <div className="mx-7 mb-5 bg-faq-answer border border-border">
-              <p className="font-lato text-sm text-muted leading-relaxed tracking-wide p-4">
-                {item.answer}
-              </p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        {/* Answer panel — inset grey block, borderless */}
+        <AnimatePresence initial={false}>
+          {isOpen && (
+            <motion.div
+              key="answer"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              className="overflow-hidden"
+            >
+              <div className="mt-4 rounded-sm bg-faq-answer px-5 py-4">
+                <p className="font-lato text-sm text-muted leading-relaxed">
+                  {item.answer}
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {/* Divider — inset to the card padding, as in the design */}
+      {!isLast && <div className="mx-7 h-px bg-border" aria-hidden="true" />}
     </div>
   );
 }
@@ -244,7 +203,7 @@ export function FAQSection() {
           initial={{ opacity: 0, y: 32 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 lg:grid-cols-[2fr_3fr] gap-12 lg:gap-16 items-start"
+          className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] gap-12 lg:gap-16 items-start"
         >
           {/* ----------------------------------------------------------------
               Left Column: heading + tab switcher + phone image
@@ -284,15 +243,17 @@ export function FAQSection() {
               </button>
             </div>
 
-            {/* Phone app screenshot */}
-            <div className="mt-8 relative w-72 lg:w-80 aspect-square rounded-xl overflow-hidden shrink-0">
-              <Image
-                src="https://placehold.co/323x323/e8e4dc/333333?text=App+Screenshot"
-                alt="Help App screenshot"
-                fill
-                className="object-cover"
-                unoptimized
-              />
+            {/* QR code card — download the app */}
+            <div className="mt-8 w-64 rounded-xl bg-white p-6 sm:w-72">
+              <div className="relative aspect-square w-full">
+                <Image
+                  src="/images/faq-phone.png"
+                  alt="QR code to download the Help App"
+                  fill
+                  sizes="(min-width: 640px) 288px, 256px"
+                  className="object-contain"
+                />
+              </div>
             </div>
           </div>
 
@@ -317,8 +278,8 @@ export function FAQSection() {
                   <AccordionItem
                     key={item.question}
                     item={item}
-                    index={index}
                     isOpen={openIndex === index}
+                    isLast={index === faqs.length - 1}
                     onToggle={() =>
                       setOpenIndex(openIndex === index ? null : index)
                     }

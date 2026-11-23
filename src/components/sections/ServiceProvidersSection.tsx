@@ -236,7 +236,7 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
                 transition={{ duration: 0.55, ease: EASE, delay: index * 0.09 }}
                 className={cn(
-                  "group relative shrink-0 overflow-hidden rounded-xl shadow-sm",
+                  "group relative shrink-0 overflow-hidden rounded-sm shadow-sm",
                   "w-45 sm:w-55 md:w-62.5 lg:w-70",
                   "aspect-4/5"
                 )}

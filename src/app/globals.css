@@ -35,8 +35,8 @@
   --color-journey-bg: #f6f7f9; /* Cool off-white — journey section canvas */
   --color-tile-greige: #ded8cb; /* Warm greige — marketplace placeholder tiles */
   --color-providers-bg: #f6f7f9; /* Cool off-white matching Figma #F6F7F9 — service providers section */
-  --color-faq-bg: #efeee8; /* FAQ section background */
-  --color-faq-answer-bg: #f6f7f9; /* FAQ answer box background */
+  --color-faq-bg: #f6f7f9; /* FAQ section background */
+  --color-faq-answer-bg: #e9ebee; /* FAQ answer box — a step darker than the section */
   --color-footer-bg: #42114a;
   --color-footer-foreground: #f5edf7;
   --color-footer-muted: #cfb7d4;
@@ -46,6 +46,16 @@
 
   /* Timeline — Built For step rail */
   --color-timeline-rail: #f5eaf7;
+
+  /* Built For card deck: opaque tints keep the text surfaces clean. */
+  --color-built-for-frame-blue: #2d7ac8;
+  --color-built-for-frame-green: #32a071;
+  --color-built-for-frame-yellow: #ffbd00;
+  --color-built-for-frame-cyan: #00beff;
+  --color-built-for-card-blue: color-mix(in srgb, var(--color-built-for-frame-blue) 16%, var(--color-bg));
+  --color-built-for-card-green: color-mix(in srgb, var(--color-built-for-frame-green) 16%, var(--color-bg));
+  --color-built-for-card-yellow: color-mix(in srgb, var(--color-built-for-frame-yellow) 16%, var(--color-bg));
+  --color-built-for-card-cyan: color-mix(in srgb, var(--color-built-for-frame-cyan) 16%, var(--color-bg));
 
   /* Frame colors — Built For section phone outlines */
   --color-frame-blue: #3b82f6;
@@ -91,6 +101,14 @@
   --space-12: 48px;
   --space-16: 64px;
   --space-24: 96px;
+
+  /* Reserve all three card edges inside the mobile viewport. */
+  --built-for-stack-peek: 10px;
+  --built-for-stack-top: calc(var(--space-16) + var(--space-4));
+  --built-for-stack-tail: calc(3 * var(--built-for-stack-peek));
+  --built-for-stack-card-height: calc(100svh - var(--built-for-stack-top) - var(--space-6) - var(--built-for-stack-tail));
+  --built-for-stack-height: calc(var(--built-for-stack-card-height) + var(--built-for-stack-tail));
+  --built-for-stack-scroll-height: calc(300svh + var(--built-for-stack-height));
 
   /* --- Shadow --- */
   --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
@@ -146,6 +164,19 @@
 
   /* Timeline */
   --color-timeline-rail: var(--color-timeline-rail);
+
+  --color-built-for-frame-blue: var(--color-built-for-frame-blue);
+  --color-built-for-frame-green: var(--color-built-for-frame-green);
+  --color-built-for-frame-yellow: var(--color-built-for-frame-yellow);
+  --color-built-for-frame-cyan: var(--color-built-for-frame-cyan);
+  --color-built-for-card-blue: var(--color-built-for-card-blue);
+  --color-built-for-card-green: var(--color-built-for-card-green);
+  --color-built-for-card-yellow: var(--color-built-for-card-yellow);
+  --color-built-for-card-cyan: var(--color-built-for-card-cyan);
+  --spacing-built-for-stack-top: var(--built-for-stack-top);
+  --spacing-built-for-stack-card: var(--built-for-stack-card-height);
+  --spacing-built-for-stack: var(--built-for-stack-height);
+  --spacing-built-for-stack-scroll: var(--built-for-stack-scroll-height);
 
   /* Frame colors */
   --color-frame-blue: var(--color-frame-blue);
@@ -231,6 +262,31 @@
    UTILITIES
    ========================================================= */
 @layer utilities {
+  /* Initial placement works before the scroll controls attach. */
+  .built-for-stack-card:nth-child(2) {
+    transform: translateY(var(--built-for-stack-peek));
+  }
+
+  .built-for-stack-card:nth-child(3) {
+    transform: translateY(calc(2 * var(--built-for-stack-peek)));
+  }
+
+  .built-for-stack-card:nth-child(4) {
+    transform: translateY(var(--built-for-stack-tail));
+  }
+
+  .built-for-mobile-image {
+    container-name: built-for-phone;
+    container-type: size;
+  }
+
+  /* Keep the whole phone visible when a short screen leaves a wider slot. */
+  @container built-for-phone (min-aspect-ratio: 570/634) {
+    .built-for-mobile-image > img {
+      object-fit: contain;
+    }
+  }
+
   .footer-banner {
     background-image: url("/images/footer/banner-texture.webp");
   }

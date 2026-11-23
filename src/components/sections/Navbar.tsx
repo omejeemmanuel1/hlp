@@ -1,15 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowUpRight01Icon,
+  ArrowRight01Icon,
   Menu01Icon,
   Cancel01Icon,
 } from "@hugeicons/core-free-icons";
 import { Container } from "@/components/layout/Container";
-import { Logo } from "@/components/ui/Logo";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
@@ -25,12 +25,33 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Contact Us", href: "#contact" },
 ];
 
+const MOBILE_NAV_ITEMS: NavItem[] = [
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "#about" },
+  { label: "Business", href: "#business" },
+  { label: "Marketplace", href: "#marketplace" },
+  { label: "Contact Us", href: "#contact" },
+];
+
 /**
  * Navbar section — floating transparent header overlaid on hero background.
  * Matches design with brand logo, centered navigation links, and glassmorphic 'Open App' CTA.
+ * Includes full-screen white mobile overlay navigation matching reference design.
  */
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  // Prevent background scroll when mobile navigation is open
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
 
   return (
     <header className="absolute top-0 left-0 right-0 z-50 w-full transition-all duration-200">
@@ -63,6 +84,7 @@ export function Navbar() {
                 alt="Help Logo"
                 width={100}
                 height={60}
+                style={{ height: "auto" }}
                 priority
                 className="brightness-0 invert"
               />
@@ -85,7 +107,7 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Right Action CTA (Both Desktop & Mobile) */}
+          {/* Right Action CTA (Desktop) */}
           <div className="flex items-center">
             <Link
               href="#open-app"
@@ -98,37 +120,72 @@ export function Navbar() {
         </div>
       </Container>
 
-      {/* Mobile Drawer Dropdown */}
+      {/* Full-screen Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -10 }}
+            initial={{ opacity: 0, y: -4 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
+            exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="sm:hidden border-b border-white/20 bg-black/85 backdrop-blur-xl px-6 py-6 shadow-2xl"
+            className="fixed inset-0 z-50 flex flex-col bg-white sm:hidden overflow-y-auto"
+            data-lenis-prevent
           >
-            <nav className="flex flex-col gap-4" aria-label="Mobile Navigation">
-              {NAV_ITEMS.map((item) => (
+            {/* Top Bar matching reference */}
+            <div className="flex h-16 items-center justify-between border-b border-border px-5">
+              <div className="flex items-center gap-4">
+                <button
+                  type="button"
+                  onClick={() => setMobileMenuOpen(false)}
+                  aria-label="Close Navigation Menu"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-foreground hover:bg-surface transition-colors cursor-pointer"
+                >
+                  <HugeiconsIcon icon={Cancel01Icon} size={22} />
+                </button>
+                <Link
+                  href="/"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center"
+                  aria-label="Help Home"
+                >
+                  <Image
+                    src="/help-logo.svg"
+                    alt="Help Logo"
+                    width={68}
+                    height={38}
+                    style={{ height: "auto" }}
+                    priority
+                  />
+                </Link>
+              </div>
+
+              <Link
+                href="#open-app"
+                onClick={() => setMobileMenuOpen(false)}
+                className="inline-flex items-center gap-1.5 rounded-full border border-border-strong/60 bg-white px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-surface active:scale-95"
+              >
+                <span>Open App</span>
+                <HugeiconsIcon icon={ArrowUpRight01Icon} size={14} />
+              </Link>
+            </div>
+
+            {/* Mobile Navigation Links */}
+            <nav className="flex flex-col" aria-label="Mobile Navigation">
+              {MOBILE_NAV_ITEMS.map((item) => (
                 <Link
                   key={item.label}
                   href={item.href}
                   onClick={() => setMobileMenuOpen(false)}
-                  className="font-lato text-base font-bold text-white/90 hover:text-white transition-colors py-1"
+                  className="flex items-center justify-between border-b border-border/80 px-6 py-4.5 font-lato text-base font-semibold text-foreground/90 transition-colors hover:bg-surface active:bg-border/40"
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  <HugeiconsIcon
+                    icon={ArrowRight01Icon}
+                    size={18}
+                    className="text-foreground/70"
+                  />
                 </Link>
               ))}
-              <div className="pt-2 border-t border-white/15">
-                <Link
-                  href="#open-app"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="w-full inline-flex items-center justify-center gap-2 rounded-full border border-white/50 bg-white/15 py-2.5 text-sm font-medium text-white backdrop-blur-md"
-                >
-                  <span>Open App</span>
-                  <HugeiconsIcon icon={ArrowUpRight01Icon} size={16} />
-                </Link>
-              </div>
             </nav>
           </motion.div>
         )}

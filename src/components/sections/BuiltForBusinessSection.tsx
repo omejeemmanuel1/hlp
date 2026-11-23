@@ -104,6 +104,7 @@ export function BuiltForBusinessSection({
                   src={card.imageSrc}
                   alt={card.imageAlt}
                   fill
+                  loading="lazy"
                   sizes="(min-width: 1024px) 558px, (min-width: 768px) 50vw, 100vw"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 />

@@ -118,14 +118,14 @@ function SectionHeader({ className }: { className?: string }) {
     >
       {/* Left — title + italic words */}
       <div>
-        <h2 className="font-fraunces text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
+        <h2 className="font-fraunces text-2xl font-bold tracking-tight sm:text-3xl">
           Built For
         </h2>
-        <div className="mt-2 space-y-0.5">
+        <div className="mt-2 space-y-0.5 md:mt-1.5 md:space-y-0">
           {ITALIC_WORDS.map((word) => (
             <p
               key={word}
-              className="font-fraunces text-base italic font-extralight text-black sm:text-lg"
+              className="font-fraunces text-base italic font-extralight text-foreground sm:text-lg md:text-base"
             >
               {word}
             </p>
@@ -173,7 +173,7 @@ function TimelineStep({
   );
 
   return (
-    <li className="flex gap-5">
+    <li className="flex gap-4">
       {/* Dot — sits at the top of the card, centred on the rail. `relative`
           makes the dot a positioned element so it paints ABOVE the absolutely
           positioned rail instead of underneath it. */}
@@ -187,12 +187,12 @@ function TimelineStep({
       {/* Card */}
       <motion.div
         style={{ borderColor, boxShadow }}
-        className="flex-1 rounded-xl border bg-white px-6 py-4 [@media(min-height:900px)]:py-5"
+        className="flex-1 rounded-xl border bg-background px-5 py-3 [@media(min-height:900px)]:py-4"
       >
         <h3 className="font-lato text-base font-bold leading-tight tracking-tight text-foreground lg:text-base">
           {step.title}
         </h3>
-        <p className="mt-1.5 font-lato text-xs leading-normal text-muted">
+        <p className="mt-1.5 font-lato text-xs leading-normal text-text-secondary">
           {step.description}
         </p>
       </motion.div>
@@ -214,13 +214,13 @@ function PinnedBuiltFor() {
       className="relative hidden h-[300vh] md:block"
       aria-label="Built For — four steps to get help"
     >
-      <div className="sticky top-0 z-10 flex min-h-screen flex-col justify-center bg-canvas py-5 [@media(min-height:900px)]:py-8">
+      <div className="sticky top-0 z-10 flex min-h-screen flex-col justify-center bg-canvas py-4 [@media(min-height:900px)]:py-6">
         <Container className="my-auto flex flex-col">
           <SectionHeader />
 
           {/* Steps + Phone grid — both columns stretch to the same row height
               (no items-center) so the timeline and the phone stay levelled. */}
-          <div className="mt-3 grid flex-1 grid-cols-2 gap-8 [@media(min-height:900px)]:mt-6 lg:gap-12">
+          <div className="mt-2 grid flex-1 grid-cols-2 gap-8 [@media(min-height:900px)]:mt-4 lg:gap-12">
             {/* Left — timeline */}
             <TimelineColumn progress={scrollYProgress} />
 
@@ -240,7 +240,7 @@ function PinnedBuiltFor() {
  *  frame beside them. */
 function TimelineColumn({ progress }: { progress: MotionValue<number> }) {
   return (
-    <ol className="relative flex flex-col justify-between gap-4 [@media(min-height:900px)]:gap-8">
+    <ol className="relative flex flex-col justify-between gap-3 [@media(min-height:900px)]:gap-5">
       {/* Continuous rail — from the first dot to the bottom of the last card */}
       <span
         aria-hidden="true"

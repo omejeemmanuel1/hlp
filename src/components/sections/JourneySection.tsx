@@ -193,23 +193,23 @@ function FeatureContent({
   progress?: MotionValue<number>;
 }) {
   return (
-    <div className="flex h-full items-stretch md:items-center">
-      {/* Rail + content. The rail stretches to the full height of the step on
-          every screen: beside the copy and the image on desktop, and beside
-          the stacked copy-then-image block on phones. */}
+    <div className="flex h-full items-stretch">
+      {/* Rail + content. The rail is pinned to the full height of the step —
+          beside the copy and image block on desktop, beside the stacked layout
+          on phones. Rail always starts from the top of the content area. */}
       <div className="flex w-full gap-3 sm:gap-4 md:gap-5">
         <ProgressRail progress={progress} />
 
-        <div className="flex w-full min-w-0 flex-col gap-7 [@media(max-height:700px)]:gap-4 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-stretch md:gap-6 lg:gap-10">
-          {/* Number, title, copy — above the image on phones, beside it from md up */}
-          <div className="flex flex-col justify-center">
+        <div className="flex w-full min-w-0 flex-col gap-5 [@media(max-height:700px)]:gap-3 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-6 lg:gap-10">
+          {/* Number, title, copy — stacks above the image on phones, sits beside it from md up */}
+          <div className="flex flex-col pt-1">
             <p className="font-metal-mania text-outline text-5xl leading-none [@media(max-height:700px)]:text-4xl md:text-6xl">
               {feature.label}
             </p>
-            <h3 className="mt-2 font-fraunces text-xl font-semibold tracking-tight sm:text-2xl">
+            <h3 className="mt-3 font-fraunces text-xl font-semibold tracking-tight sm:text-2xl">
               {feature.title}
             </h3>
-            <div className="mt-2 max-w-sm space-y-2.5 text-[13px] leading-relaxed text-text-secondary [@media(max-height:700px)]:space-y-1.5 [@media(max-height:700px)]:text-xs [@media(max-height:700px)]:leading-snug sm:max-w-md sm:space-y-3 sm:text-base">
+            <div className="mt-3 max-w-sm space-y-3 text-[13px] leading-relaxed text-text-secondary [@media(max-height:700px)]:space-y-1.5 [@media(max-height:700px)]:text-xs [@media(max-height:700px)]:leading-snug sm:max-w-md sm:space-y-3 sm:text-base">
               {feature.body.map((block) => (
                 <p
                   key={block.text}
@@ -221,13 +221,9 @@ function FeatureContent({
             </div>
           </div>
 
-          {/* Story image — 4:3 on phones when there's room, but it shrinks to
-              whatever height is left under the copy so longer steps never push
-              it past the pinned viewport's bottom edge (no minimum, otherwise
-              that floor becomes the overflow). On short viewports the copy
-              above it also tightens, so there is always a usable image left.
-              From md up it is a 7:5 frame that defines the row height and the
-              rail stretches to match. */}
+          {/* Story image — 4:3 on phones, 7:5 from md up. No minimum height
+              so longer step copy never pushes it off-screen. The image aligns
+              to the top of its grid cell to mirror where the copy starts. */}
           <div className="relative aspect-[4/3] w-full min-h-0 shrink overflow-hidden rounded-md md:aspect-[7/5] md:shrink-0">
             <Image
               src={feature.image}
@@ -307,7 +303,7 @@ function PinnedJourney() {
       <div className="noise-overlay absolute inset-0" aria-hidden="true" />
 
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
-        <Container className="flex flex-1 flex-col justify-center pt-8 pb-5 sm:py-14">
+        <Container className="flex flex-1 flex-col pt-8 pb-5 sm:py-14">
           {/* On phones the heading sits on its own full-bleed white band; from
               md up it floats directly on the greige canvas. */}
           <HeaderBand pull="-mt-8 pt-8 sm:-mt-14 sm:pt-14 md:mt-0 md:pt-0">
@@ -321,7 +317,11 @@ function PinnedJourney() {
             </motion.header>
           </HeaderBand>
 
-          <div className="relative mt-6 min-h-0 flex-1 sm:mt-16">
+          {/* The step panels fill whatever vertical space remains under the
+              heading. inset-0 on the absolute children means they all stretch
+              from the top of this box, so the rail and copy always start at the
+              same y-position as the top of the progress rail. */}
+          <div className="relative mt-5 min-h-0 flex-1 sm:mt-10">
             {FEATURES.map((feature, index) => (
               <FeaturePanel
                 key={feature.label}

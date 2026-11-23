@@ -1,4 +1,6 @@
 import Image from "next/image";
+import downloadPortrait from "../../../public/images/footer/download-portrait.webp";
+import downloadBrush from "../../../public/images/footer/download-brush.webp";
 import { Container } from "@/components/layout/Container";
 import { AppStoreLinks } from "@/components/ui/AppStoreLinks";
 import { NewsletterForm } from "@/components/ui/NewsletterForm";
@@ -9,7 +11,7 @@ export function Footer() {
   return (
     <footer id="footer" className="bg-footer text-footer-foreground">
       <section className="footer-banner" aria-labelledby="footer-download-heading">
-        <Container className="grid gap-8 md:min-h-96 md:grid-cols-[3fr_2fr] md:items-end md:gap-12 lg:min-h-100">
+        <Container className="grid gap-8 md:min-h-94 md:grid-cols-[3fr_2fr] md:items-end md:gap-12 lg:pl-18 lg:pr-12">
           <div className="pt-10 text-center md:py-12 md:text-left">
             <h2
               id="footer-download-heading"
@@ -32,14 +34,21 @@ export function Footer() {
               <AppStoreLinks />
             </div>
           </div>
-          <Image
-            src="/images/footer/download-portrait.webp"
-            alt="A smiling woman holding her phone and a takeaway coffee"
-            width={400}
-            height={417}
-            sizes="(min-width: 768px) 384px, (min-width: 640px) 320px, 256px"
-            className="mx-auto w-64 max-w-full self-end sm:w-80 md:mr-0 md:w-full md:max-w-96"
-          />
+          <div className="relative isolate mx-auto w-64 max-w-full self-end sm:w-80 md:mr-3 md:w-84">
+            <Image
+              src={downloadBrush}
+              alt=""
+              aria-hidden="true"
+              sizes="(min-width: 768px) 280px, (min-width: 640px) 267px, 214px"
+              className="absolute left-6 top-1/4 z-0 h-auto w-5/6"
+            />
+            <Image
+              src={downloadPortrait}
+              alt="A smiling woman holding her phone and a takeaway coffee"
+              sizes="(min-width: 768px) 336px, (min-width: 640px) 320px, 256px"
+              className="relative z-10 h-auto w-full"
+            />
+          </div>
         </Container>
       </section>
 
@@ -70,11 +79,11 @@ export function Footer() {
             <h3 className="font-lato text-lg font-normal text-footer-foreground sm:text-xl">
               Lagos, Nigeria
             </h3>
-            <address className="mt-5 font-lato text-sm not-italic leading-snug text-footer-muted">
+            <address className="mt-5 font-lato text-sm not-italic leading-snug text-footer-muted whitespace-nowrap">
               27 Montgomery Yaba, Lagos State
               <a
                 href="tel:+2348054648121"
-                className="mt-2 inline-flex min-h-11 items-center rounded-sm hover:text-footer-foreground hover:underline focus-visible:outline-footer-accent"
+                className=" block mt-2 min-h-11 items-center rounded-sm hover:text-footer-foreground hover:underline focus-visible:outline-footer-accent"
               >
                 +234 805 464 8121
               </a>

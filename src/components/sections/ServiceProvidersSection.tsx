@@ -8,6 +8,7 @@ import {
   ArrowLeft01Icon,
   ArrowRight01Icon,
 } from "@hugeicons/core-free-icons";
+import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/utils";
 
 /**
@@ -142,74 +143,64 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
       <div className="noise-overlay-providers absolute inset-0 pointer-events-none" aria-hidden="true" />
 
       {/* ── Header ─────────────────────────────────────────────── */}
-      {/*
-        Header uses the same horizontal padding as the scroll rail so the
-        heading left edge aligns pixel-perfectly with the first card's left edge.
-        Container = mx-auto max-w-6xl px-4 sm:px-6 lg:px-8
-        → paddingLeft = max(lg-padding, (100vw - max-w) / 2 + lg-padding)
-      */}
-      <div
-        className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between"
-        style={{
-          paddingLeft: "max(1.5rem, calc((100vw - 72rem) / 2 + 3rem))",
-          paddingRight: "max(1.5rem, calc((100vw - 72rem) / 2 + 3rem))",
-        }}
-      >
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
-          transition={{ duration: 0.6, ease: EASE }}
-          className="max-w-2xl"
-        >
-          <h2 className="font-fraunces text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.15] sm:leading-tight">
-            All your professional <br className="sm:hidden" />
-            Service Providers in <br className="sm:hidden" />
-            one place
-          </h2>
-          <p className="mt-3.5 max-w-xl text-xs sm:text-sm leading-relaxed text-muted">
-            Lorem ipsum dolor sit amet consectetur. Vitae arcu quis mauris sapien leo placerat
-            pellentesque. Pellentesque malesuada id euismod vel sem duis morbi quam.
-          </p>
-        </motion.div>
+      <Container>
+        <div className="relative flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="max-w-2xl"
+          >
+            <h2 className="font-fraunces text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.15] sm:leading-tight">
+              All your professional <br className="sm:hidden" />
+              Service Providers in <br className="sm:hidden" />
+              one place
+            </h2>
+            <p className="mt-3.5 max-w-xl text-xs sm:text-sm leading-relaxed text-muted">
+              Lorem ipsum dolor sit amet consectetur. Vitae arcu quis mauris sapien leo placerat
+              pellentesque. Pellentesque malesuada id euismod vel sem duis morbi quam.
+            </p>
+          </motion.div>
 
-        {/* Arrow controls — desktop only */}
-        <div className="hidden items-center gap-3 md:flex shrink-0">
-          <button
-            type="button"
-            onClick={() => scrollByAmount("left")}
-            disabled={!canScrollLeft}
-            className={cn(
-              "flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-200",
-              canScrollLeft
-                ? "border-border bg-white/80 text-foreground shadow-sm hover:bg-white hover:scale-105 active:scale-95"
-                : "cursor-not-allowed border-border/40 bg-white/20 text-muted opacity-40"
-            )}
-            aria-label="Scroll providers left"
-          >
-            <HugeiconsIcon icon={ArrowLeft01Icon} size={18} />
-          </button>
-          <button
-            type="button"
-            onClick={() => scrollByAmount("right")}
-            disabled={!canScrollRight}
-            className={cn(
-              "flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-200",
-              canScrollRight
-                ? "border-border bg-white/80 text-foreground shadow-sm hover:bg-white hover:scale-105 active:scale-95"
-                : "cursor-not-allowed border-border/40 bg-white/20 text-muted opacity-40"
-            )}
-            aria-label="Scroll providers right"
-          >
-            <HugeiconsIcon icon={ArrowRight01Icon} size={18} />
-          </button>
+          {/* Arrow controls — desktop only */}
+          <div className="hidden items-center gap-3 md:flex shrink-0">
+            <button
+              type="button"
+              onClick={() => scrollByAmount("left")}
+              disabled={!canScrollLeft}
+              className={cn(
+                "flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-200",
+                canScrollLeft
+                  ? "border-border bg-white/80 text-foreground shadow-sm hover:bg-white hover:scale-105 active:scale-95"
+                  : "cursor-not-allowed border-border/40 bg-white/20 text-muted opacity-40"
+              )}
+              aria-label="Scroll providers left"
+            >
+              <HugeiconsIcon icon={ArrowLeft01Icon} size={18} />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByAmount("right")}
+              disabled={!canScrollRight}
+              className={cn(
+                "flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-200",
+                canScrollRight
+                  ? "border-border bg-white/80 text-foreground shadow-sm hover:bg-white hover:scale-105 active:scale-95"
+                  : "cursor-not-allowed border-border/40 bg-white/20 text-muted opacity-40"
+              )}
+              aria-label="Scroll providers right"
+            >
+              <HugeiconsIcon icon={ArrowRight01Icon} size={18} />
+            </button>
+          </div>
         </div>
-      </div>
+      </Container>
 
       {/* ── Scroll Rail ─────────────────────────────────────────── */}
       {/*
-        First card left edge = same left boundary as the header above.
-        Container = mx-auto max-w-6xl (72rem) px-4 sm:px-6 lg:px-8 (2rem)
-        → paddingLeft = max(2rem, (100vw - 72rem) / 2 + 2rem)
+        First card left edge = same left boundary as the Container heading.
+        Container = mx-auto max-w-6xl (72rem) px-6 sm:px-8 lg:px-26 (6.5rem)
+        → paddingLeft = max(6.5rem, (100vw - 72rem) / 2 + 6.5rem)
         Cards bleed off the right edge naturally to hint at more content.
       */}
       <div className="relative mt-10 sm:mt-12">
@@ -221,12 +212,9 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
           onMouseLeave={handleMouseUpOrLeave}
           className={cn(
             "no-scrollbar flex w-full overflow-x-auto",
+            "pl-6 pr-6 sm:pl-8 sm:pr-8 lg:pl-[max(6.5rem,calc((100vw-72rem)/2+6.5rem))] lg:pr-[max(6.5rem,calc((100vw-72rem)/2+6.5rem))]",
             isDragging ? "cursor-grabbing select-none" : "cursor-grab"
           )}
-          style={{
-            paddingLeft: "max(1.5rem, calc((100vw - 72rem) / 2 + 3rem))",
-            paddingRight: "max(1.5rem, calc((100vw - 72rem) / 2 + 3rem))",
-          }}
         >
           <div className="flex gap-3.5 sm:gap-5 pb-2">
             {PROVIDERS.map((provider, index) => (
@@ -236,7 +224,7 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
                 transition={{ duration: 0.55, ease: EASE, delay: index * 0.09 }}
                 className={cn(
-                  "group relative shrink-0 overflow-hidden rounded-sm shadow-sm",
+                  "group relative shrink-0 overflow-hidden rounded-xl shadow-sm",
                   "w-45 sm:w-55 md:w-62.5 lg:w-70",
                   "aspect-4/5"
                 )}

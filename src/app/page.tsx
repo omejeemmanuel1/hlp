@@ -7,6 +7,7 @@ import { MarketplaceSection } from "@/components/sections/MarketplaceSection";
 import { ServiceProvidersSection } from "@/components/sections/ServiceProvidersSection";
 import { BuiltForBusinessSection } from "@/components/sections/BuiltForBusinessSection";
 import { FAQSection } from "@/components/sections/FAQSection";
+import { Footer } from "@/components/sections/Footer";
 
 /**
  * Landing page — sections are built top-to-bottom as Figma designs are provided.
@@ -26,6 +27,7 @@ export default function HomePage() {
         <BuiltForBusinessSection />
         <FAQSection />
       </main>
+      <Footer />
     </>
   );
 }

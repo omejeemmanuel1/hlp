@@ -161,10 +161,12 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
           transition={{ duration: 0.6, ease: EASE }}
           className="max-w-2xl"
         >
-          <h2 className="font-fraunces text-2xl font-bold tracking-tight text-foreground sm:text-3xl lg:text-4xl lg:leading-tight">
-            All your professional Service Providers in one place
+          <h2 className="font-fraunces text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-foreground leading-[1.15] sm:leading-tight">
+            All your professional <br className="sm:hidden" />
+            Service Providers in <br className="sm:hidden" />
+            one place
           </h2>
-          <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted">
+          <p className="mt-3.5 max-w-xl text-xs sm:text-sm leading-relaxed text-muted">
             Lorem ipsum dolor sit amet consectetur. Vitae arcu quis mauris sapien leo placerat
             pellentesque. Pellentesque malesuada id euismod vel sem duis morbi quam.
           </p>
@@ -234,7 +236,7 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
                 animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
                 transition={{ duration: 0.55, ease: EASE, delay: index * 0.09 }}
                 className={cn(
-                  "group relative shrink-0 overflow-hidden rounded-sm shadow-sm",
+                  "group relative shrink-0 overflow-hidden rounded-xl shadow-sm",
                   "w-45 sm:w-55 md:w-62.5 lg:w-70",
                   "aspect-4/5"
                 )}

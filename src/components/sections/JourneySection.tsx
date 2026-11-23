@@ -27,11 +27,18 @@ const STEP_COUNT = 4;
 const FADE = 0.22;
 const EASE = cubicBezier(0.22, 1, 0.36, 1);
 
+interface JourneyBodyBlock {
+  text: string;
+  /** Rendered as a bold emphasis line (e.g. the HELP APP AFRICA callout). */
+  strong?: boolean;
+}
+
 interface JourneyFeature {
   /** Zero-padded step label, e.g. "01". */
   label: string;
   title: string;
-  description: string;
+  /** Body copy, one entry per paragraph. */
+  body: JourneyBodyBlock[];
   image: string;
   imageAlt: string;
 }
@@ -40,32 +47,54 @@ const FEATURES: JourneyFeature[] = [
   {
     label: "01",
     title: "The Big Issue",
-    description:
-      "Something just broke. The sink is leaking, water is creeping across the floor, and suddenly finding a plumber becomes the biggest task of your day. Everything you had planned is on hold.",
+    body: [
+      {
+        text: "Something just went wrong. Your kitchen sink has started leaking, and water is slowly spreading across the floor. Just like that, what was supposed to be a really good day has turned into a frustrating one. You're already thinking about the mess, the inconvenience and how much of your day this little problem is about to take away.",
+      },
+      {
+        text: "Honestly, who has time for all that stress?",
+      },
+    ],
     image: "/images/image_1.png",
     imageAlt: "A woman stands by a leaking kitchen sink, holding her head in frustration",
   },
   {
     label: "02",
-    title: "Help Is a Few Taps Away",
-    description:
-      "She opens the Help app, describes the problem, and picks a time that suits her. Verified plumbers nearby respond within minutes — no calls, no chasing, no guesswork.",
+    title: "Search for Help",
+    body: [
+      {
+        text: "You start scrolling through your contacts, sending messages to friends, asking neighbors for recommendations and hoping someone has a reliable contact. But then come the questions: Will this person actually show up? How much will they charge? Can I trust them to do a good job, or will I be dealing with the same leaking sink again next week?",
+      },
+      {
+        text: "This is where HELP APP AFRICA comes in!",
+        strong: true,
+      },
+      {
+        text: "A simpler, more reliable way to find service professionals and businesses you can trust, without the endless calls, uncertainty and unnecessary stress.",
+      },
+    ],
     image: "/images/image_2.png",
-    imageAlt: "The same woman booking a plumber on the Help app from her sofa",
+    imageAlt: "The same woman at home, scrolling through her phone in search of a reliable plumber",
   },
   {
     label: "03",
-    title: "The Right Artisan Arrives",
-    description:
-      "A vetted plumber arrives at the door, tools in hand, exactly when promised. Every artisan on Help is background-checked, skilled, and rated by real customers.",
+    title: "Help has Arrived !",
+    body: [
+      {
+        text: "You open Help App Africa, search for a plumber and find trusted artisans around you. You check their pictures, ratings and prices, choose one and book the service. You even order the plumbing materials you need directly from the same artisan. Before long, your provider arrives with your items, looking professional and matching the profile picture you saw on the app. Now, you have everything you need, all from one place!",
+      },
+    ],
     image: "/images/image_3.png",
-    imageAlt: "A Help plumber in a branded purple uniform greeting the customer at her door",
+    imageAlt: "A Help App Africa artisan in a purple branded jacket arriving at the customer's door with tools",
   },
   {
     label: "04",
-    title: "Back to Life as Usual",
-    description:
-      "The leak is fixed, the floor is dry, and the day is saved. That is what Help really sells — not repairs, but the return of your time and your peace of mind.",
+    title: "Enjoyment Continues",
+    body: [
+      {
+        text: "The sink is finally fixed, and your morning is yours again. You make yourself a cup of tea, sit back, take a deep breath and enjoy a moment of peace. The mess is gone, the stress is over, and you can finally get back to everything you had planned for the day. What started as a frustrating morning has turned around, all because help was just a few taps away. Something broke, help arrived, and now you can get back to enjoying life without the extra stress. That's what Help App Africa is here for!",
+      },
+    ],
     image: "/images/image_4.png",
     imageAlt: "The woman relaxing on her sofa with a mug, smiling now that the repair is done",
   },
@@ -180,9 +209,16 @@ function FeatureContent({
             <h3 className="mt-2 font-fraunces text-xl font-semibold tracking-tight">
               {feature.title}
             </h3>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-text-secondary">
-              {feature.description}
-            </p>
+            <div className="mt-2 max-w-sm space-y-3 text-sm leading-relaxed text-text-secondary">
+              {feature.body.map((block) => (
+                <p
+                  key={block.text}
+                  className={block.strong ? "font-bold text-foreground" : undefined}
+                >
+                  {block.text}
+                </p>
+              ))}
+            </div>
           </div>
 
           {/* Story image — 4:3 on phones (per the mobile design), with the

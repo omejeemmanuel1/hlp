@@ -366,35 +366,57 @@ function MobileStackedCard({
         marginBottom: isLast ? 0 : "42vh",
       }}
     >
+      {/* Fixed height + flex column: every card is exactly the same size, so
+          the incoming card always covers the previous one completely — no
+          sliver of the shorter card peeking out from underneath. */}
       <motion.div
         style={isLast ? undefined : { scale, opacity, y: translateY }}
-        className="overflow-hidden rounded-3xl bg-white shadow-lg"
+        className="flex h-[calc(100svh-6.5rem)] flex-col overflow-hidden rounded-3xl bg-white shadow-lg"
       >
-        {/* Number + title + description */}
-        <div className="px-6 pt-6">
-          <span className="font-fraunces text-3xl font-bold text-foreground">
-            {String(index + 1).padStart(2, "0")}
-          </span>
-          <h3 className="mt-2 font-lato text-xl font-bold text-foreground">
-            {step.title}
-          </h3>
-          <p className="mt-2 font-lato text-sm leading-relaxed text-muted">
-            {step.description}
-          </p>
-        </div>
-
-        {/* Phone image — already carries its own colored background */}
-        <div className="mt-5">
-          <Image
-            src={step.frameImage}
-            alt={`Help App — ${step.title}`}
-            width={570}
-            height={634}
-            className="h-auto w-full"
-          />
-        </div>
+        <MobileCardBody step={step} index={index} fill />
       </motion.div>
     </div>
+  );
+}
+
+/** Card body shared by the sticky mobile stack and the reduced-motion list.
+ *  `fill` stretches the phone frame to the card's remaining height (used by
+ *  the fixed-height stacked cards); otherwise it keeps its intrinsic aspect. */
+function MobileCardBody({
+  step,
+  index,
+  fill = false,
+}: {
+  step: BuiltForStep;
+  index: number;
+  fill?: boolean;
+}) {
+  return (
+    <>
+      {/* Number + title + description */}
+      <div className="px-6 pt-6">
+        <span className="font-fraunces text-3xl font-bold text-foreground">
+          {String(index + 1).padStart(2, "0")}
+        </span>
+        <h3 className="mt-2 font-lato text-xl font-bold text-foreground">
+          {step.title}
+        </h3>
+        <p className="mt-2 font-lato text-sm leading-relaxed text-muted">
+          {step.description}
+        </p>
+      </div>
+
+      {/* Phone image — already carries its own colored background */}
+      <div className={cn("mt-5", fill && "min-h-0 flex-1 overflow-hidden")}>
+        <Image
+          src={step.frameImage}
+          alt={`Help App — ${step.title}`}
+          width={570}
+          height={634}
+          className={fill ? "h-full w-full object-cover" : "h-auto w-full"}
+        />
+      </div>
+    </>
   );
 }
 
@@ -418,26 +440,7 @@ export function BuiltForSection() {
                 key={step.title}
                 className="overflow-hidden rounded-3xl bg-white shadow-lg"
               >
-                <div className="px-6 pt-6">
-                  <span className="font-fraunces text-3xl font-bold text-foreground">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-2 font-lato text-xl font-bold text-foreground">
-                    {step.title}
-                  </h3>
-                  <p className="mt-2 font-lato text-sm leading-relaxed text-muted">
-                    {step.description}
-                  </p>
-                </div>
-                <div className="mt-5">
-                  <Image
-                    src={step.frameImage}
-                    alt={`Help App — ${step.title}`}
-                    width={570}
-                    height={634}
-                    className="h-auto w-full"
-                  />
-                </div>
+                <MobileCardBody step={step} index={i} />
               </div>
             ))}
           </div>

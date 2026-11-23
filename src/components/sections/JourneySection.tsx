@@ -209,7 +209,7 @@ function FeatureContent({
             <h3 className="mt-3 font-fraunces text-xl font-semibold tracking-tight sm:text-2xl">
               {feature.title}
             </h3>
-            <div className="mt-3 max-w-sm space-y-3 text-[13px] leading-relaxed text-text-secondary [@media(max-height:700px)]:space-y-1.5 [@media(max-height:700px)]:text-xs [@media(max-height:700px)]:leading-snug sm:max-w-md sm:space-y-3 sm:text-base">
+            <div className="mt-3.5 max-w-sm space-y-4 text-sm leading-[1.75] text-text-secondary [@media(max-height:700px)]:space-y-2 [@media(max-height:700px)]:text-xs [@media(max-height:700px)]:leading-snug sm:max-w-md sm:space-y-4 sm:text-[15px] sm:leading-[1.8]">
               {feature.body.map((block) => (
                 <p
                   key={block.text}

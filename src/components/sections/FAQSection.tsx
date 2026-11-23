@@ -1,8 +1,10 @@
 "use client";
 
-import { useState, useRef } from "react";
+import { useState, useRef, useId } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence, useInView } from "framer-motion";
+import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { MinusSignIcon, PlusSignIcon } from "@hugeicons/core-free-icons";
 import { Container } from "@/components/layout/Container";
 
 // ---------------------------------------------------------------------------
@@ -68,57 +70,6 @@ const FAQ_DATA: Record<TabKey, FAQItem[]> = {
 };
 
 // ---------------------------------------------------------------------------
-// Inline SVG Icons (from Figma vuesax/linear assets)
-// ---------------------------------------------------------------------------
-
-function MinusIconSmall() {
-  return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 40 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M10 20H30"
-        stroke="black"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-function PlusIconSmall() {
-  return (
-    <svg
-      width="24"
-      height="24"
-      viewBox="0 0 40 40"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-    >
-      <path
-        d="M10 20H30"
-        stroke="black"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <path
-        d="M20 30V10"
-        stroke="black"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-    </svg>
-  );
-}
-
-// ---------------------------------------------------------------------------
 // Accordion Item
 // ---------------------------------------------------------------------------
 
@@ -130,24 +81,36 @@ interface AccordionItemProps {
 }
 
 function AccordionItem({ item, isOpen, isLast, onToggle }: AccordionItemProps) {
+  const answerId = useId();
+  const questionId = useId();
+  const reducedMotion = useReducedMotion();
+
   return (
-    <div>
-      <div className="px-7 py-5">
+    <div className="first:pt-3 last:pb-3 lg:first:pt-0 lg:last:pb-0">
+      <div className="px-3 py-1.5 lg:px-7 lg:py-5">
         {/* Question row — the question sits in its own outlined pill, with the
             +/- control in a circle immediately after it (design, not
             right-aligned to the card) */}
         <button
+          id={questionId}
+          type="button"
           onClick={onToggle}
-          className="flex w-full items-center gap-3.5 text-left cursor-pointer"
+          className="flex min-h-11 w-full cursor-pointer items-center gap-2.5 rounded-sm text-left focus-visible:outline-brand-purple lg:gap-3.5"
           aria-expanded={isOpen}
+          aria-controls={isOpen ? answerId : undefined}
         >
-          <span className="inline-flex items-center rounded-full border border-border bg-white px-5 py-2.5 font-lato font-bold text-base text-foreground leading-normal">
+          <span className="inline-flex min-w-0 items-center rounded-full border border-border bg-background px-3 py-2 font-lato text-sm font-bold leading-tight text-balance text-foreground lg:px-5 lg:py-2.5 lg:text-base lg:leading-normal">
             {item.question}
           </span>
 
           {/* Toggle button — circular, bordered, 44×44px */}
-          <span className="flex size-11 flex-shrink-0 items-center justify-center rounded-full border border-border bg-white overflow-hidden">
-            {isOpen ? <MinusIconSmall /> : <PlusIconSmall />}
+          <span className="flex size-9 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border bg-background text-foreground lg:size-11">
+            <HugeiconsIcon
+              icon={isOpen ? MinusSignIcon : PlusSignIcon}
+              size={20}
+              strokeWidth={1.8}
+              aria-hidden="true"
+            />
           </span>
         </button>
 
@@ -155,15 +118,18 @@ function AccordionItem({ item, isOpen, isLast, onToggle }: AccordionItemProps) {
         <AnimatePresence initial={false}>
           {isOpen && (
             <motion.div
+              id={answerId}
+              role="region"
+              aria-labelledby={questionId}
               key="answer"
-              initial={{ height: 0, opacity: 0 }}
+              initial={reducedMotion ? false : { height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: reducedMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden"
             >
-              <div className="mt-4 rounded-sm bg-faq-answer px-5 py-4">
-                <p className="font-lato text-sm text-muted leading-relaxed">
+              <div className="mt-2 border border-border bg-faq px-4 py-4 lg:mt-4 lg:rounded-sm lg:border-0 lg:bg-faq-answer lg:px-5">
+                <p className="font-lato text-xs font-semibold leading-tight text-text-secondary lg:text-sm lg:font-normal lg:leading-relaxed">
                   {item.answer}
                 </p>
               </div>
@@ -173,7 +139,7 @@ function AccordionItem({ item, isOpen, isLast, onToggle }: AccordionItemProps) {
       </div>
 
       {/* Divider — inset to the card padding, as in the design */}
-      {!isLast && <div className="mx-7 h-px bg-border" aria-hidden="true" />}
+      {!isLast && <div className="mx-7 hidden h-px bg-border lg:block" aria-hidden="true" />}
     </div>
   );
 }
@@ -188,6 +154,7 @@ export function FAQSection() {
 
   const ref = useRef<HTMLElement>(null);
   const isInView = useInView(ref, { once: true, margin: "-80px" });
+  const reducedMotion = useReducedMotion();
 
   const faqs = FAQ_DATA[activeTab];
 
@@ -197,54 +164,62 @@ export function FAQSection() {
   };
 
   return (
-    <section ref={ref} className="bg-faq py-16 sm:py-20 lg:py-28">
+    <section ref={ref} aria-labelledby="faq-heading" className="bg-faq py-6 sm:py-16 lg:py-28">
       <Container>
         <motion.div
-          initial={{ opacity: 0, y: 32 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          initial={false}
+          animate={{ y: reducedMotion || isInView ? 0 : 12 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] gap-12 lg:gap-16 items-start"
+          className="grid grid-cols-1 items-start gap-5 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-16"
         >
           {/* ----------------------------------------------------------------
               Left Column: heading + tab switcher + phone image
           ---------------------------------------------------------------- */}
           <div className="flex flex-col">
             {/* Heading */}
-            <h2 className="font-fraunces font-bold text-2xl sm:text-3xl lg:text-4xl text-foreground leading-tight tracking-wide capitalize">
-              Do you have Questions ?
+            <h2 id="faq-heading" className="font-fraunces text-3xl font-bold leading-tight text-foreground lg:text-4xl">
+              Do You Have <br className="sm:hidden" />Questions ?
             </h2>
 
             {/* Sub-heading */}
-            <p className="mt-3 font-lato text-base text-muted leading-7 tracking-wide">
+            <p className="mt-3 font-lato text-sm leading-6 text-text-secondary lg:text-base lg:leading-7">
               We have answers for you
             </p>
 
             {/* Tab switcher pill */}
-            <div className="mt-6 flex bg-white border border-border rounded-full h-12 w-fit overflow-hidden p-1.5 gap-1">
-              <button
+            <div role="group" aria-label="FAQ audiences" className="mt-4 flex h-14 w-76 max-w-full gap-1 overflow-hidden rounded-full border border-border bg-background p-1.5 lg:mt-6 lg:h-12 lg:w-fit">
+              <motion.button
+                type="button"
+                aria-pressed={activeTab === "clients"}
                 onClick={() => handleTabChange("clients")}
-                className={`px-4 rounded-full font-lato font-semibold text-sm leading-5 tracking-wide transition-all duration-300 whitespace-nowrap ${
+                whileTap={reducedMotion ? undefined : { scale: 0.98 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className={`flex-1 cursor-pointer whitespace-nowrap rounded-full px-3 font-lato text-sm font-semibold leading-5 hover:bg-faq focus-visible:outline-brand-purple lg:flex-none lg:px-4 ${
                   activeTab === "clients"
-                    ? "bg-white shadow-sm text-foreground"
-                    : "text-muted"
+                    ? "bg-background shadow-sm text-foreground"
+                    : "text-text-secondary/80"
                 }`}
               >
                 Clients
-              </button>
-              <button
+              </motion.button>
+              <motion.button
+                type="button"
+                aria-pressed={activeTab === "providers"}
                 onClick={() => handleTabChange("providers")}
-                className={`px-4 rounded-full font-lato font-semibold text-sm leading-5 tracking-wide transition-all duration-300 whitespace-nowrap ${
+                whileTap={reducedMotion ? undefined : { scale: 0.98 }}
+                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                className={`flex-[1.4] cursor-pointer whitespace-nowrap rounded-full px-3 font-lato text-sm font-semibold leading-5 hover:bg-faq focus-visible:outline-brand-purple lg:flex-none lg:px-4 ${
                   activeTab === "providers"
-                    ? "bg-white shadow-sm text-foreground"
-                    : "text-muted"
+                    ? "bg-background shadow-sm text-foreground"
+                    : "text-text-secondary/80"
                 }`}
               >
                 Providers / Vendors
-              </button>
+              </motion.button>
             </div>
 
             {/* QR code card — download the app */}
-            <div className="mt-8 w-64 rounded-xl bg-white p-6 sm:w-72">
+            <div className="mt-8 hidden w-64 rounded-xl bg-background p-6 lg:block lg:w-72">
               <div className="relative aspect-square w-full">
                 <Image
                   src="/images/faq-phone.png"
@@ -261,18 +236,18 @@ export function FAQSection() {
               Right Column: FAQ Accordion Card
           ---------------------------------------------------------------- */}
           <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            initial={false}
+            animate={{ y: reducedMotion || isInView ? 0 : 12 }}
             transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="bg-white border border-border rounded-lg overflow-hidden"
+            className="overflow-hidden border border-border bg-background lg:rounded-lg"
           >
-            <AnimatePresence mode="wait">
+            <AnimatePresence initial={false} mode="wait">
               <motion.div
                 key={activeTab}
-                initial={{ opacity: 0 }}
+                initial={reducedMotion ? false : { opacity: 0 }}
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 0.2 }}
+                transition={{ duration: reducedMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
               >
                 {faqs.map((item, index) => (
                   <AccordionItem

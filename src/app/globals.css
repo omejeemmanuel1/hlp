@@ -34,7 +34,7 @@
 
   --color-journey-bg: #f6f7f9; /* Cool off-white — journey section canvas */
   --color-tile-greige: #ded8cb; /* Warm greige — marketplace placeholder tiles */
-  --color-providers-bg: #ded8cb6b; /* Warm greige at 42% — service providers section */
+  --color-providers-bg: #f6f7f9; /* Cool off-white matching Figma #F6F7F9 — service providers section */
   --color-faq-bg: #efeee8; /* FAQ section background */
   --color-faq-answer-bg: #f6f7f9; /* FAQ answer box background */
   --color-footer-bg: #42114a;

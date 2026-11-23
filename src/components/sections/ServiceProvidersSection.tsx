@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 /**
  * ServiceProvidersSection — "All your professional Service Providers in one place"
  * Features a horizontal image scroll rail without visible scrollbars,
- * textured with #DED8CB at 42% opacity and multitone grain noise matching Figma.
+ * textured with #F6F7F9 and multitone grain noise matching Figma.
  */
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];

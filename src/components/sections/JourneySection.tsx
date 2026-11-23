@@ -75,6 +75,7 @@ const FEATURES: JourneyFeature[] = [
  * Progress rail — fills in exact quarters, one quarter per step. The fill for
  * step i rises only while that step is crossfading in, then holds until the
  * next transition begins. Ranges are computed once at module scope.
+ * Thinner on phones to match the mobile design, full weight from md up.
  */
 const RAIL_RANGES = (() => {
   const step = 1 / STEP_COUNT;
@@ -99,7 +100,7 @@ function ProgressRail({ progress }: { progress?: MotionValue<number> }) {
   );
 
   return (
-    <div className="w-2 shrink-0 self-stretch rounded-pill bg-border-strong/60">
+    <div className="w-1.5 shrink-0 self-stretch rounded-pill bg-border-strong/60 md:w-2">
       {progress ? (
         <motion.div
           style={{ scaleY: fill }}
@@ -184,11 +185,11 @@ function FeatureContent({
             </p>
           </div>
 
-          {/* Story image — square on phones, with the design's padding-top
-              between it and the copy. It shrinks only if a short viewport runs
-              out of room. From md up it is a 7:5 frame that defines the row
-              height and the rail stretches to match. */}
-          <div className="relative aspect-square w-full min-h-32 shrink overflow-hidden rounded-md md:aspect-[7/5] md:min-h-0">
+          {/* Story image — 4:3 on phones (per the mobile design), with the
+              design's padding-top between it and the copy. It shrinks only if
+              a short viewport runs out of room. From md up it is a 7:5 frame
+              that defines the row height and the rail stretches to match. */}
+          <div className="relative aspect-[4/3] w-full min-h-32 shrink overflow-hidden rounded-md md:aspect-[7/5] md:min-h-0">
             <Image
               src={feature.image}
               alt={feature.imageAlt}

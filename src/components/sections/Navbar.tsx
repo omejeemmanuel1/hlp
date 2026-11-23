@@ -58,7 +58,7 @@ export function Navbar() {
       <Container>
         <div className="flex h-20 sm:h-24 items-center justify-between">
           {/* Left: Mobile Hamburger + Brand Logo */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             {/* Mobile Menu Toggle Button */}
             <button
               type="button"
@@ -67,26 +67,42 @@ export function Navbar() {
               aria-label="Toggle Navigation Menu"
               className="sm:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg text-white hover:bg-white/10 transition-colors focus-visible:outline-white cursor-pointer"
             >
-              <HugeiconsIcon
-                icon={mobileMenuOpen ? Cancel01Icon : Menu01Icon}
-                size={22}
-              />
+              {mobileMenuOpen ? (
+                <HugeiconsIcon icon={Cancel01Icon} size={22} />
+              ) : (
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="text-white"
+                  aria-hidden="true"
+                >
+                  <line x1="3" y1="6" x2="21" y2="6" />
+                  <line x1="3" y1="12" x2="21" y2="12" />
+                  <line x1="3" y1="18" x2="14" y2="18" />
+                </svg>
+              )}
             </button>
 
             {/* Brand Logo */}
             <Link
               href="/"
-              className="flex items-center gap-2 focus-visible:outline-white focus-visible:rounded-md transition-opacity hover:opacity-90"
+              className="flex items-center focus-visible:outline-white focus-visible:rounded-md transition-opacity hover:opacity-90"
               aria-label="Help Home"
             >
               <Image
                 src="/help-logo.svg"
                 alt="Help Logo"
-                width={100}
-                height={60}
+                width={84}
+                height={50}
                 style={{ height: "auto" }}
                 priority
-                className="brightness-0 invert"
+                className="brightness-0 invert w-auto h-7 sm:h-9"
               />
             </Link>
           </div>
@@ -107,11 +123,11 @@ export function Navbar() {
             ))}
           </nav>
 
-          {/* Right Action CTA (Desktop) */}
+          {/* Right Action CTA (Desktop & Mobile) */}
           <div className="flex items-center">
             <Link
               href="#open-app"
-              className="inline-flex items-center gap-1 sm:gap-1.5 rounded-full border border-white/40 bg-white/10 px-3.5 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-medium text-white backdrop-blur-md transition-all duration-200 hover:bg-white/20 hover:border-white/60 focus-visible:outline-white cursor-pointer active:scale-95"
+              className="inline-flex items-center gap-1.5 rounded-full border border-white/50 bg-white/5 px-3.5 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-medium text-white backdrop-blur-sm transition-all duration-200 hover:bg-white/15 hover:border-white/70 focus-visible:outline-white cursor-pointer active:scale-95"
             >
               <span>Open App</span>
               <HugeiconsIcon icon={ArrowUpRight01Icon} size={14} />

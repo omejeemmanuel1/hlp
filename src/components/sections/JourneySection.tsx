@@ -146,10 +146,10 @@ function ProgressRail({ progress }: { progress?: MotionValue<number> }) {
 function JourneyHeader() {
   return (
     <>
-      <h2 className="font-fraunces text-xl font-bold leading-tight tracking-tight sm:text-3xl">
+      <h2 className="font-fraunces text-lg font-bold leading-tight tracking-tight sm:text-2xl md:text-3xl">
         Let&rsquo;s take you on a journey
       </h2>
-      <p className="mt-2 max-w-2xl text-xs leading-relaxed text-text-secondary sm:text-base">
+      <p className="mt-1 sm:mt-2 max-w-2xl text-xs leading-relaxed text-text-secondary sm:text-sm md:text-base">
         From a leaking pipe to a power cut, home emergencies never pick a good
         time. Follow one such day — and see how Help turns it around in four
         small steps.
@@ -174,7 +174,7 @@ function HeaderBand({
   return (
     <div
       className={cn(
-        "-mx-8 shrink-0 bg-white px-8 pb-5 sm:-mx-12 sm:px-12 sm:pb-8 md:mx-0 md:bg-transparent md:px-0 md:pb-0",
+        "-mx-8 shrink-0 bg-white px-8 pb-3 sm:pb-5 md:mx-0 md:bg-transparent md:px-0 md:pb-0",
         pull
       )}
     >
@@ -200,16 +200,16 @@ function FeatureContent({
       <div className="flex w-full gap-3 sm:gap-4 md:gap-5">
         <ProgressRail progress={progress} />
 
-        <div className="flex w-full min-w-0 flex-col gap-5 [@media(max-height:700px)]:gap-3 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-6 lg:gap-10">
+        <div className="flex w-full min-w-0 flex-col gap-3 sm:gap-4 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-6 lg:gap-10">
           {/* Number, title, copy — stacks above the image on phones, sits beside it from md up */}
-          <div className="flex flex-col pt-1">
-            <p className="font-metal-mania text-outline text-5xl leading-none [@media(max-height:700px)]:text-4xl md:text-6xl">
+          <div className="flex flex-col pt-0.5 sm:pt-1">
+            <p className="font-metal-mania text-outline text-4xl leading-none sm:text-5xl md:text-6xl">
               {feature.label}
             </p>
-            <h3 className="mt-3 font-fraunces text-xl font-semibold tracking-tight sm:text-2xl">
+            <h3 className="mt-1.5 sm:mt-2.5 md:mt-3 font-fraunces text-lg sm:text-xl md:text-2xl font-semibold tracking-tight">
               {feature.title}
             </h3>
-            <div className="mt-3.5 max-w-sm space-y-4 text-sm leading-[1.75] text-text-secondary [@media(max-height:700px)]:space-y-2 [@media(max-height:700px)]:text-xs [@media(max-height:700px)]:leading-snug sm:max-w-md sm:space-y-4 sm:text-[15px] sm:leading-[1.8]">
+            <div className="mt-2 sm:mt-3 max-w-sm sm:max-w-md text-xs leading-relaxed space-y-1.5 [@media(min-height:750px)]:text-[13px] [@media(min-height:750px)]:leading-[1.65] [@media(min-height:750px)]:space-y-2.5 [@media(min-height:850px)]:text-sm [@media(min-height:850px)]:leading-[1.75] [@media(min-height:850px)]:space-y-3.5 sm:space-y-3 sm:text-sm sm:leading-[1.7] md:space-y-4 md:text-[15px] md:leading-[1.8] text-text-secondary">
               {feature.body.map((block) => (
                 <p
                   key={block.text}
@@ -221,10 +221,8 @@ function FeatureContent({
             </div>
           </div>
 
-          {/* Story image — 4:3 on phones, 7:5 from md up. No minimum height
-              so longer step copy never pushes it off-screen. The image aligns
-              to the top of its grid cell to mirror where the copy starts. */}
-          <div className="relative aspect-[4/3] w-full min-h-0 shrink overflow-hidden rounded-md md:aspect-[7/5] md:shrink-0">
+          {/* Story image — 4:3 on phones, 7:5 from md up. Height constrained on phones so copy never pushes it out of view */}
+          <div className="relative aspect-[4/3] max-h-[26vh] sm:max-h-[32vh] md:max-h-none w-full min-h-0 shrink overflow-hidden rounded-md md:aspect-[7/5] md:shrink-0">
             <Image
               src={feature.image}
               alt={feature.imageAlt}
@@ -303,10 +301,10 @@ function PinnedJourney() {
       <div className="noise-overlay absolute inset-0" aria-hidden="true" />
 
       <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
-        <Container className="flex flex-1 flex-col pt-8 pb-5 sm:py-14">
+        <Container className="flex flex-1 flex-col pt-5 pb-3 sm:pt-8 sm:pb-5 md:py-14">
           {/* On phones the heading sits on its own full-bleed white band; from
               md up it floats directly on the greige canvas. */}
-          <HeaderBand pull="-mt-8 pt-8 sm:-mt-14 sm:pt-14 md:mt-0 md:pt-0">
+          <HeaderBand pull="-mt-5 pt-5 sm:-mt-8 sm:pt-8 md:mt-0 md:pt-0">
             <motion.header
               initial={{ opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -321,7 +319,7 @@ function PinnedJourney() {
               heading. inset-0 on the absolute children means they all stretch
               from the top of this box, so the rail and copy always start at the
               same y-position as the top of the progress rail. */}
-          <div className="relative mt-5 min-h-0 flex-1 sm:mt-10">
+          <div className="relative mt-3 min-h-0 flex-1 sm:mt-6 md:mt-10">
             {FEATURES.map((feature, index) => (
               <FeaturePanel
                 key={feature.label}

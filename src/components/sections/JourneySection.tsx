@@ -163,7 +163,7 @@ function FeatureContent({
   progress?: MotionValue<number>;
 }) {
   return (
-    <div className="flex h-full items-center">
+    <div className="flex h-full items-stretch md:items-center">
       {/* Rail + content. The rail stretches to the full height of the step on
           every screen: beside the copy and the image on desktop, and beside
           the stacked copy-then-image block on phones. */}
@@ -184,9 +184,11 @@ function FeatureContent({
             </p>
           </div>
 
-          {/* Story image — 7:5 frame, inset to the text column on phones. From
-              md up it defines the row height and the rail stretches to match. */}
-          <div className="relative aspect-[7/5] w-full max-h-40 overflow-hidden rounded-md sm:max-h-64 md:max-h-none">
+          {/* Story image — on phones it takes all the height left under the
+              copy so its bottom sits level with the progress rail; from md up
+              it is a 7:5 frame that defines the row height and the rail
+              stretches to match. */}
+          <div className="relative min-h-32 w-full flex-1 overflow-hidden rounded-md md:aspect-[7/5] md:min-h-0">
             <Image
               src={feature.image}
               alt={feature.imageAlt}

@@ -187,7 +187,7 @@ function TimelineStep({
       {/* Card */}
       <motion.div
         style={{ borderColor, boxShadow }}
-        className="flex-1 rounded-xl border bg-background px-5 py-3 [@media(min-height:900px)]:py-4"
+        className="flex-1 rounded-xl border bg-background px-5 py-3 [@media(min-height:900px)]:py-4 [@media(max-height:600px)]:py-2"
       >
         <h3 className="font-lato text-base font-bold leading-tight tracking-tight text-foreground lg:text-base">
           {step.title}
@@ -214,7 +214,7 @@ function PinnedBuiltFor() {
       className="relative hidden h-[300vh] md:block"
       aria-label="Built For — four steps to get help"
     >
-      <div className="sticky top-0 z-10 flex min-h-screen flex-col justify-center bg-canvas py-4 [@media(min-height:900px)]:py-6">
+      <div className="sticky top-0 z-10 flex min-h-screen flex-col justify-center bg-canvas py-4 [@media(min-height:900px)]:py-6 [@media(max-height:600px)]:py-3">
         <Container className="my-auto flex flex-col">
           <SectionHeader />
 
@@ -240,7 +240,7 @@ function PinnedBuiltFor() {
  *  frame beside them. */
 function TimelineColumn({ progress }: { progress: MotionValue<number> }) {
   return (
-    <ol className="relative flex flex-col justify-between gap-3 [@media(min-height:900px)]:gap-5">
+    <ol className="relative flex flex-col justify-between gap-3 [@media(min-height:900px)]:gap-5 [@media(max-height:600px)]:gap-2">
       {/* Continuous rail — from the first dot to the bottom of the last card */}
       <span
         aria-hidden="true"

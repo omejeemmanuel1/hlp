@@ -170,7 +170,7 @@ function FeatureContent({
       <div className="flex w-full gap-3 sm:gap-4 md:gap-5">
         <ProgressRail progress={progress} />
 
-        <div className="flex w-full min-w-0 flex-col gap-4 sm:gap-5 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-stretch md:gap-6 lg:gap-10">
+        <div className="flex w-full min-w-0 flex-col gap-7 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-stretch md:gap-6 lg:gap-10">
           {/* Number, title, copy — above the image on phones, beside it from md up */}
           <div className="flex flex-col justify-center">
             <p className="font-metal-mania text-outline text-5xl leading-none md:text-6xl">
@@ -184,11 +184,11 @@ function FeatureContent({
             </p>
           </div>
 
-          {/* Story image — on phones it takes all the height left under the
-              copy so its bottom sits level with the progress rail; from md up
-              it is a 7:5 frame that defines the row height and the rail
-              stretches to match. */}
-          <div className="relative min-h-32 w-full flex-1 overflow-hidden rounded-md md:aspect-[7/5] md:min-h-0">
+          {/* Story image — square on phones, with the design's padding-top
+              between it and the copy. It shrinks only if a short viewport runs
+              out of room. From md up it is a 7:5 frame that defines the row
+              height and the rail stretches to match. */}
+          <div className="relative aspect-square w-full min-h-32 shrink overflow-hidden rounded-md md:aspect-[7/5] md:min-h-0">
             <Image
               src={feature.image}
               alt={feature.imageAlt}

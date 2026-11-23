@@ -94,7 +94,7 @@ const CATEGORIES: Category[] = [
 const TILE_TONES = [
   "bg-surface",
   "bg-secondary",
-  "bg-journey",
+  "bg-tile-greige",
   "bg-accent-subtle",
 ];
 

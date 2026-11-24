@@ -200,9 +200,9 @@ function FeatureContent({
       <div className="flex w-full gap-3 sm:gap-4 md:gap-5">
         <ProgressRail progress={progress} />
 
-        <div className="flex w-full min-w-0 flex-col gap-3 sm:gap-4 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-6 lg:gap-10">
+        <div className="flex h-full w-full min-w-0 flex-col gap-2 sm:gap-3 md:h-auto md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-6 lg:gap-10">
           {/* Number, title, copy — stacks above the image on phones, sits beside it from md up */}
-          <div className="flex flex-col pt-0.5 sm:pt-1">
+          <div className="flex shrink-0 flex-col pt-0.5 sm:pt-1 md:shrink">
             <p className="font-metal-mania text-outline text-4xl leading-none sm:text-5xl md:text-6xl">
               {feature.label}
             </p>
@@ -221,14 +221,14 @@ function FeatureContent({
             </div>
           </div>
 
-          {/* Story image — 4:3 on phones, 7:5 from md up. Height constrained on phones so copy never pushes it out of view */}
-          <div className="relative aspect-[4/3] max-h-[26vh] sm:max-h-[32vh] md:max-h-none w-full min-h-0 shrink overflow-hidden rounded-md md:aspect-[7/5] md:shrink-0">
+          {/* Story image — fills remaining height on phones, 7:5 ratio from md up */}
+          <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-md md:aspect-[7/5] md:flex-none md:shrink-0">
             <Image
               src={feature.image}
               alt={feature.imageAlt}
               fill
               sizes="(min-width: 768px) 55vw, 100vw"
-              className="object-cover"
+              className="object-cover object-top md:object-center"
             />
           </div>
         </div>

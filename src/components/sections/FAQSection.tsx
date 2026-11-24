@@ -164,7 +164,7 @@ export function FAQSection() {
   };
 
   return (
-    <section ref={ref} aria-labelledby="faq-heading" className="bg-faq py-6 sm:py-16 lg:py-28">
+    <section ref={ref} aria-labelledby="faq-heading" className="bg-faq min-h-[100dvh] py-6 sm:py-16 lg:py-28">
       <Container>
         <motion.div
           initial={false}

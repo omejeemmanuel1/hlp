@@ -230,7 +230,7 @@ export function MarketplaceSection() {
     <section
       id="marketplace"
       aria-labelledby="marketplace-heading"
-      className="bg-background py-10 sm:py-16 lg:py-24"
+      className="bg-background min-h-[100dvh] py-10 sm:py-16 lg:py-24"
     >
       <Container>
         <header className="max-w-2xl">

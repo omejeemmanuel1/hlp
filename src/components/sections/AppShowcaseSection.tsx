@@ -20,7 +20,7 @@ export function AppShowcaseSection() {
   return (
     <section
       ref={ref}
-      className="relative flex items-center justify-center py-8 sm:py-12 md:py-14"
+      className="relative min-h-[100dvh] flex items-center justify-center py-8 sm:py-12 md:py-14"
       aria-label="Help App showcase"
     >
       <Container className="flex items-center justify-center">

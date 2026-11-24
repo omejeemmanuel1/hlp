@@ -354,7 +354,7 @@ function MobileBuiltFor() {
 
   return (
     <section
-      className="bg-canvas md:hidden"
+      className="bg-canvas min-h-[100dvh] md:hidden"
       aria-label="Built For — four steps to get help"
     >
       <Container className="py-14">
@@ -459,7 +459,7 @@ export function BuiltForSection() {
   if (prefersReducedMotion) {
     return (
       <section
-        className="bg-canvas"
+        className="bg-canvas min-h-[100dvh]"
         aria-label="Built For — four steps to get help"
       >
         <Container className="py-14">

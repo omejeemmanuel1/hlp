@@ -15,7 +15,7 @@ const HERO_POSTER_SRC = "/videos/background-poster.jpg";
  */
 export function HeroSection() {
   return (
-    <section className="relative h-svh sm:min-h-screen flex items-center justify-center overflow-hidden bg-primary text-white">
+    <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden bg-primary text-white">
       {/* Ambient backdrop: covers the full screen on all viewports without letterboxing */}
       <div
         className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat motion-reduce:bg-[url('/videos/background-poster.jpg')]"

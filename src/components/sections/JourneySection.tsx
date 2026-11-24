@@ -1,17 +1,17 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useEffect } from "react";
 import Image from "next/image";
 import {
   cubicBezier,
   motion,
   useMotionValue,
   useReducedMotion,
-  useScroll,
   useSpring,
   useTransform,
   type MotionValue,
 } from "framer-motion";
+import { useLenis } from "lenis/react";
 import { Container } from "@/components/layout/Container";
 import { cn } from "@/lib/utils";
 
@@ -200,9 +200,9 @@ function FeatureContent({
       <div className="flex w-full gap-3 sm:gap-4 md:gap-5">
         <ProgressRail progress={progress} />
 
-        <div className="flex h-full w-full min-w-0 flex-col gap-2 sm:gap-3 md:h-auto md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-6 lg:gap-10">
+        <div className="flex h-full w-full min-w-0 flex-col gap-2 sm:gap-3 md:h-auto md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-stretch md:gap-6 lg:gap-10">
           {/* Number, title, copy — stacks above the image on phones, sits beside it from md up */}
-          <div className="flex shrink-0 flex-col pt-0.5 sm:pt-1 md:shrink">
+          <div className="flex shrink-0 flex-col pt-0.5 sm:pt-1 md:shrink md:justify-between md:overflow-y-auto">
             <p className="font-metal-mania text-outline text-4xl leading-none sm:text-5xl md:text-6xl">
               {feature.label}
             </p>
@@ -278,16 +278,27 @@ function FeaturePanel({
 /** Pinned viewport: heading stays put while the steps change beneath it. */
 function PinnedJourney() {
   const sectionRef = useRef<HTMLElement>(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start start", "end end"],
+
+  // Drive progress from Lenis's actual scroll position so the crossfades
+  // respect smooth-scroll inertia instead of jumping with native scrollY.
+  const rawProgress = useMotionValue(0);
+
+  useLenis(({ scroll, limit }) => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const { top, height } = el.getBoundingClientRect();
+    // Convert section-relative scroll into a 0→1 progress value.
+    const sectionStart = scroll + top; // scroll offset where section top is at viewport top
+    const scrollable = height - window.innerHeight; // total scrollable range inside the section
+    if (scrollable <= 0) return;
+    const p = Math.min(1, Math.max(0, (scroll - sectionStart) / scrollable));
+    rawProgress.set(p);
   });
 
-  // Spring-smooth the raw scroll progress: wheel flicks become a glide, and
-  // the crossfades + rail settle gently instead of tracking the scrollbar 1:1.
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 40,
-    damping: 25,
+  // Gentle spring so crossfades + rail settle gracefully.
+  const smoothProgress = useSpring(rawProgress, {
+    stiffness: 60,
+    damping: 30,
     mass: 1,
     restDelta: 0.0005,
   });
@@ -300,7 +311,8 @@ function PinnedJourney() {
     >
       <div className="noise-overlay absolute inset-0" aria-hidden="true" />
 
-      <div className="sticky top-0 flex h-svh flex-col overflow-hidden">
+      {/* sticky: 100dvh covers the actual visible viewport on every device */}
+      <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
         <Container className="flex flex-1 flex-col pt-5 pb-3 sm:pt-8 sm:pb-5 md:py-14">
           {/* On phones the heading sits on its own full-bleed white band; from
               md up it floats directly on the greige canvas. */}

@@ -206,10 +206,10 @@ function FeatureContent({
             <p className="font-metal-mania text-outline text-4xl leading-none sm:text-5xl md:text-6xl">
               {feature.label}
             </p>
-            <h3 className="mt-1.5 sm:mt-2.5 md:mt-3 font-fraunces text-lg sm:text-xl md:text-2xl font-semibold tracking-tight">
+            <h3 className="mt-4 sm:mt-5 md:mt-3 font-fraunces text-lg sm:text-xl md:text-2xl font-semibold tracking-tight">
               {feature.title}
             </h3>
-            <div className="mt-2 sm:mt-3 max-w-sm sm:max-w-md text-xs leading-relaxed space-y-1.5 [@media(min-height:750px)]:text-[13px] [@media(min-height:750px)]:leading-[1.65] [@media(min-height:750px)]:space-y-2.5 [@media(min-height:850px)]:text-sm [@media(min-height:850px)]:leading-[1.75] [@media(min-height:850px)]:space-y-3.5 sm:space-y-3 sm:text-sm sm:leading-[1.7] md:space-y-4 md:text-[15px] md:leading-[1.8] text-text-secondary">
+            <div className="mt-4 sm:mt-5 md:mt-3 max-w-sm sm:max-w-md text-xs leading-relaxed space-y-1.5 [@media(min-height:750px)]:text-[13px] [@media(min-height:750px)]:leading-[1.65] [@media(min-height:750px)]:space-y-2.5 [@media(min-height:850px)]:text-sm [@media(min-height:850px)]:leading-[1.75] [@media(min-height:850px)]:space-y-3.5 sm:space-y-3 sm:text-sm sm:leading-[1.7] md:space-y-4 md:text-[15px] md:leading-[1.8] text-text-secondary">
               {feature.body.map((block) => (
                 <p
                   key={block.text}

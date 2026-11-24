@@ -221,8 +221,8 @@ function FeatureContent({
             </div>
           </div>
 
-          {/* Story image — fills remaining height on phones, 7:5 ratio from md up */}
-          <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-md md:aspect-[7/5] md:flex-none md:shrink-0">
+          {/* Story image — fills remaining height on phones (capped), 7:5 ratio from md up */}
+          <div className="relative min-h-0 w-full flex-1 max-h-[38vh] sm:max-h-[42vh] overflow-hidden rounded-md md:aspect-[7/5] md:flex-none md:shrink-0 md:max-h-none">
             <Image
               src={feature.image}
               alt={feature.imageAlt}

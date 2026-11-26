@@ -55,7 +55,7 @@ export function BuiltForBusinessSection({
   return (
     <section
       ref={sectionRef}
-      className={cn("bg-background min-h-[100dvh] py-12 sm:py-16 lg:py-20", className)}
+      className={cn("bg-background py-10 sm:py-16 md:min-h-[100dvh] lg:py-20", className)}
       aria-label="Built For Your Business"
     >
       <Container>

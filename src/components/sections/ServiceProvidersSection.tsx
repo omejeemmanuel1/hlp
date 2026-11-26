@@ -134,7 +134,7 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
     <section
       ref={sectionRef}
       className={cn(
-        "relative overflow-hidden bg-providers min-h-[100dvh] py-12 sm:py-16 lg:py-20",
+        "relative overflow-hidden bg-providers py-10 sm:py-16 md:min-h-[100dvh] lg:py-20",
         className
       )}
       aria-label="Professional Service Providers"

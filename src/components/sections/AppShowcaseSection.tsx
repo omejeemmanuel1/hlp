@@ -20,12 +20,12 @@ export function AppShowcaseSection() {
   return (
     <section
       ref={ref}
-      className="relative min-h-[100dvh] flex items-center justify-center py-8 sm:py-12 md:py-14"
+      className="relative flex items-center justify-center py-6 sm:py-12 md:min-h-[100dvh] md:py-14"
       aria-label="Help App showcase"
     >
       <Container className="flex items-center justify-center">
-        {/* Purple card container with rounded corners and overflow hidden */}
-        <div className="relative flex min-h-65 w-full max-w-4xl items-end justify-center overflow-hidden rounded-sm sm:aspect-1240/672 sm:min-h-0 sm:rounded-sm isolate">
+        {/* Purple card container — portrait on mobile to match Figma, landscape from sm up */}
+        <div className="relative isolate flex aspect-[3/4] w-full max-w-4xl items-end justify-center overflow-hidden rounded-sm sm:aspect-1240/672">
           {/* Background pattern image */}
           <Image
             src="/images/purple.png"
@@ -42,7 +42,7 @@ export function AppShowcaseSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
             transition={{ duration: 0.6, ease: EASE, delay: 0.1 }}
-            className="relative z-10 w-1/2 max-w-50 translate-y-2 sm:w-2/5 sm:max-w-57.5 sm:translate-y-3 md:w-1/3 md:max-w-62.5 md:translate-y-4"
+            className="relative z-10 w-[74%] translate-y-4 sm:w-2/5 sm:max-w-57.5 sm:translate-y-3 md:w-1/3 md:max-w-62.5 md:translate-y-4"
           >
             <Image
               src="/images/iMockup - iPhone 13.png"

@@ -185,9 +185,8 @@ function SectionHeader({ className }: SectionHeaderProps) {
 /* ─── Desktop: scroll-pinned timeline ──────────────────────────── */
 
 /** A single timeline step: purple dot on the shared rail, then a white step
- *  card. Only the active card carries the hairline border and soft shadow —
- *  every card keeps its white surface and full-strength text, exactly as the
- *  design's "current step" state shows. */
+ *  card. Only the active card carries the subtle purple border — every card
+ *  keeps its white surface and full-strength text, without drop shadows. */
 function TimelineStep({
   step,
   progress,
@@ -200,14 +199,7 @@ function TimelineStep({
   const activeAmount = useStepOpacity(progress, index);
   const borderColor = useTransform(
     activeAmount,
-    (v) => `rgba(0, 0, 0, ${0.075 * v})`
-  );
-  const boxShadow = useTransform(
-    activeAmount,
-    (v) =>
-      `0 1px 2px rgba(0, 0, 0, ${0.05 * v}), 0 8px 20px -8px rgba(0, 0, 0, ${
-        0.1 * v
-      })`
+    (v) => `rgba(156, 40, 177, ${0.35 * v})`
   );
 
   return (
@@ -224,7 +216,7 @@ function TimelineStep({
 
       {/* Card */}
       <motion.div
-        style={{ borderColor, boxShadow }}
+        style={{ borderColor }}
         className="flex-1 rounded-sm border bg-background px-5 py-3 [@media(min-height:900px)]:py-4 [@media(max-height:600px)]:py-2"
       >
         <h3 className="font-lato text-base font-bold leading-tight tracking-tight text-foreground lg:text-base">
@@ -354,10 +346,10 @@ function MobileBuiltFor() {
 
   return (
     <section
-      className="bg-canvas min-h-[100dvh] md:hidden"
+      className="bg-canvas md:hidden"
       aria-label="Built For — four steps to get help"
     >
-      <Container className="py-14">
+      <Container className="py-10">
         <SectionHeader />
 
         <div ref={stackRef} className="relative mt-8 h-built-for-stack-scroll">
@@ -459,10 +451,10 @@ export function BuiltForSection() {
   if (prefersReducedMotion) {
     return (
       <section
-        className="bg-canvas min-h-[100dvh]"
+        className="bg-canvas md:min-h-[100dvh]"
         aria-label="Built For — four steps to get help"
       >
-        <Container className="py-14">
+        <Container className="py-10 sm:py-14">
           <SectionHeader />
           <div className="mt-8 space-y-6">
             {STEPS.map((step, i) => (

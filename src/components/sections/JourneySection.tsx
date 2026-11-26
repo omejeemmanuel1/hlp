@@ -200,7 +200,7 @@ function FeatureContent({
       <div className="flex w-full gap-3 sm:gap-4 md:gap-5">
         <ProgressRail progress={progress} />
 
-        <div className="flex h-full w-full min-w-0 flex-col gap-2 sm:gap-3 md:h-auto md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-stretch md:gap-6 lg:gap-10">
+        <div className="flex h-full w-full min-w-0 flex-col justify-between gap-4 sm:gap-5 md:h-auto md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-stretch md:gap-6 lg:gap-10">
           {/* Number, title, copy — stacks above the image on phones, sits beside it from md up */}
           <div className="flex shrink-0 flex-col pt-0.5 sm:pt-1 md:shrink md:justify-between md:overflow-y-auto">
             <p className="font-metal-mania text-outline text-4xl leading-none sm:text-5xl md:text-6xl">
@@ -313,7 +313,7 @@ function PinnedJourney() {
 
       {/* sticky: 100dvh covers the actual visible viewport on every device */}
       <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
-        <Container className="flex flex-1 flex-col pt-5 pb-3 sm:pt-8 sm:pb-5 md:py-14">
+        <Container className="flex flex-1 flex-col pt-5 pb-6 sm:pt-8 sm:pb-8 md:py-14">
           {/* On phones the heading sits on its own full-bleed white band; from
               md up it floats directly on the greige canvas. */}
           <HeaderBand pull="-mt-5 pt-5 sm:-mt-8 sm:pt-8 md:mt-0 md:pt-0">

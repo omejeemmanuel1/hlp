@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowUpRight01Icon,
@@ -10,6 +11,7 @@ import {
   Cancel01Icon,
 } from "@hugeicons/core-free-icons";
 import { Container } from "@/components/layout/Container";
+import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
@@ -19,18 +21,18 @@ interface NavItem {
 }
 
 const NAV_ITEMS: NavItem[] = [
-  { label: "Business", href: "#business" },
-  { label: "About Us", href: "#about" },
-  { label: "Marketplace", href: "#marketplace" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "Business", href: "/#business" },
+  { label: "Marketplace", href: "/#marketplace" },
+  { label: "About Us", href: "/#about" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 const MOBILE_NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "#about" },
-  { label: "Business", href: "#business" },
-  { label: "Marketplace", href: "#marketplace" },
-  { label: "Contact Us", href: "#contact" },
+  { label: "About Us", href: "/#about" },
+  { label: "Business", href: "/#business" },
+  { label: "Marketplace", href: "/#marketplace" },
+  { label: "Contact Us", href: "/contact" },
 ];
 
 /**
@@ -40,6 +42,7 @@ const MOBILE_NAV_ITEMS: NavItem[] = [
  */
 export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   // Prevent background scroll when mobile navigation is open
   useEffect(() => {
@@ -112,15 +115,23 @@ export function Navbar() {
             className="hidden md:flex items-center gap-8 lg:gap-10"
             aria-label="Main Navigation"
           >
-            {NAV_ITEMS.map((item) => (
-              <Link
-                key={item.label}
-                href={item.href}
-                className="font-lato text-sm font-bold text-white/90 hover:text-white transition-colors duration-150 focus-visible:outline-white focus-visible:rounded"
-              >
-                {item.label}
-              </Link>
-            ))}
+            {NAV_ITEMS.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.label}
+                  href={item.href}
+                  className={cn(
+                    "font-lato text-sm font-bold transition-colors duration-150 focus-visible:outline-white focus-visible:rounded",
+                    isActive
+                      ? "text-brand-purple"
+                      : "text-white/90 hover:text-white",
+                  )}
+                >
+                  {item.label}
+                </Link>
+              );
+            })}
           </nav>
 
           {/* Right Action CTA (Desktop & Mobile) */}
@@ -187,21 +198,29 @@ export function Navbar() {
 
             {/* Mobile Navigation Links */}
             <nav className="flex flex-col" aria-label="Mobile Navigation">
-              {MOBILE_NAV_ITEMS.map((item) => (
-                <Link
-                  key={item.label}
-                  href={item.href}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex items-center justify-between border-b border-border/80 px-6 py-4.5 font-lato text-base font-semibold text-foreground/90 transition-colors hover:bg-surface active:bg-border/40"
-                >
-                  <span>{item.label}</span>
-                  <HugeiconsIcon
-                    icon={ArrowRight01Icon}
-                    size={18}
-                    className="text-foreground/70"
-                  />
-                </Link>
-              ))}
+              {MOBILE_NAV_ITEMS.map((item) => {
+                const isActive = pathname === item.href;
+                return (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={cn(
+                      "flex items-center justify-between border-b border-border/80 px-6 py-4.5 font-lato text-base font-semibold transition-colors hover:bg-surface active:bg-border/40",
+                      isActive ? "text-brand-purple" : "text-foreground/90",
+                    )}
+                  >
+                    <span>{item.label}</span>
+                    <HugeiconsIcon
+                      icon={ArrowRight01Icon}
+                      size={18}
+                      className={
+                        isActive ? "text-brand-purple" : "text-foreground/70"
+                      }
+                    />
+                  </Link>
+                );
+              })}
             </nav>
           </motion.div>
         )}

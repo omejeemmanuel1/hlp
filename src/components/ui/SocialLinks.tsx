@@ -18,7 +18,7 @@ export function SocialLinks() {
         title="Facebook link coming soon"
         className="flex size-11 items-center justify-center"
       >
-        <span className="flex size-8 items-center justify-center rounded-full bg-brand-purple">
+        <span className="flex size-8 items-center justify-center rounded-full bg-brand-purple text-white">
           <HugeiconsIcon
             icon={Facebook02Icon}
             size={24}
@@ -32,7 +32,7 @@ export function SocialLinks() {
         aria-label="Help Africa on LinkedIn"
         className={SOCIAL_LINK_CLASS_NAME}
       >
-        <span className="flex size-8 items-center justify-center rounded-sm bg-brand-purple">
+        <span className="flex size-8 items-center justify-center rounded-sm bg-brand-purple text-white">
           <HugeiconsIcon
             icon={Linkedin02Icon}
             size={24}
@@ -46,7 +46,12 @@ export function SocialLinks() {
         aria-label="Contact Help Africa on WhatsApp"
         className={SOCIAL_LINK_CLASS_NAME}
       >
-        <HugeiconsIcon icon={WhatsappIcon} size={34} aria-hidden="true" />
+        <HugeiconsIcon
+          icon={WhatsappIcon}
+          size={34}
+          className="text-brand-purple"
+          aria-hidden="true"
+        />
       </a>
     </div>
   );

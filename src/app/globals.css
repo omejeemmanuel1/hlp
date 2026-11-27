@@ -31,6 +31,7 @@
 
   /* Accent purple — active states, category tabs, highlighted words */
   --color-brand-purple: #9c28b1;
+  --color-contact-eyebrow: #f09800;
 
   --color-journey-bg: #f6f7f9; /* Cool off-white — journey section canvas */
   --color-tile-greige: #ded8cb; /* Warm greige — marketplace placeholder tiles */
@@ -144,6 +145,7 @@
   --color-accent-subtle: var(--color-accent-subtle);
   --color-accent-border: var(--color-accent-border);
   --color-brand-purple: var(--color-brand-purple);
+  --color-contact-eyebrow: var(--color-contact-eyebrow);
 
   /* Text */
   --color-text-secondary: var(--color-text-secondary);

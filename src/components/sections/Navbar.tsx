@@ -20,16 +20,21 @@ interface NavItem {
   href: string;
 }
 
+export interface NavbarProps {
+  /** Use "light" on light-background pages such as About Us. */
+  variant?: "dark" | "light";
+}
+
 const NAV_ITEMS: NavItem[] = [
   { label: "Business", href: "/#business" },
   { label: "Marketplace", href: "/#marketplace" },
-  { label: "About Us", href: "/#about" },
+  { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
 ];
 
 const MOBILE_NAV_ITEMS: NavItem[] = [
   { label: "Home", href: "/" },
-  { label: "About Us", href: "/#about" },
+  { label: "About Us", href: "/about" },
   { label: "Business", href: "/#business" },
   { label: "Marketplace", href: "/#marketplace" },
   { label: "Contact Us", href: "/contact" },
@@ -40,9 +45,10 @@ const MOBILE_NAV_ITEMS: NavItem[] = [
  * Matches design with brand logo, centered navigation links, and glassmorphic 'Open App' CTA.
  * Includes full-screen white mobile overlay navigation matching reference design.
  */
-export function Navbar() {
+export function Navbar({ variant = "dark" }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const pathname = usePathname();
+  const isLight = variant === "light";
 
   // Prevent background scroll when mobile navigation is open
   useEffect(() => {
@@ -68,7 +74,12 @@ export function Navbar() {
               onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle Navigation Menu"
-              className="sm:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg text-white hover:bg-white/10 transition-colors focus-visible:outline-white cursor-pointer"
+              className={cn(
+                "sm:hidden inline-flex h-9 w-9 items-center justify-center rounded-lg transition-colors cursor-pointer",
+                isLight
+                  ? "text-foreground hover:bg-surface focus-visible:outline-primary"
+                  : "text-white hover:bg-white/10 focus-visible:outline-white",
+              )}
             >
               {mobileMenuOpen ? (
                 <HugeiconsIcon icon={Cancel01Icon} size={22} />
@@ -82,7 +93,6 @@ export function Navbar() {
                   strokeWidth="2.2"
                   strokeLinecap="round"
                   strokeLinejoin="round"
-                  className="text-white"
                   aria-hidden="true"
                 >
                   <line x1="3" y1="6" x2="21" y2="6" />
@@ -95,7 +105,10 @@ export function Navbar() {
             {/* Brand Logo */}
             <Link
               href="/"
-              className="flex items-center focus-visible:outline-white focus-visible:rounded-md transition-opacity hover:opacity-90"
+              className={cn(
+                "flex items-center focus-visible:rounded-md transition-opacity hover:opacity-90",
+                isLight ? "focus-visible:outline-primary" : "focus-visible:outline-white",
+              )}
               aria-label="Help Home"
             >
               <Image
@@ -105,7 +118,10 @@ export function Navbar() {
                 height={50}
                 style={{ height: "auto" }}
                 priority
-                className="brightness-0 invert w-auto h-7 sm:h-9"
+                className={cn(
+                  "w-auto h-7 sm:h-9",
+                  !isLight && "brightness-0 invert",
+                )}
               />
             </Link>
           </div>
@@ -122,10 +138,15 @@ export function Navbar() {
                   key={item.label}
                   href={item.href}
                   className={cn(
-                    "font-lato text-sm font-bold transition-colors duration-150 focus-visible:outline-white focus-visible:rounded",
+                    "font-lato text-sm font-bold transition-colors duration-150 focus-visible:rounded",
+                    isLight
+                      ? "focus-visible:outline-primary"
+                      : "focus-visible:outline-white",
                     isActive
                       ? "text-brand-purple"
-                      : "text-white/90 hover:text-white",
+                      : isLight
+                        ? "text-text-secondary hover:text-foreground"
+                        : "text-white/90 hover:text-white",
                   )}
                 >
                   {item.label}
@@ -138,7 +159,12 @@ export function Navbar() {
           <div className="flex items-center">
             <Link
               href="#open-app"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/50 bg-white/5 px-3.5 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-medium text-white backdrop-blur-sm transition-all duration-200 hover:bg-white/15 hover:border-white/70 focus-visible:outline-white cursor-pointer active:scale-95"
+              className={cn(
+                "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-medium backdrop-blur-sm transition-all duration-200 cursor-pointer active:scale-95",
+                isLight
+                  ? "border-text-secondary/60 bg-white/80 text-text-secondary hover:bg-surface hover:border-foreground focus-visible:outline-primary"
+                  : "border-white/50 bg-white/5 text-white hover:bg-white/15 hover:border-white/70 focus-visible:outline-white",
+              )}
             >
               <span>Open App</span>
               <HugeiconsIcon icon={ArrowUpRight01Icon} size={14} />

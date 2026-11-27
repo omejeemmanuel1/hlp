@@ -40,7 +40,7 @@ export function AboutHeroSection() {
         </motion.div>
       </Container>
 
-      <div className="relative mt-8 aspect-[16/10] w-full overflow-hidden sm:mt-12 sm:aspect-[1440/824]">
+      <div className="relative mt-8 aspect-[4/3] w-full overflow-hidden sm:mt-12 sm:aspect-[1440/824]">
         <Image
           src="/images/about/family-hero.png"
           alt="A smiling Nigerian family sitting together on a sofa"

@@ -14,6 +14,17 @@ const MISSION_PARAGRAPHS = [
   "We are also committed to reducing unemployment across African countries by creating opportunities for qualified and underprivileged young people, and by supporting the communities they live in.",
 ];
 
+interface ImpactStat {
+  value: string;
+  label: string;
+}
+
+const IMPACT_STATS: ImpactStat[] = [
+  { value: "100 +", label: "Providers / vendors" },
+  { value: "1k +", label: "Requests Processed" },
+  { value: "50 +", label: "Partnerships Across Nigeria" },
+];
+
 /**
  * AboutMissionSection — "Our Vision & Mission" editorial narrative.
  */
@@ -43,6 +54,19 @@ export function AboutMissionSection() {
               <p key={paragraph.slice(0, 32)}>{paragraph}</p>
             ))}
           </div>
+
+          <dl className="mt-12 grid grid-cols-1 gap-8 text-center sm:mt-16 md:grid-cols-3 md:gap-12 md:text-left">
+            {IMPACT_STATS.map((stat) => (
+              <div key={stat.label} className="flex flex-col-reverse gap-1.5">
+                <dt className="font-lato text-xs font-medium text-muted sm:text-base lg:text-lg">
+                  {stat.label}
+                </dt>
+                <dd className="font-lato text-4xl font-bold tracking-wide text-foreground sm:text-5xl lg:text-6xl">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </motion.div>
       </Container>
     </section>

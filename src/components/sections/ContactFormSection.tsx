@@ -64,24 +64,25 @@ export function ContactFormSection() {
 
   return (
     <section
-      className="bg-surface py-12 sm:py-16 lg:py-20"
+      className="bg-surface py-8 sm:py-16 lg:py-20"
       aria-labelledby="get-in-touch-heading"
     >
       <Container>
-        <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16">
-          {/* Left column: Get In Touch details + social links */}
+        <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[5fr_7fr] lg:gap-16">
+          {/* Left on desktop, second on mobile: Get In Touch details + social links */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE }}
+            className="order-2 lg:order-1"
           >
             <h2
               id="get-in-touch-heading"
-              className="font-lato text-2xl font-bold tracking-tight text-foreground sm:text-3xl"
+              className="font-lato text-xl font-bold tracking-tight text-foreground sm:text-3xl"
             >
               Get In Touch
             </h2>
-            <p className="mt-2 max-w-xs font-lato text-sm leading-relaxed text-muted sm:text-base">
+            <p className="mt-2 max-w-xs font-lato text-xs leading-relaxed text-muted sm:text-base">
               Send us a mail, call or visit our office address for any enquiry
             </p>
 
@@ -123,14 +124,14 @@ export function ContactFormSection() {
             </div>
           </motion.div>
 
-          {/* Right column: Send a Message card */}
+          {/* Right on desktop, first on mobile: Send a Message card */}
           <motion.div
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, ease: EASE, delay: 0.1 }}
-            className="rounded-lg border border-border/60 bg-background p-6 shadow-sm sm:p-8 lg:p-10"
+            className="order-1 rounded-lg border border-border/60 bg-background p-5 shadow-sm sm:p-8 lg:order-2 lg:p-10"
           >
-            <h2 className="font-lato text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
+            <h2 className="font-lato text-xl font-bold tracking-tight text-foreground sm:text-3xl">
               Send a Message
             </h2>
 

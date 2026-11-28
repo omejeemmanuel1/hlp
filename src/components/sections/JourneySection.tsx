@@ -193,23 +193,23 @@ function FeatureContent({
   progress?: MotionValue<number>;
 }) {
   return (
-    <div className="flex h-full items-stretch">
+    <div className="flex items-stretch md:h-full">
       {/* Rail + content. The rail is pinned to the full height of the step —
           beside the copy and image block on desktop, beside the stacked layout
           on phones. Rail always starts from the top of the content area. */}
       <div className="flex w-full gap-3 sm:gap-4 md:gap-5">
         <ProgressRail progress={progress} />
 
-        <div className="flex h-full w-full min-w-0 flex-col justify-between gap-4 sm:gap-5 md:h-auto md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-stretch md:gap-6 lg:gap-10">
+        <div className="flex w-full min-w-0 flex-col gap-5 sm:gap-6 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-6 lg:gap-10">
           {/* Number, title, copy — stacks above the image on phones, sits beside it from md up */}
-          <div className="flex shrink-0 flex-col pt-0.5 sm:pt-1 md:shrink md:justify-between md:overflow-y-auto">
+          <div className="flex flex-col pt-0.5 sm:pt-1">
             <p className="font-metal-mania text-outline text-4xl leading-none sm:text-5xl md:text-6xl">
               {feature.label}
             </p>
             <h3 className="mt-4 sm:mt-5 md:mt-3 font-fraunces text-lg sm:text-xl md:text-2xl font-semibold tracking-tight">
               {feature.title}
             </h3>
-            <div className="mt-4 sm:mt-5 md:mt-3 max-w-sm sm:max-w-md text-xs leading-relaxed space-y-1.5 [@media(min-height:750px)]:text-[13px] [@media(min-height:750px)]:leading-[1.65] [@media(min-height:750px)]:space-y-2.5 [@media(min-height:850px)]:text-sm [@media(min-height:850px)]:leading-[1.75] [@media(min-height:850px)]:space-y-3.5 sm:space-y-3 sm:text-sm sm:leading-[1.7] md:space-y-4 md:text-[15px] md:leading-[1.8] text-text-secondary">
+            <div className="mt-4 sm:mt-5 md:mt-3 max-w-sm sm:max-w-md text-xs leading-relaxed space-y-1.5 [@media(min-height:750px)]:text-[13px] [@media(min-height:750px)]:leading-[1.65] [@media(min-height:750px)]:space-y-2.5 [@media(min-height:850px)]:text-sm [@media(min-height:850px)]:leading-[1.75] [@media(min-height:850px)]:space-y-3.5 sm:space-y-3 sm:text-sm sm:leading-[1.7] md:space-y-2.5 md:text-sm md:leading-[1.55] lg:space-y-3 lg:text-[15px] lg:leading-[1.6] text-text-secondary">
               {feature.body.map((block) => (
                 <p
                   key={block.text}
@@ -221,8 +221,8 @@ function FeatureContent({
             </div>
           </div>
 
-          {/* Story image — fills remaining height on phones (capped), 7:5 ratio from md up */}
-          <div className="relative min-h-0 w-full flex-1 max-h-[38vh] sm:max-h-[42vh] overflow-hidden rounded-md md:aspect-[7/5] md:flex-none md:shrink-0 md:max-h-none">
+          {/* Story image — 4:3 on phones, 7:5 from md up */}
+          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md md:aspect-[7/5] md:shrink-0">
             <Image
               src={feature.image}
               alt={feature.imageAlt}
@@ -268,7 +268,7 @@ function FeaturePanel({
   return (
     <motion.div
       style={{ opacity }}
-      className="pointer-events-none absolute inset-0"
+      className="pointer-events-none absolute inset-x-0 top-0 md:inset-0"
     >
       <FeatureContent feature={feature} progress={progress} />
     </motion.div>

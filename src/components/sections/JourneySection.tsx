@@ -203,13 +203,13 @@ function FeatureContent({
         <div className="flex w-full min-w-0 flex-col gap-5 sm:gap-6 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-6 lg:gap-10">
           {/* Number, title, copy — stacks above the image on phones, sits beside it from md up */}
           <div className="flex flex-col pt-0.5 sm:pt-1">
-            <p className="font-metal-mania text-outline text-4xl leading-none sm:text-5xl md:text-6xl">
+            <p className="font-metal-mania text-outline text-4xl leading-none sm:text-5xl md:text-[52px]">
               {feature.label}
             </p>
-            <h3 className="mt-4 sm:mt-5 md:mt-3 font-fraunces text-lg sm:text-xl md:text-2xl font-semibold tracking-tight">
+            <h3 className="mt-4 sm:mt-5 md:mt-2 font-fraunces text-lg sm:text-xl md:text-2xl font-semibold tracking-tight">
               {feature.title}
             </h3>
-            <div className="mt-4 sm:mt-5 md:mt-3 max-w-sm sm:max-w-md text-xs leading-relaxed space-y-1.5 [@media(min-height:750px)]:text-[13px] [@media(min-height:750px)]:leading-[1.65] [@media(min-height:750px)]:space-y-2.5 [@media(min-height:850px)]:text-sm [@media(min-height:850px)]:leading-[1.75] [@media(min-height:850px)]:space-y-3.5 sm:space-y-3 sm:text-sm sm:leading-[1.7] md:space-y-2.5 md:text-sm md:leading-[1.55] lg:space-y-3 lg:text-[15px] lg:leading-[1.6] text-text-secondary">
+            <div className="mt-4 sm:mt-5 md:mt-2 max-w-sm sm:max-w-md md:max-w-none text-xs leading-relaxed space-y-1.5 [@media(min-height:750px)]:text-[13px] [@media(min-height:750px)]:leading-[1.65] [@media(min-height:750px)]:space-y-2.5 [@media(min-height:850px)]:text-sm [@media(min-height:850px)]:leading-[1.75] [@media(min-height:850px)]:space-y-3.5 sm:space-y-3 sm:text-sm sm:leading-[1.7] md:space-y-2 md:text-[13px] md:leading-[1.45] lg:space-y-2.5 lg:text-sm lg:leading-[1.5] text-text-secondary">
               {feature.body.map((block) => (
                 <p
                   key={block.text}

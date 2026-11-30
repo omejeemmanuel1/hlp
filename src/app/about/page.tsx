@@ -17,7 +17,7 @@ export default function AboutPage() {
   return (
     <>
       <Navbar variant="light" />
-      <main className="flex-1">
+      <main id="main-content" className="flex-1">
         <AboutHeroSection />
         <AboutMissionSection />
       </main>

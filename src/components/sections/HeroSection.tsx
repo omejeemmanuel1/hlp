@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
 import { QrCode } from "@/components/ui/QrCode";
+import { SITE_LINKS } from "@/lib/site-links";
 
 const HERO_VIDEO_SRC =
   process.env.NEXT_PUBLIC_BLOB_URL
@@ -94,8 +95,10 @@ export function HeroSection() {
             <div className="flex flex-row sm:flex-col gap-6 sm:gap-3.5 items-center">
               {/* Google Play Button */}
               <a
-                href="#google-play"
-                aria-label="Download on Google Play Store"
+                href={SITE_LINKS.googlePlay}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Download Help App Africa on Google Play Store"
                 className="group flex h-12 w-12 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white shadow-xl transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-white cursor-pointer"
               >
                 <svg
@@ -125,8 +128,10 @@ export function HeroSection() {
 
               {/* Apple App Store Button */}
               <a
-                href="#apple-app-store"
-                aria-label="Download on the Apple App Store"
+                href={SITE_LINKS.appStore}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Download Help App Africa on the Apple App Store"
                 className="group flex h-12 w-12 sm:h-12 sm:w-12 items-center justify-center rounded-full bg-white shadow-xl transition-all duration-200 hover:scale-105 active:scale-95 focus-visible:outline-white cursor-pointer"
               >
                 <svg

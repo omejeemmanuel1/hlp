@@ -50,15 +50,23 @@ export function Navbar({ variant = "dark" }: NavbarProps) {
   const pathname = usePathname();
   const isLight = variant === "light";
 
-  // Prevent background scroll when mobile navigation is open
+  // Prevent background scroll and allow Escape to close when mobile menu is open
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = "hidden";
-    } else {
+    if (!mobileMenuOpen) {
       document.body.style.overflow = "";
+      return;
     }
+
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
     return () => {
       document.body.style.overflow = "";
+      window.removeEventListener("keydown", handleKeyDown);
     };
   }, [mobileMenuOpen]);
 

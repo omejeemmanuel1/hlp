@@ -315,8 +315,8 @@ export function MarketplaceSection() {
             {category.items.map((item, itemIndex) => (
               <div
                 key={item.title}
-                role="img"
-                aria-label={`${item.title} — ${item.image ? "product image" : "placeholder"}`}
+                role={item.image ? undefined : "img"}
+                aria-label={item.image ? undefined : `${item.title} — placeholder`}
                 className={cn(
                   "relative flex aspect-[4/5] w-[46vw] shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/70 sm:w-56 lg:w-64",
                   !item.image && TILE_TONES[(categoryIndex + itemIndex) % TILE_TONES.length]
@@ -327,6 +327,7 @@ export function MarketplaceSection() {
                     src={item.image}
                     alt={item.title}
                     fill
+                    loading={categoryIndex === 0 && itemIndex === 0 ? "eager" : "lazy"}
                     sizes="(min-width: 1024px) 256px, (min-width: 640px) 224px, 46vw"
                     className="object-cover transition-transform duration-300 hover:scale-105"
                   />
@@ -335,6 +336,7 @@ export function MarketplaceSection() {
                     icon={Image01Icon}
                     size={24}
                     className="text-foreground/15"
+                    aria-hidden="true"
                   />
                 )}
               </div>
@@ -351,7 +353,7 @@ export function MarketplaceSection() {
           aria-label="Show previous items"
           className="flex size-9 cursor-pointer items-center justify-center rounded-full border border-border-strong text-foreground/70 transition-colors hover:bg-surface"
         >
-          <HugeiconsIcon icon={ArrowLeft01Icon} size={16} />
+          <HugeiconsIcon icon={ArrowLeft01Icon} size={16} aria-hidden="true" />
         </button>
         <button
           type="button"
@@ -359,7 +361,7 @@ export function MarketplaceSection() {
           aria-label="Show next items"
           className="flex size-9 cursor-pointer items-center justify-center rounded-full border border-border-strong text-foreground/70 transition-colors hover:bg-surface"
         >
-          <HugeiconsIcon icon={ArrowRight01Icon} size={16} />
+          <HugeiconsIcon icon={ArrowRight01Icon} size={16} aria-hidden="true" />
         </button>
       </Container>
     </section>

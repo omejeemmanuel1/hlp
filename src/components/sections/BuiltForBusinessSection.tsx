@@ -54,6 +54,7 @@ export function BuiltForBusinessSection({
 
   return (
     <section
+      id="business"
       ref={sectionRef}
       className={cn("bg-background py-10 sm:py-16 md:min-h-[100dvh] lg:py-20", className)}
       aria-label="Built For Your Business"
@@ -76,9 +77,9 @@ export function BuiltForBusinessSection({
             transition={{ duration: 0.6, delay: 0.1, ease: EASE }}
             className="mt-4 max-w-2xl font-lato text-sm leading-relaxed text-muted sm:text-base lg:text-lg"
           >
-            Lorem ipsum dolor sit amet consectetur. Vitae arcu quis mauris sapien
-            leo placerat pellentesque. Pellentesque malesuada id euismod vel sem
-            duis morbi quam.
+            Join Help App Africa as a vetted service provider or local vendor.
+            Showcase your work, reach nearby customers, and grow your business
+            on one platform.
           </motion.p>
         </div>
 
@@ -119,6 +120,7 @@ export function BuiltForBusinessSection({
                     <HugeiconsIcon
                       icon={ArrowUpRight01Icon}
                       size={18}
+                      aria-hidden="true"
                       className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                     />
                   </div>

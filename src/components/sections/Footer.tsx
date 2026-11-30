@@ -4,6 +4,7 @@ import downloadBrush from "../../../public/images/footer/download-brush.webp";
 import { Container } from "@/components/layout/Container";
 import { AppStoreLinks } from "@/components/ui/AppStoreLinks";
 import { NewsletterForm } from "@/components/ui/NewsletterForm";
+import { QrCode } from "@/components/ui/QrCode";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { SITE_LINKS } from "@/lib/site-links";
 
@@ -23,14 +24,9 @@ export function Footer() {
               </span>
             </h2>
             <div className="mt-8 flex items-center justify-center gap-8 md:justify-start md:gap-10">
-              <Image
-                src="/images/footer/download-qr.png"
-                alt="Scan to download the Help Africa app"
-                width={144}
-                height={144}
-                unoptimized
-                className="size-32 shrink-0 rounded-sm bg-background md:size-36"
-              />
+              <div className="flex size-32 shrink-0 items-center justify-center rounded-sm bg-background p-2.5 md:size-36">
+                <QrCode size={144} className="h-full w-full" />
+              </div>
               <AppStoreLinks />
             </div>
           </div>

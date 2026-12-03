@@ -34,8 +34,8 @@ export function SmoothScroll({ children }: SmoothScrollProps) {
     <ReactLenis
       root
       options={{
-        lerp: 0.1,
-        duration: 1.2,
+        lerp: 0.06,
+        wheelMultiplier: 0.85,
         smoothWheel: true,
       }}
     >

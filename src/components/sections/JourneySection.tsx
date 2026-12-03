@@ -297,8 +297,8 @@ function PinnedJourney() {
 
   // Gentle spring so crossfades + rail settle gracefully.
   const smoothProgress = useSpring(rawProgress, {
-    stiffness: 60,
-    damping: 30,
+    stiffness: 40,
+    damping: 25,
     mass: 1,
     restDelta: 0.0005,
   });

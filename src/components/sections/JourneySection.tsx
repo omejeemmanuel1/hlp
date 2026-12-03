@@ -193,16 +193,16 @@ function FeatureContent({
   progress?: MotionValue<number>;
 }) {
   return (
-    <div className="flex items-stretch md:h-full">
+    <div className="flex h-full items-stretch">
       {/* Rail + content. The rail is pinned to the full height of the step —
           beside the copy and image block on desktop, beside the stacked layout
           on phones. Rail always starts from the top of the content area. */}
       <div className="flex w-full gap-3 sm:gap-4 md:gap-5">
         <ProgressRail progress={progress} />
 
-        <div className="flex w-full min-w-0 flex-col gap-5 sm:gap-6 md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-6 lg:gap-10">
+        <div className="flex h-full w-full min-w-0 flex-col gap-4 sm:gap-5 md:h-auto md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-6 lg:gap-10">
           {/* Number, title, copy — stacks above the image on phones, sits beside it from md up */}
-          <div className="flex flex-col pt-0.5 sm:pt-1">
+          <div className="flex shrink-0 flex-col pt-0.5 sm:pt-1 md:shrink">
             <p className="font-metal-mania text-outline text-4xl leading-none sm:text-5xl md:text-[52px]">
               {feature.label}
             </p>
@@ -221,8 +221,8 @@ function FeatureContent({
             </div>
           </div>
 
-          {/* Story image — 4:3 on phones, 7:5 from md up */}
-          <div className="relative aspect-[4/3] w-full overflow-hidden rounded-md md:aspect-[7/5] md:shrink-0">
+          {/* Story image — fills remaining viewport height on phones so no gray gap sits below; 7:5 from md up */}
+          <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-md md:aspect-[7/5] md:flex-none md:shrink-0">
             <Image
               src={feature.image}
               alt={feature.imageAlt}
@@ -268,7 +268,7 @@ function FeaturePanel({
   return (
     <motion.div
       style={{ opacity }}
-      className="pointer-events-none col-start-1 row-start-1 self-start md:absolute md:inset-0"
+      className="pointer-events-none absolute inset-0"
     >
       <FeatureContent feature={feature} progress={progress} />
     </motion.div>
@@ -306,17 +306,17 @@ function PinnedJourney() {
   return (
     <section
       ref={sectionRef}
-      className="relative h-[500vh] bg-background md:bg-journey"
+      className="relative h-[500vh] bg-journey"
       aria-label="How Help works, step by step"
     >
-      {/* sticky: wraps content height on mobile so no excess gray sits below the rail; 100dvh from md up */}
-      <div className="sticky top-0 flex flex-col overflow-hidden bg-journey md:h-[100dvh] md:bg-transparent">
+      {/* sticky: 100dvh covers the actual visible viewport on every device */}
+      <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
         <div
           className="noise-overlay pointer-events-none absolute inset-0"
           aria-hidden="true"
         />
 
-        <Container className="relative flex flex-col pt-5 pb-6 sm:pt-8 sm:pb-8 md:flex-1 md:py-14">
+        <Container className="relative flex flex-1 flex-col pt-5 pb-6 sm:pt-8 sm:pb-8 md:py-14">
           {/* On phones the heading sits on its own full-bleed white band; from
               md up it floats directly on the greige canvas. */}
           <HeaderBand pull="-mt-5 pt-5 sm:-mt-8 sm:pt-8 md:mt-0 md:pt-0">
@@ -330,9 +330,9 @@ function PinnedJourney() {
             </motion.header>
           </HeaderBand>
 
-          {/* On phones, CSS grid stacking gives the panel box natural height;
-              from md up, inset-0 stretches steps to the full remaining viewport. */}
-          <div className="relative mt-3 grid sm:mt-6 md:mt-10 md:block md:min-h-0 md:flex-1">
+          {/* The step panels fill whatever vertical space remains under the
+              heading so there is no excess gray or white gap below the section. */}
+          <div className="relative mt-3 min-h-0 flex-1 sm:mt-6 md:mt-10">
             {FEATURES.map((feature, index) => (
               <FeaturePanel
                 key={feature.label}

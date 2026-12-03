@@ -268,7 +268,7 @@ function FeaturePanel({
   return (
     <motion.div
       style={{ opacity }}
-      className="pointer-events-none absolute inset-x-0 top-0 md:inset-0"
+      className="pointer-events-none col-start-1 row-start-1 self-start md:absolute md:inset-0"
     >
       <FeatureContent feature={feature} progress={progress} />
     </motion.div>
@@ -306,14 +306,17 @@ function PinnedJourney() {
   return (
     <section
       ref={sectionRef}
-      className="relative h-[500vh] bg-journey"
+      className="relative h-[500vh] bg-background md:bg-journey"
       aria-label="How Help works, step by step"
     >
-      <div className="noise-overlay absolute inset-0" aria-hidden="true" />
+      {/* sticky: wraps content height on mobile so no excess gray sits below the rail; 100dvh from md up */}
+      <div className="sticky top-0 flex flex-col overflow-hidden bg-journey md:h-[100dvh] md:bg-transparent">
+        <div
+          className="noise-overlay pointer-events-none absolute inset-0"
+          aria-hidden="true"
+        />
 
-      {/* sticky: 100dvh covers the actual visible viewport on every device */}
-      <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
-        <Container className="flex flex-1 flex-col pt-5 pb-6 sm:pt-8 sm:pb-8 md:py-14">
+        <Container className="relative flex flex-col pt-5 pb-6 sm:pt-8 sm:pb-8 md:flex-1 md:py-14">
           {/* On phones the heading sits on its own full-bleed white band; from
               md up it floats directly on the greige canvas. */}
           <HeaderBand pull="-mt-5 pt-5 sm:-mt-8 sm:pt-8 md:mt-0 md:pt-0">
@@ -327,11 +330,9 @@ function PinnedJourney() {
             </motion.header>
           </HeaderBand>
 
-          {/* The step panels fill whatever vertical space remains under the
-              heading. inset-0 on the absolute children means they all stretch
-              from the top of this box, so the rail and copy always start at the
-              same y-position as the top of the progress rail. */}
-          <div className="relative mt-3 min-h-0 flex-1 sm:mt-6 md:mt-10">
+          {/* On phones, CSS grid stacking gives the panel box natural height;
+              from md up, inset-0 stretches steps to the full remaining viewport. */}
+          <div className="relative mt-3 grid sm:mt-6 md:mt-10 md:block md:min-h-0 md:flex-1">
             {FEATURES.map((feature, index) => (
               <FeaturePanel
                 key={feature.label}

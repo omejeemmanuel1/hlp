@@ -19,11 +19,11 @@ export function HeroSection() {
     <section className="relative min-h-[100dvh] flex items-center justify-center overflow-hidden bg-primary text-white">
       {/* Ambient backdrop: covers the full screen on all viewports without letterboxing */}
       <div
-        className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat motion-reduce:bg-[url('/videos/background-poster.jpg')]"
+        className="absolute inset-0 w-full h-full bg-cover bg-[position:30%_center] sm:bg-center bg-no-repeat motion-reduce:bg-[url('/videos/background-poster.jpg')]"
         aria-hidden="true"
       >
         <video
-          className="h-full w-full object-cover object-center motion-reduce:hidden"
+          className="h-full w-full object-cover object-[30%_center] sm:object-center motion-reduce:hidden"
           src={HERO_VIDEO_SRC}
           poster={HERO_POSTER_SRC}
           autoPlay

@@ -41,6 +41,8 @@ interface JourneyFeature {
   body: JourneyBodyBlock[];
   image: string;
   imageAlt: string;
+  /** Long copy — keeps tighter leading so the story still fits the panel. */
+  dense?: boolean;
 }
 
 const FEATURES: JourneyFeature[] = [
@@ -74,7 +76,9 @@ const FEATURES: JourneyFeature[] = [
       },
     ],
     image: "/images/image_2.png",
-    imageAlt: "The same woman at home, scrolling through her phone in search of a reliable plumber",
+    imageAlt:
+      "The same woman at home, scrolling through her phone in search of a reliable plumber",
+    dense: true,
   },
   {
     label: "03",
@@ -193,11 +197,11 @@ function FeatureContent({
   progress?: MotionValue<number>;
 }) {
   return (
-    <div className="flex h-full items-stretch">
-      {/* Rail + content. The rail is pinned to the full height of the step —
-          beside the copy and image block on desktop, beside the stacked layout
-          on phones. Rail always starts from the top of the content area. */}
-      <div className="flex w-full gap-3 sm:gap-4 md:gap-5">
+    <div className="flex h-full items-stretch md:h-auto">
+      {/* Rail + content. On phones the rail spans the whole panel; from md up
+          it matches the height of the copy/image block, so it ends level with
+          the bottom of the story image. */}
+      <div className="flex w-full items-stretch gap-3 sm:gap-4 md:gap-5">
         <ProgressRail progress={progress} />
 
         <div className="flex h-full w-full min-w-0 flex-col gap-4 sm:gap-5 md:h-auto md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-6 lg:gap-10">
@@ -209,7 +213,14 @@ function FeatureContent({
             <h3 className="mt-4 sm:mt-5 md:mt-2 font-fraunces text-lg sm:text-xl md:text-2xl font-semibold tracking-tight">
               {feature.title}
             </h3>
-            <div className="mt-4 sm:mt-5 md:mt-2 max-w-sm sm:max-w-md md:max-w-none text-xs leading-relaxed space-y-1.5 [@media(min-height:750px)]:text-[13px] [@media(min-height:750px)]:leading-[1.65] [@media(min-height:750px)]:space-y-2.5 [@media(min-height:850px)]:text-sm [@media(min-height:850px)]:leading-[1.75] [@media(min-height:850px)]:space-y-3.5 sm:space-y-3 sm:text-sm sm:leading-[1.7] md:space-y-2 md:text-[13px] md:leading-[1.45] lg:space-y-2.5 lg:text-sm lg:leading-[1.5] text-text-secondary">
+            <div
+              className={cn(
+                "mt-4 sm:mt-5 md:mt-2 max-w-sm sm:max-w-md md:max-w-none text-xs leading-relaxed text-text-secondary",
+                feature.dense
+                  ? "space-y-1.5 sm:space-y-2.5 md:space-y-2 md:text-[13px] md:leading-[1.45] lg:space-y-2.5 lg:text-sm lg:leading-[1.5]"
+                  : "space-y-1.5 sm:space-y-3 md:space-y-3 md:text-[13px] md:leading-[1.7] lg:space-y-3.5 lg:text-sm lg:leading-[1.8]"
+              )}
+            >
               {feature.body.map((block) => (
                 <p
                   key={block.text}
@@ -221,8 +232,8 @@ function FeatureContent({
             </div>
           </div>
 
-          {/* Story image — fills remaining viewport height on phones so no gray gap sits below; 7:5 from md up */}
-          <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-md md:aspect-[7/5] md:flex-none md:shrink-0">
+          {/* Story image — fills remaining viewport height on phones so no gray gap sits below; 7:5 from md up, bottom-aligned with the rail */}
+          <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-md md:aspect-[7/5] md:flex-none md:shrink-0 md:self-end">
             <Image
               src={feature.image}
               alt={feature.imageAlt}

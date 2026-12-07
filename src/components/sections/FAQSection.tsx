@@ -1,11 +1,11 @@
 "use client";
 
 import { useState, useRef, useId } from "react";
-import Image from "next/image";
 import { motion, AnimatePresence, useInView, useReducedMotion } from "framer-motion";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { MinusSignIcon, PlusSignIcon } from "@hugeicons/core-free-icons";
 import { Container } from "@/components/layout/Container";
+import { QrCode } from "@/components/ui/QrCode";
 
 // ---------------------------------------------------------------------------
 // Types
@@ -215,15 +215,9 @@ export function FAQSection() {
             </div>
 
             {/* QR code card — download the app */}
-            <div className="mt-8 hidden w-64 rounded-xl bg-background p-6 lg:block lg:w-72">
-              <div className="relative aspect-square w-full">
-                <Image
-                  src="/images/faq-phone.png"
-                  alt="QR code to download the Help App"
-                  fill
-                  sizes="(min-width: 640px) 288px, 256px"
-                  className="object-contain"
-                />
+            <div className="mt-6 hidden w-52 rounded-xl bg-background p-4 lg:block">
+              <div className="aspect-square w-full">
+                <QrCode size={176} className="h-full w-full" />
               </div>
             </div>
           </div>
@@ -235,7 +229,7 @@ export function FAQSection() {
             initial={false}
             animate={{ y: reducedMotion || isInView ? 0 : 12 }}
             transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="flex flex-col justify-center overflow-hidden border border-border bg-background lg:py-4"
+            className="flex flex-col overflow-hidden border border-border rounded-sm bg-background lg:py-3"
           >
             <AnimatePresence initial={false} mode="wait">
               <motion.div

@@ -1,11 +1,12 @@
 "use client";
 
-import { useRef, useEffect } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import {
   cubicBezier,
   motion,
   useMotionValue,
+  useMotionValueEvent,
   useReducedMotion,
   useSpring,
   useTransform,
@@ -18,7 +19,7 @@ import { cn } from "@/lib/utils";
 /**
  * Journey section — a scroll-pinned story told in four steps.
  * While the section is pinned, continuing to scroll advances the story:
- * each feature slides in over the previous one while a progress rail fills.
+ * each step crossfades in place while the segmented progress bar fills.
  * Reduced-motion users get the same story as a static, stacked layout.
  */
 
@@ -26,6 +27,7 @@ const STEP_COUNT = 4;
 /** Portion of a step's scroll range spent crossfading in/out — wider = calmer. */
 const FADE = 0.22;
 const EASE = cubicBezier(0.22, 1, 0.36, 1);
+const STEP = 1 / STEP_COUNT;
 
 interface JourneyBodyBlock {
   text: string;
@@ -56,7 +58,8 @@ const FEATURES: JourneyFeature[] = [
       },
     ],
     image: "/images/image_1.png",
-    imageAlt: "A woman stands by a leaking kitchen sink, holding her head in frustration",
+    imageAlt:
+      "A woman stands by a leaking kitchen sink, holding her head in frustration",
   },
   {
     label: "02",
@@ -74,18 +77,20 @@ const FEATURES: JourneyFeature[] = [
       },
     ],
     image: "/images/image_2.png",
-    imageAlt: "The same woman at home, scrolling through her phone in search of a reliable plumber",
+    imageAlt:
+      "The same woman at home, scrolling through her phone in search of a reliable plumber",
   },
   {
     label: "03",
-    title: "Help has Arrived !",
+    title: "Help has Arrived",
     body: [
       {
         text: "You open Help App Africa, search for a plumber and find trusted artisans around you. You check their pictures, ratings and prices, choose one and book the service. You even order the plumbing materials you need directly from the same artisan. Before long, your provider arrives with your items, looking professional and matching the profile picture you saw on the app. Now, you have everything you need, all from one place!",
       },
     ],
     image: "/images/image_3.png",
-    imageAlt: "A Help App Africa artisan in a purple branded jacket arriving at the customer's door with tools",
+    imageAlt:
+      "A Help App Africa artisan in a purple branded jacket arriving at the customer's door with tools",
   },
   {
     label: "04",
@@ -96,145 +101,149 @@ const FEATURES: JourneyFeature[] = [
       },
     ],
     image: "/images/image_4.png",
-    imageAlt: "The woman relaxing on her sofa with a mug, smiling now that the repair is done",
+    imageAlt:
+      "The woman relaxing on her sofa with a mug, smiling now that the repair is done",
   },
 ];
 
-/**
- * Progress rail — fills in exact quarters, one quarter per step. The fill for
- * step i rises only while that step is crossfading in, then holds until the
- * next transition begins. Ranges are computed once at module scope.
- * Thinner on phones to match the mobile design, full weight from md up.
- */
-const RAIL_RANGES = (() => {
-  const step = 1 / STEP_COUNT;
-  const input: number[] = [0];
-  const output: number[] = [step];
-  for (let i = 1; i < STEP_COUNT; i++) {
-    input.push(i * step, i * step + FADE);
-    output.push(i * step, (i + 1) * step);
-  }
-  input.push(1);
-  output.push(1);
-  return { input, output };
-})();
+/** Section eyebrow + the "01/04" step counter on the opposite edge. */
+function JourneyHeader({ index }: { index?: number }) {
+  return (
+    <div className="flex items-baseline justify-between gap-6">
+      <p className="font-fraunces text-sm leading-none tracking-[0.01em] text-text-secondary sm:text-base md:text-lg">
+        The Help App Journey
+      </p>
+      {index !== undefined ? (
+        <p
+          className="font-fraunces shrink-0 text-sm leading-none tracking-[0.01em] text-text-secondary sm:text-base md:text-lg"
+          aria-live="polite"
+        >
+          {String(index + 1).padStart(2, "0")}/
+          {String(STEP_COUNT).padStart(2, "0")}
+        </p>
+      ) : null}
+    </div>
+  );
+}
 
-function ProgressRail({ progress }: { progress?: MotionValue<number> }) {
+/**
+ * One segment of the progress bar. While pinned, its fill rises over the first
+ * sliver of its own step and then holds; the first segment reads as complete
+ * from the moment the section is in view. Static view uses the `filled` flag.
+ */
+function ProgressSegment({
+  index,
+  progress,
+  filled,
+}: {
+  index: number;
+  progress?: MotionValue<number>;
+  filled: boolean;
+}) {
   const idle = useMotionValue(0);
-  const fill = useTransform(
+  const scaleX = useTransform(
     progress ?? idle,
-    RAIL_RANGES.input,
-    RAIL_RANGES.output,
-    { ease: EASE }
+    index === 0 ? [0, 1] : [index * STEP, index * STEP + 0.02],
+    index === 0 ? [1, 1] : [0, 1],
+    { clamp: true, ease: EASE }
   );
 
   return (
-    <div className="w-1.5 shrink-0 self-stretch rounded-pill bg-border-strong/60 md:w-2">
+    <div className="h-1 flex-1 overflow-hidden rounded-pill bg-white sm:h-1.5">
       {progress ? (
         <motion.div
-          style={{ scaleY: fill }}
-          className="h-full w-full origin-top rounded-pill bg-foreground/70"
+          style={{ scaleX }}
+          className="h-full w-full origin-left rounded-pill bg-foreground/60"
         />
       ) : (
-        <div className="h-full w-full rounded-pill bg-foreground/70" />
+        <div
+          className={cn(
+            "h-full w-full origin-left rounded-pill bg-foreground/60 transition-transform duration-500",
+            filled ? "scale-x-100" : "scale-x-0"
+          )}
+        />
       )}
     </div>
   );
 }
 
-/** Heading + lead copy for the section — shared by the pinned and static views. */
-function JourneyHeader() {
-  return (
-    <>
-      <h2 className="font-fraunces text-lg font-bold leading-tight tracking-tight sm:text-2xl md:text-3xl">
-        Let&rsquo;s take you on a journey
-      </h2>
-      <p className="mt-1 sm:mt-2 max-w-2xl text-xs leading-relaxed text-text-secondary sm:text-sm md:text-base">
-        From a leaking pipe to a power cut, home emergencies never pick a good
-        time. Follow one such day — and see how Help turns it around in four
-        small steps.
-      </p>
-    </>
-  );
-}
-
-/**
- * Mobile-only white band behind the heading, bled to the viewport edges. From
- * md up it drops out so the heading sits directly on the greige canvas.
- * `pull` cancels the parent container's top padding so the band reaches the
- * top of its section on phones.
- */
-function HeaderBand({
-  pull,
-  children,
-}: {
-  pull: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <div
-      className={cn(
-        "-mx-8 shrink-0 bg-white px-8 pb-3 sm:pb-5 md:mx-0 md:bg-transparent md:px-0 md:pb-0",
-        pull
-      )}
-    >
-      {children}
-    </div>
-  );
-}
-
-/** Static layout of one feature — shared by the pinned and reduced-motion views. */
-function FeatureContent({
-  feature,
+function ProgressTrack({
   progress,
+  filledCount = 0,
 }: {
-  feature: JourneyFeature;
-  /** When provided, the rail fill is driven by overall scroll progress. */
   progress?: MotionValue<number>;
+  filledCount?: number;
 }) {
   return (
-    <div className="flex h-full items-stretch">
-      {/* Rail + content. The rail is pinned to the full height of the step —
-          beside the copy and image block on desktop, beside the stacked layout
-          on phones. Rail always starts from the top of the content area. */}
-      <div className="flex w-full gap-3 sm:gap-4 md:gap-5">
-        <ProgressRail progress={progress} />
+    <div className="flex gap-3 sm:gap-5" aria-hidden="true">
+      {FEATURES.map((feature, index) => (
+        <ProgressSegment
+          key={feature.label}
+          index={index}
+          progress={progress}
+          filled={index < filledCount}
+        />
+      ))}
+    </div>
+  );
+}
 
-        <div className="flex h-full w-full min-w-0 flex-col gap-4 sm:gap-5 md:h-auto md:grid md:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] md:items-start md:gap-6 lg:gap-10">
-          {/* Number, title, copy — stacks above the image on phones, sits beside it from md up */}
-          <div className="flex shrink-0 flex-col pt-0.5 sm:pt-1 md:shrink">
-            <p className="font-metal-mania text-outline text-4xl leading-none sm:text-5xl md:text-[52px]">
-              {feature.label}
+/** Copy + story image — shared by the pinned and reduced-motion views. */
+function FeatureContent({ feature }: { feature: JourneyFeature }) {
+  return (
+    <div className="flex h-full flex-col gap-6 md:grid md:grid-cols-[minmax(0,1fr)_minmax(0,1.18fr)] md:items-start md:gap-10 lg:gap-14">
+      {/* Step number, title, copy — stacks above the image on phones */}
+      <div className="flex shrink-0 flex-col">
+        <p className="font-lato text-4xl font-bold leading-none text-contact-eyebrow md:text-[44px]">
+          {feature.label}
+        </p>
+        <h3 className="mt-5 font-lato text-[30px] font-bold leading-[1.05] tracking-[-0.03em] text-foreground sm:text-4xl md:mt-7 md:text-[44px] lg:text-[58px]">
+          {feature.title}
+        </h3>
+        <div className="mt-4 space-y-2.5 text-sm leading-[1.7] text-muted sm:text-[15px] md:mt-6 md:space-y-3">
+          {feature.body.map((block) => (
+            <p
+              key={block.text}
+              className={cn(
+                block.strong && "font-semibold text-foreground/80"
+              )}
+            >
+              {block.text}
             </p>
-            <h3 className="mt-4 sm:mt-5 md:mt-2 font-fraunces text-lg sm:text-xl md:text-2xl font-semibold tracking-tight">
-              {feature.title}
-            </h3>
-            <div className="mt-4 sm:mt-5 md:mt-2 max-w-sm sm:max-w-md md:max-w-none text-xs leading-relaxed space-y-1.5 [@media(min-height:750px)]:text-[13px] [@media(min-height:750px)]:leading-[1.65] [@media(min-height:750px)]:space-y-2.5 [@media(min-height:850px)]:text-sm [@media(min-height:850px)]:leading-[1.75] [@media(min-height:850px)]:space-y-3.5 sm:space-y-3 sm:text-sm sm:leading-[1.7] md:space-y-2 md:text-[13px] md:leading-[1.45] lg:space-y-2.5 lg:text-sm lg:leading-[1.5] text-text-secondary">
-              {feature.body.map((block) => (
-                <p
-                  key={block.text}
-                  className={block.strong ? "font-bold text-foreground" : undefined}
-                >
-                  {block.text}
-                </p>
-              ))}
-            </div>
-          </div>
-
-          {/* Story image — fills remaining viewport height on phones so no gray gap sits below; 7:5 from md up */}
-          <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-md md:aspect-[7/5] md:flex-none md:shrink-0">
-            <Image
-              src={feature.image}
-              alt={feature.imageAlt}
-              fill
-              sizes="(min-width: 768px) 55vw, 100vw"
-              className="object-cover object-top md:object-center"
-            />
-          </div>
+          ))}
         </div>
+      </div>
+
+      {/* Story image — fills remaining viewport height on phones, 5:4 from md up */}
+      <div className="relative min-h-0 w-full flex-1 overflow-hidden rounded-lg md:aspect-[5/4] md:flex-none md:shrink-0">
+        <Image
+          src={feature.image}
+          alt={feature.imageAlt}
+          fill
+          sizes="(min-width: 768px) 55vw, 100vw"
+          className="object-cover object-center"
+        />
       </div>
     </div>
   );
+}
+
+/**
+ * Tracks which step is active so the counter in the header can update without
+ * re-rendering the panels on every scroll tick.
+ */
+function useActiveStep(progress: MotionValue<number>) {
+  const [active, setActive] = useState(0);
+
+  useMotionValueEvent(progress, "change", (value) => {
+    const next = Math.min(
+      STEP_COUNT - 1,
+      Math.floor(value * STEP_COUNT + 0.0001)
+    );
+    setActive((prev) => (prev === next ? prev : next));
+  });
+
+  return active;
 }
 
 /** One absolutely-positioned step, revealed and dismissed by scroll progress. */
@@ -247,9 +256,8 @@ function FeaturePanel({
   index: number;
   progress: MotionValue<number>;
 }) {
-  const step = 1 / STEP_COUNT;
-  const start = index * step;
-  const end = start + step;
+  const start = index * STEP;
+  const end = start + STEP;
   const isFirst = index === 0;
   const isLast = index === STEP_COUNT - 1;
 
@@ -270,12 +278,12 @@ function FeaturePanel({
       style={{ opacity }}
       className="pointer-events-none absolute inset-0"
     >
-      <FeatureContent feature={feature} progress={progress} />
+      <FeatureContent feature={feature} />
     </motion.div>
   );
 }
 
-/** Pinned viewport: heading stays put while the steps change beneath it. */
+/** Pinned viewport: header stays put while the steps change beneath it. */
 function PinnedJourney() {
   const sectionRef = useRef<HTMLElement>(null);
 
@@ -283,7 +291,7 @@ function PinnedJourney() {
   // respect smooth-scroll inertia instead of jumping with native scrollY.
   const rawProgress = useMotionValue(0);
 
-  useLenis(({ scroll, limit }) => {
+  useLenis(({ scroll }) => {
     const el = sectionRef.current;
     if (!el) return;
     const { top, height } = el.getBoundingClientRect();
@@ -295,13 +303,15 @@ function PinnedJourney() {
     rawProgress.set(p);
   });
 
-  // Gentle spring so crossfades + rail settle gracefully.
+  // Gentle spring so crossfades + progress settle gracefully.
   const smoothProgress = useSpring(rawProgress, {
     stiffness: 40,
     damping: 25,
     mass: 1,
     restDelta: 0.0005,
   });
+
+  const step = useActiveStep(smoothProgress);
 
   return (
     <section
@@ -316,23 +326,19 @@ function PinnedJourney() {
           aria-hidden="true"
         />
 
-        <Container className="relative flex flex-1 flex-col pt-5 pb-6 sm:pt-8 sm:pb-8 md:py-14">
-          {/* On phones the heading sits on its own full-bleed white band; from
-              md up it floats directly on the greige canvas. */}
-          <HeaderBand pull="-mt-5 pt-5 sm:-mt-8 sm:pt-8 md:mt-0 md:pt-0">
-            <motion.header
-              initial={{ opacity: 0, y: 16 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.5 }}
-              transition={{ duration: 0.6, ease: EASE }}
-            >
-              <JourneyHeader />
-            </motion.header>
-          </HeaderBand>
+        <Container className="relative flex flex-1 flex-col pt-6 pb-6 sm:pt-10 sm:pb-8 md:pt-14 md:pb-10 lg:pt-20">
+          <motion.header
+            initial={{ opacity: 0, y: 12 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.6, ease: EASE }}
+          >
+            <JourneyHeader index={step} />
+          </motion.header>
 
-          {/* The step panels fill whatever vertical space remains under the
-              heading so there is no excess gray or white gap below the section. */}
-          <div className="relative mt-3 min-h-0 flex-1 sm:mt-6 md:mt-10">
+          {/* The step panels fill whatever vertical space remains between the
+              header and the progress bar. */}
+          <div className="relative mt-6 min-h-0 flex-1 sm:mt-8 md:mt-14 lg:mt-16">
             {FEATURES.map((feature, index) => (
               <FeaturePanel
                 key={feature.label}
@@ -341,6 +347,10 @@ function PinnedJourney() {
                 progress={smoothProgress}
               />
             ))}
+          </div>
+
+          <div className="mt-6 shrink-0 sm:mt-8 md:mt-10">
+            <ProgressTrack progress={smoothProgress} />
           </div>
         </Container>
       </div>
@@ -353,14 +363,17 @@ function StaticJourney() {
   return (
     <section className="relative bg-journey" aria-label="How Help works, step by step">
       <div className="noise-overlay absolute inset-0" aria-hidden="true" />
-      <Container className="relative py-16 sm:py-24">
-        <HeaderBand pull="-mt-16 pt-16 sm:-mt-24 sm:pt-24 md:mt-0 md:pt-0">
-          <JourneyHeader />
-        </HeaderBand>
+      <Container className="relative py-14 sm:py-20 md:py-24">
+        <JourneyHeader />
 
-        <div className="mt-8 space-y-14 sm:mt-16 sm:space-y-20">
-          {FEATURES.map((feature) => (
-            <FeatureContent key={feature.label} feature={feature} />
+        <div className="mt-10 space-y-14 sm:mt-14 sm:space-y-20">
+          {FEATURES.map((feature, index) => (
+            <div key={feature.label}>
+              <FeatureContent feature={feature} />
+              <div className="mt-6">
+                <ProgressTrack filledCount={index + 1} />
+              </div>
+            </div>
           ))}
         </div>
       </Container>

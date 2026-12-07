@@ -310,7 +310,7 @@ function PinnedJourney() {
       aria-label="How Help works, step by step"
     >
       {/* sticky: 100dvh covers the actual visible viewport on every device */}
-      <div className="sticky top-0 flex h-[100dvh] flex-col overflow-hidden">
+      <div className="sticky top-0 flex h-dvh flex-col overflow-hidden">
         <div
           className="noise-overlay pointer-events-none absolute inset-0"
           aria-hidden="true"

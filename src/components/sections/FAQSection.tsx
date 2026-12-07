@@ -76,18 +76,17 @@ const FAQ_DATA: Record<TabKey, FAQItem[]> = {
 interface AccordionItemProps {
   item: FAQItem;
   isOpen: boolean;
-  isLast: boolean;
   onToggle: () => void;
 }
 
-function AccordionItem({ item, isOpen, isLast, onToggle }: AccordionItemProps) {
+function AccordionItem({ item, isOpen, onToggle }: AccordionItemProps) {
   const answerId = useId();
   const questionId = useId();
   const reducedMotion = useReducedMotion();
 
   return (
-    <div className="first:pt-3 last:pb-3 lg:first:pt-0 lg:last:pb-0">
-      <div className="px-3 py-1.5 lg:px-7 lg:py-5">
+    <div className="first:pt-3 last:pb-3 lg:first:pt-2 lg:last:pb-2">
+      <div className="px-3 py-1.5 lg:px-7 lg:py-3">
         {/* Question row — the question sits in its own outlined pill, with the
             +/- control in a circle immediately after it (design, not
             right-aligned to the card) */}
@@ -128,7 +127,7 @@ function AccordionItem({ item, isOpen, isLast, onToggle }: AccordionItemProps) {
               transition={{ duration: reducedMotion ? 0 : 0.5, ease: [0.22, 1, 0.36, 1] }}
               className="overflow-hidden"
             >
-              <div className="mt-2 border border-border bg-faq px-4 py-4 lg:mt-4 lg:rounded-sm lg:border-0 lg:bg-faq-answer lg:px-5">
+              <div className="mt-2 border border-border bg-faq px-4 py-4 lg:mt-4 lg:bg-faq lg:px-5">
                 <p className="font-lato text-xs font-semibold leading-tight text-text-secondary lg:text-sm lg:font-normal lg:leading-relaxed">
                   {item.answer}
                 </p>
@@ -137,9 +136,6 @@ function AccordionItem({ item, isOpen, isLast, onToggle }: AccordionItemProps) {
           )}
         </AnimatePresence>
       </div>
-
-      {/* Divider — inset to the card padding, as in the design */}
-      {!isLast && <div className="mx-7 hidden h-px bg-border lg:block" aria-hidden="true" />}
     </div>
   );
 }
@@ -170,7 +166,7 @@ export function FAQSection() {
           initial={false}
           animate={{ y: reducedMotion || isInView ? 0 : 12 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="grid grid-cols-1 items-start gap-5 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:gap-16"
+          className="grid grid-cols-1 items-start gap-5 sm:gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2.4fr)] lg:items-stretch lg:gap-16"
         >
           {/* ----------------------------------------------------------------
               Left Column: heading + tab switcher + phone image
@@ -239,7 +235,7 @@ export function FAQSection() {
             initial={false}
             animate={{ y: reducedMotion || isInView ? 0 : 12 }}
             transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border border-border bg-background lg:rounded-lg"
+            className="flex flex-col justify-center overflow-hidden border border-border bg-background lg:py-4"
           >
             <AnimatePresence initial={false} mode="wait">
               <motion.div
@@ -254,7 +250,6 @@ export function FAQSection() {
                     key={item.question}
                     item={item}
                     isOpen={openIndex === index}
-                    isLast={index === faqs.length - 1}
                     onToggle={() =>
                       setOpenIndex(openIndex === index ? null : index)
                     }

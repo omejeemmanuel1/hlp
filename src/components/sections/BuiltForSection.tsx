@@ -102,8 +102,6 @@ const STEPS: BuiltForStep[] = [
   },
 ];
 
-const ITALIC_WORDS = ["Connection", "Convenience", "Soft- life"];
-
 /**
  * Shared windowed-opacity calculation: for a given step index, returns 1
  * while that step is the active one. Crossfades straddle the boundary
@@ -149,30 +147,12 @@ function SectionHeader({ className }: SectionHeaderProps) {
       initial={{ opacity: 0, y: 12 }}
       animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 12 }}
       transition={{ duration: 0.5, ease: EASE }}
-      className={cn(
-        "grid grid-cols-1 gap-6 md:grid-cols-2 md:gap-10 lg:gap-14",
-        className
-      )}
+      className={cn(className)}
     >
-      {/* Left — title + italic words */}
-      <div>
-        <h2 className="font-fraunces text-2xl font-bold tracking-tight sm:text-3xl">
-          Built For
-        </h2>
-        <div className="mt-2 space-y-0.5 md:mt-1.5 md:space-y-0">
-          {ITALIC_WORDS.map((word) => (
-            <p
-              key={word}
-              className="font-fraunces text-base italic font-extralight text-foreground sm:text-lg md:text-base"
-            >
-              {word}
-            </p>
-          ))}
-        </div>
-      </div>
-
-      {/* Right — description paragraph */}
-      <p className="max-w-md font-lato self-start text-left font-semibold text-xs leading-relaxed text-text-secondary sm:text-sm md:text-right">
+      <h2 className="font-fraunces text-2xl font-bold tracking-tight sm:text-3xl md:text-4xl">
+        Built With you in Mind
+      </h2>
+      <p className="mt-3 max-w-4xl font-lato text-sm leading-relaxed text-built-for-copy md:mt-4 md:text-[15px]">
         Help App is built on four principles: partnership, seamless connection,
         user autonomy, and safety and trust. We make it easy for people to find
         and reach the services, products they need, without confusion or

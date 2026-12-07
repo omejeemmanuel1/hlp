@@ -182,42 +182,45 @@ export function FAQSection() {
               We have answers for you
             </p>
 
-            {/* Tab switcher pill */}
-            <div role="group" aria-label="FAQ audiences" className="mt-4 flex h-14 w-76 max-w-full gap-1 overflow-hidden rounded-full border border-border bg-background p-1.5 lg:mt-6 lg:h-12 lg:w-fit">
-              <motion.button
-                type="button"
-                aria-pressed={activeTab === "clients"}
-                onClick={() => handleTabChange("clients")}
-                whileTap={reducedMotion ? undefined : { scale: 0.98 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className={`flex-1 cursor-pointer whitespace-nowrap rounded-full px-3 font-lato text-sm font-semibold leading-5 hover:bg-faq focus-visible:outline-brand-purple lg:flex-none lg:px-4 ${
-                  activeTab === "clients"
-                    ? "bg-background shadow-sm text-foreground"
-                    : "text-text-secondary/80"
-                }`}
-              >
-                Clients
-              </motion.button>
-              <motion.button
-                type="button"
-                aria-pressed={activeTab === "providers"}
-                onClick={() => handleTabChange("providers")}
-                whileTap={reducedMotion ? undefined : { scale: 0.98 }}
-                transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-                className={`flex-[1.4] cursor-pointer whitespace-nowrap rounded-full px-3 font-lato text-sm font-semibold leading-5 hover:bg-faq focus-visible:outline-brand-purple lg:flex-none lg:px-4 ${
-                  activeTab === "providers"
-                    ? "bg-background shadow-sm text-foreground"
-                    : "text-text-secondary/80"
-                }`}
-              >
-                Providers / Vendors
-              </motion.button>
-            </div>
+            {/* Tab switcher + QR code share the exact same width on desktop */}
+            <div className="mt-4 lg:mt-6 lg:w-fit">
+              {/* Tab switcher pill */}
+              <div role="group" aria-label="FAQ audiences" className="flex h-14 w-76 max-w-full gap-1 overflow-hidden rounded-full border border-border bg-background p-1.5 lg:h-12 lg:w-fit">
+                <motion.button
+                  type="button"
+                  aria-pressed={activeTab === "clients"}
+                  onClick={() => handleTabChange("clients")}
+                  whileTap={reducedMotion ? undefined : { scale: 0.98 }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  className={`flex-1 cursor-pointer whitespace-nowrap rounded-full px-3 font-lato text-sm font-semibold leading-5 hover:bg-faq focus-visible:outline-brand-purple lg:flex-none lg:px-4 ${
+                    activeTab === "clients"
+                      ? "bg-background shadow-sm text-foreground"
+                      : "text-text-secondary/80"
+                  }`}
+                >
+                  Clients
+                </motion.button>
+                <motion.button
+                  type="button"
+                  aria-pressed={activeTab === "providers"}
+                  onClick={() => handleTabChange("providers")}
+                  whileTap={reducedMotion ? undefined : { scale: 0.98 }}
+                  transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
+                  className={`flex-[1.4] cursor-pointer whitespace-nowrap rounded-full px-3 font-lato text-sm font-semibold leading-5 hover:bg-faq focus-visible:outline-brand-purple lg:flex-none lg:px-4 ${
+                    activeTab === "providers"
+                      ? "bg-background shadow-sm text-foreground"
+                      : "text-text-secondary/80"
+                  }`}
+                >
+                  Providers / Vendors
+                </motion.button>
+              </div>
 
-            {/* QR code card — download the app */}
-            <div className="mt-6 hidden w-52 rounded-xl bg-background p-4 lg:block">
-              <div className="aspect-square w-full">
-                <QrCode size={176} className="h-full w-full" />
+              {/* QR code card — matches toggle width on desktop */}
+              <div className="mt-6 hidden w-full rounded-md bg-background p-6 lg:block">
+                <div className="aspect-square w-full">
+                  <QrCode size={192} className="h-full w-full" />
+                </div>
               </div>
             </div>
           </div>

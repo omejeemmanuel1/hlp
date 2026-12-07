@@ -45,6 +45,12 @@
   --color-footer-accent: #e5c115;
   --color-canvas: #fcfcfc; /* Near-white canvas — Built For section */
 
+  /* Built For — principles card and copy */
+  --color-built-for-panel: #f4f5f7;
+  --color-built-for-copy: #6f7580;
+  --color-built-for-item-muted: #9aa2ae;
+  --color-built-for-item-faint: #b1b7c1;
+
   /* Timeline — Built For step rail */
   --color-timeline-rail: #f5eaf7;
 
@@ -103,14 +109,6 @@
   --space-16: 64px;
   --space-24: 96px;
 
-  /* Reserve all three card edges inside the mobile viewport. */
-  --built-for-stack-peek: 10px;
-  --built-for-stack-top: calc(var(--space-16) + var(--space-4));
-  --built-for-stack-tail: calc(3 * var(--built-for-stack-peek));
-  --built-for-stack-card-height: calc(100svh - var(--built-for-stack-top) - var(--space-6) - var(--built-for-stack-tail));
-  --built-for-stack-height: calc(var(--built-for-stack-card-height) + var(--built-for-stack-tail));
-  --built-for-stack-scroll-height: calc(300svh + var(--built-for-stack-height));
-
   /* --- Shadow --- */
   --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.08);
   --shadow-md:
@@ -163,6 +161,10 @@
   --color-footer-border: var(--color-footer-border);
   --color-footer-accent: var(--color-footer-accent);
   --color-canvas: var(--color-canvas);
+  --color-built-for-panel: var(--color-built-for-panel);
+  --color-built-for-copy: var(--color-built-for-copy);
+  --color-built-for-item-muted: var(--color-built-for-item-muted);
+  --color-built-for-item-faint: var(--color-built-for-item-faint);
 
   /* Timeline */
   --color-timeline-rail: var(--color-timeline-rail);
@@ -175,10 +177,6 @@
   --color-built-for-card-green: var(--color-built-for-card-green);
   --color-built-for-card-yellow: var(--color-built-for-card-yellow);
   --color-built-for-card-cyan: var(--color-built-for-card-cyan);
-  --spacing-built-for-stack-top: var(--built-for-stack-top);
-  --spacing-built-for-stack-card: var(--built-for-stack-card-height);
-  --spacing-built-for-stack: var(--built-for-stack-height);
-  --spacing-built-for-stack-scroll: var(--built-for-stack-scroll-height);
 
   /* Frame colors */
   --color-frame-blue: var(--color-frame-blue);
@@ -264,31 +262,6 @@
    UTILITIES
    ========================================================= */
 @layer utilities {
-  /* Initial placement works before the scroll controls attach. */
-  .built-for-stack-card:nth-child(2) {
-    transform: translateY(var(--built-for-stack-peek));
-  }
-
-  .built-for-stack-card:nth-child(3) {
-    transform: translateY(calc(2 * var(--built-for-stack-peek)));
-  }
-
-  .built-for-stack-card:nth-child(4) {
-    transform: translateY(var(--built-for-stack-tail));
-  }
-
-  .built-for-mobile-image {
-    container-name: built-for-phone;
-    container-type: size;
-  }
-
-  /* Keep the whole phone visible when a short screen leaves a wider slot. */
-  @container built-for-phone (min-aspect-ratio: 570/634) {
-    .built-for-mobile-image > img {
-      object-fit: contain;
-    }
-  }
-
   .footer-banner {
     background-image: url("/images/footer/banner-texture.webp");
   }

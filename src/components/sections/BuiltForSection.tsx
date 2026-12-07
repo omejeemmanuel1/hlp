@@ -80,7 +80,7 @@ const STEPS: BuiltForStep[] = [
     tone: "blue",
   },
   {
-    title: "Browse Services Or Products",
+    title: "Browse Services or Products",
     description:
       "Browse trusted service providers for jobs like cleaning, repairs, and beauty, or explore products from vendors near you, including food, groceries, and everyday items",
     frameImage: "/images/green_Frame.png",
@@ -184,9 +184,9 @@ function SectionHeader({ className }: SectionHeaderProps) {
 
 /* ─── Desktop: scroll-pinned timeline ──────────────────────────── */
 
-/** A single timeline step: purple dot on the shared rail, then a white step
- *  card. Only the active card carries the subtle purple border — every card
- *  keeps its white surface and full-strength text, without drop shadows. */
+/** A single row of the principles card. The active row is full-strength; the
+ *  others fade back, driven by the same windowed opacity function as the phone
+ *  frames so the row highlight tracks the crossfade exactly. */
 function TimelineStep({
   step,
   progress,
@@ -197,32 +197,15 @@ function TimelineStep({
   progress: MotionValue<number>;
 }) {
   const activeAmount = useStepOpacity(progress, index);
-  const borderColor = useTransform(
-    activeAmount,
-    (v) => `rgba(156, 40, 177, ${0.35 * v})`
-  );
+  const opacity = useTransform(activeAmount, [0, 1], [0.42, 1]);
 
   return (
-    <li className="flex gap-4">
-      {/* Dot — sits at the top of the card, centred on the rail. `relative`
-          makes the dot a positioned element so it paints ABOVE the absolutely
-          positioned rail instead of underneath it. */}
-      <div className="flex w-4.5 shrink-0 justify-center">
-        <span
-          aria-hidden="true"
-          className="relative mt-1 block size-4.5 rounded-full bg-brand-purple"
-        />
-      </div>
-
-      {/* Card */}
-      <motion.div
-        style={{ borderColor }}
-        className="flex-1 rounded-sm border bg-background px-5 py-3 [@media(min-height:900px)]:py-4 [@media(max-height:600px)]:py-2"
-      >
-        <h3 className="font-lato text-base font-bold leading-tight tracking-tight text-foreground lg:text-base">
+    <li className="px-5 py-4 [@media(min-height:800px)]:px-6 [@media(min-height:800px)]:py-5 [@media(max-height:700px)]:py-3">
+      <motion.div style={{ opacity }}>
+        <h3 className="font-lato text-base font-bold leading-snug tracking-tight text-foreground [@media(min-height:800px)]:text-lg">
           {step.title}
         </h3>
-        <p className="mt-1.5 font-lato text-xs leading-normal text-text-secondary">
+        <p className="mt-2 font-lato text-xs leading-relaxed text-built-for-copy [@media(min-height:800px)]:text-sm">
           {step.description}
         </p>
       </motion.div>
@@ -263,19 +246,14 @@ function PinnedBuiltFor() {
   );
 }
 
-/** The left column of timeline steps — one continuous rail runs behind the
- *  four dots, and each step's highlight is driven by the same windowed
- *  opacity function used by the phone frames. Stretched to the grid row and
- *  justify-between so the four cards span the exact same height as the phone
- *  frame beside them. */
+/** The left column — one tinted card holding the four principles as rows,
+ *  separated by hairlines. Each row's emphasis is driven by the same windowed
+ *  opacity function used by the phone frames, so the highlighted row always
+ *  matches the frame on screen. Stretched to the grid row so the card spans
+ *  the same height as the phone beside it. */
 function TimelineColumn({ progress }: { progress: MotionValue<number> }) {
   return (
-    <ol className="relative flex flex-col justify-between gap-3 [@media(min-height:900px)]:gap-5 [@media(max-height:600px)]:gap-2">
-      {/* Continuous rail — from the first dot to the bottom of the last card */}
-      <span
-        aria-hidden="true"
-        className="absolute bottom-0 left-1.75 top-3.5 w-1 rounded-full bg-timeline-rail"
-      />
+    <ol className="flex flex-col justify-between divide-y divide-built-for-divider overflow-hidden rounded-md bg-built-for-panel">
       {STEPS.map((step, i) => (
         <TimelineStep key={step.title} step={step} index={i} progress={progress} />
       ))}

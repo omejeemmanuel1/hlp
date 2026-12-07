@@ -318,7 +318,7 @@ export function MarketplaceSection() {
                 role={item.image ? undefined : "img"}
                 aria-label={item.image ? undefined : `${item.title} — placeholder`}
                 className={cn(
-                  "relative flex aspect-[4/5] w-[46vw] shrink-0 items-center justify-center overflow-hidden rounded-md border border-border/70 sm:w-56 lg:w-64",
+                  "relative flex aspect-4/5 w-[46vw] shrink-0 items-center justify-center overflow-hidden rounded-sm border border-border/70 sm:w-56 lg:w-64",
                   !item.image && TILE_TONES[(categoryIndex + itemIndex) % TILE_TONES.length]
                 )}
               >

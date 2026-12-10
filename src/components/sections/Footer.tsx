@@ -60,31 +60,19 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="space-y-8">
-          <div>
-            <h3 className="font-lato text-lg font-normal text-footer-foreground sm:text-xl">
-              United States
-            </h3>
-            <address className="mt-5 font-lato text-sm not-italic leading-snug text-footer-muted">
-              2321 Taylor, Park Dr. #1049
-              <br />
-              Reynoldsburg OH, 43068
-            </address>
-          </div>
-          <div>
-            <h3 className="font-lato text-lg font-normal text-footer-foreground sm:text-xl">
-              Lagos, Nigeria
-            </h3>
-            <address className="mt-5 font-lato text-sm not-italic leading-snug text-footer-muted">
-              Yaba, Lagos State
-              <a
-                href="tel:+2348054648121"
-                className=" block mt-2 min-h-11 items-center rounded-sm hover:text-footer-foreground hover:underline focus-visible:outline-footer-accent"
-              >
-                +234 805 464 8121
-              </a>
-            </address>
-          </div>
+        <div>
+          <h3 className="font-lato text-lg font-normal text-footer-foreground sm:text-xl">
+            Lagos, Nigeria
+          </h3>
+          <address className="mt-5 font-lato text-sm not-italic leading-snug text-footer-muted">
+            Yaba, Lagos State
+            <a
+              href="tel:+2348054648121"
+              className="block mt-2 min-h-11 items-center rounded-sm hover:text-footer-foreground hover:underline focus-visible:outline-footer-accent"
+            >
+              +234 805 464 8121
+            </a>
+          </address>
         </div>
 
         <nav aria-labelledby="footer-links-heading">

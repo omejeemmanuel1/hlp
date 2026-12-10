@@ -33,7 +33,6 @@
   --color-brand-purple: #9c28b1;
   --color-contact-eyebrow: #f09800;
 
-  --color-journey-bg: #f6f7f9; /* Cool off-white — journey section canvas */
   --color-tile-greige: #ded8cb; /* Warm greige — marketplace placeholder tiles */
   --color-providers-bg: #f6f7f9; /* Cool off-white matching Figma #F6F7F9 — service providers section */
   --color-faq-bg: #f6f7f9; /* FAQ section background */
@@ -154,7 +153,6 @@
   --color-muted: var(--color-muted);
 
   /* Section surfaces */
-  --color-journey: var(--color-journey-bg);
   --color-tile-greige: var(--color-tile-greige);
   --color-providers: var(--color-providers-bg);
   --color-faq: var(--color-faq-bg);

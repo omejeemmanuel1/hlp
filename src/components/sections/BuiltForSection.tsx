@@ -76,28 +76,28 @@ const STEPS: BuiltForStep[] = [
     title: "Create An Account",
     description:
       "Create an account in the role of your choice, either as a client or customer who wants to book a provider or order a product, or as a provider or vendor who wants to get booked or sell products.",
-    frameImage: "/images/blue_Frame.png",
+    frameImage: "/images/blue_Frame.jpg",
     tone: "blue",
   },
   {
     title: "Browse Services or Products",
     description:
       "Browse trusted service providers for jobs like cleaning, repairs, and beauty, or explore products from vendors near you, including food, groceries, and everyday items",
-    frameImage: "/images/green_Frame.png",
+    frameImage: "/images/green_Frame.jpg",
     tone: "green",
   },
   {
     title: "Book or Order",
     description:
       "Found what you need? Book a service provider for the job, or order a product and have it delivered to you. Pick a time or add items to your cart, check your details, and confirm when you are ready.",
-    frameImage: "/images/yellow_Frame.png",
+    frameImage: "/images/yellow_Frame.jpg",
     tone: "yellow",
   },
   {
     title: "Fast & Speedy Delivery",
     description:
       "Whether you are booking a service or ordering a product, you get it fast. Providers arrive on time, and riders bring your order straight to your door without delay",
-    frameImage: "/images/light_Blue_Frame.png",
+    frameImage: "/images/light_Blue_Frame.jpg",
     tone: "cyan",
   },
 ];

@@ -31,7 +31,7 @@ const CONTACT_CHANNELS: ContactChannel[] = [
   {
     label: "Phone Number",
     value: "09113076575",
-    href: "tel:09113076575",
+    href: "tel:+2349113076575",
     icon: Call02Icon,
   },
   {
@@ -56,10 +56,17 @@ export function ContactFormSection() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!name.trim() || !email.trim() || !message.trim()) return;
+    // No form backend is wired up yet, so hand the composed message to the
+    // visitor's email app instead of pretending it was delivered. The typed
+    // message stays in the fields until the email is actually sent.
+    const subject = encodeURIComponent(
+      `Message from ${name.trim()} via Help App Africa`,
+    );
+    const body = encodeURIComponent(
+      `Name: ${name.trim()}\nEmail: ${email.trim()}\n\n${message.trim()}`,
+    );
+    window.location.href = `mailto:Support@Helpappafrica.com?subject=${subject}&body=${body}`;
     setSubmitted(true);
-    setName("");
-    setEmail("");
-    setMessage("");
   }
 
   return (
@@ -193,8 +200,9 @@ export function ContactFormSection() {
                 >
                   <HugeiconsIcon icon={CheckmarkCircle02Icon} size={18} />
                   <span>
-                    Thank you for reaching out. Our team will get back to you
-                    shortly.
+                    Your email app should now be open with your message
+                    addressed to us — press send there, and we&rsquo;ll reply
+                    to {email.trim() || "your email address"}.
                   </span>
                 </p>
               )}

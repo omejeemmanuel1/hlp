@@ -54,14 +54,11 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="font-bold font-lato text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[1.18] sm:leading-tight max-w-4xl mx-auto mb-6 sm:mb-14 text-white drop-shadow-sm"
+            className="font-bold font-lato text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[1.18] sm:leading-tight max-w-6xl mx-auto mb-6 sm:mb-14 text-white drop-shadow-sm"
           >
-            Find The Best Artisan <br />
-            <span className="sm:hidden">
-              For Your Service <br />
-              Needs
-            </span>
-            <span className="hidden sm:inline">For Your Service Needs</span>
+            Hire Skilled Artisans <br />
+            Buy From Trusted Sellers <br />
+            All In One Place.
           </motion.h1>
 
           {/* QR Code & App Download Block */}

@@ -287,6 +287,7 @@ function PhoneFrame({
           alt={`Help App — ${step.title}`}
           width={570}
           height={634}
+          loading={index === 0 ? "eager" : "lazy"}
           className="h-full w-full object-cover"
         />
       </div>
@@ -397,6 +398,7 @@ function MobileCardBody({
           alt={`Help App — ${step.title}`}
           width={570}
           height={634}
+          loading={index === 0 ? "eager" : "lazy"}
           className={fill ? "h-full w-full object-cover" : "h-auto w-full"}
         />
       </div>

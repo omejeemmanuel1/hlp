@@ -21,7 +21,7 @@ interface NavItem {
 }
 
 export interface NavbarProps {
-  /** Use "light" on light-background pages such as About Us. */
+  /** Use "light" on light-background pages. */
   variant?: "dark" | "light";
 }
 

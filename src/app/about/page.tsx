@@ -11,12 +11,12 @@ export const metadata: Metadata = {
 };
 
 /**
- * About Us page — light Navbar, AboutHeroSection, AboutMissionSection, and shared Footer.
+ * About Us page — Navbar over the purple banner, AboutHeroSection, AboutMissionSection, and shared Footer.
  */
 export default function AboutPage() {
   return (
     <>
-      <Navbar variant="light" />
+      <Navbar />
       <main id="main-content" className="flex-1">
         <AboutHeroSection />
         <AboutMissionSection />

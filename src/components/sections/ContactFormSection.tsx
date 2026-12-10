@@ -36,13 +36,13 @@ const CONTACT_CHANNELS: ContactChannel[] = [
   },
   {
     label: "Address",
-    value: "27 Montgomery Road, Yaba Lagos state",
+    value: "Yaba, Lagos State",
     icon: Location01Icon,
   },
 ];
 
 const INPUT_CLASS_NAME =
-  "w-full rounded-sm border border-border bg-background px-4 py-3 font-lato text-sm text-foreground placeholder:text-muted/80 transition-colors focus:border-brand-purple focus:outline-none";
+  "w-full rounded-sm border border-border bg-background px-4 py-3 font-lato text-base text-foreground placeholder:text-muted/80 transition-colors focus:border-brand-purple focus:outline-none sm:text-sm";
 
 /**
  * ContactFormSection — two-column Get In Touch info + Send a Message form.
@@ -85,7 +85,7 @@ export function ContactFormSection() {
           >
             <h2
               id="get-in-touch-heading"
-              className="font-lato text-xl font-bold tracking-tight text-foreground sm:text-3xl"
+              className="font-fraunces text-xl font-bold tracking-tight text-foreground sm:text-3xl"
             >
               Get In Touch
             </h2>
@@ -138,7 +138,7 @@ export function ContactFormSection() {
             transition={{ duration: 0.5, ease: EASE, delay: 0.1 }}
             className="order-1 rounded-lg border border-border/60 bg-background p-5 shadow-sm sm:p-8 lg:order-2 lg:p-10"
           >
-            <h2 className="font-lato text-xl font-bold tracking-tight text-foreground sm:text-3xl">
+            <h2 className="font-fraunces text-xl font-bold tracking-tight text-foreground sm:text-3xl">
               Send a Message
             </h2>
 

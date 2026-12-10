@@ -16,7 +16,7 @@ export function Footer() {
           <div className="pt-10 text-center md:py-12 md:text-left">
             <h2
               id="footer-download-heading"
-              className="font-serif text-2xl font-bold leading-tight tracking-normal text-footer-foreground sm:text-3xl lg:text-4xl"
+              className="font-fraunces text-2xl font-bold leading-tight tracking-normal text-footer-foreground sm:text-3xl lg:text-4xl"
             >
               Relax. Let Us Handle The Rest
               <span className="mt-1 block italic text-footer-accent">
@@ -50,7 +50,7 @@ export function Footer() {
 
       <Container className="grid gap-10 py-12 sm:grid-cols-2 sm:gap-12 sm:py-16 lg:grid-cols-[1.4fr_1.15fr_0.85fr_1.5fr] lg:pt-20">
         <div>
-          <h2 className="font-serif text-xl font-bold leading-tight text-footer-foreground sm:text-2xl">
+          <h2 className="font-fraunces text-xl font-bold leading-tight text-footer-foreground sm:text-2xl">
             Always Your Help In
             <br />
             Need
@@ -75,8 +75,8 @@ export function Footer() {
             <h3 className="font-lato text-lg font-normal text-footer-foreground sm:text-xl">
               Lagos, Nigeria
             </h3>
-            <address className="mt-5 font-lato text-sm not-italic leading-snug text-footer-muted whitespace-nowrap">
-              27 Montgomery Yaba, Lagos State
+            <address className="mt-5 font-lato text-sm not-italic leading-snug text-footer-muted">
+              Yaba, Lagos State
               <a
                 href="tel:+2348054648121"
                 className=" block mt-2 min-h-11 items-center rounded-sm hover:text-footer-foreground hover:underline focus-visible:outline-footer-accent"

@@ -22,6 +22,7 @@ export function Logo({ className, size = "md" }: LogoProps) {
         viewBox="0 0 108 40"
         fill="currentColor"
         className={cn("text-white", sizeClasses[size])}
+        role="img"
         aria-label="Help Logo"
       >
         {/* Left person head dot */}

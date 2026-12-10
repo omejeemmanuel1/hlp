@@ -193,7 +193,11 @@ function TimelineStep({
   );
 }
 
-/** Desktop pinned view — timeline on left, animated phone on right. */
+/** Desktop pinned view — timeline on left, animated phone on right.
+ *  The section is 500vh tall: the sticky view occupies the first 100vh, so
+ *  there are 400vh of scroll travel — ~100vh per step. At the previous 300vh
+ *  only ~50vh per step remained, which made the step crossfades feel rushed
+ *  compared with the sections around it. */
 function PinnedBuiltFor() {
   const sectionRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -204,7 +208,7 @@ function PinnedBuiltFor() {
   return (
     <section
       ref={sectionRef}
-      className="relative hidden h-[300vh] md:block"
+      className="relative hidden h-[500vh] md:block"
       aria-label="Built For — four steps to get help"
     >
       <div className="sticky top-0 z-10 flex min-h-screen flex-col justify-center bg-canvas py-4 [@media(min-height:900px)]:py-6 [@media(max-height:600px)]:py-3">

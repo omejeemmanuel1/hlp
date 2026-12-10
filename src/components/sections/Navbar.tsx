@@ -7,7 +7,6 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import {
   ArrowUpRight01Icon,
   ArrowRight01Icon,
-  Menu01Icon,
   Cancel01Icon,
 } from "@hugeicons/core-free-icons";
 import { Container } from "@/components/layout/Container";
@@ -151,7 +150,9 @@ export function Navbar({ variant = "dark" }: NavbarProps) {
                       ? "focus-visible:outline-primary"
                       : "focus-visible:outline-white",
                     isActive
-                      ? "text-brand-purple"
+                      ? isLight
+                        ? "text-brand-purple"
+                        : "text-contact-eyebrow"
                       : isLight
                         ? "text-text-secondary hover:text-foreground"
                         : "text-white/90 hover:text-white",
@@ -166,7 +167,7 @@ export function Navbar({ variant = "dark" }: NavbarProps) {
           {/* Right Action CTA (Desktop & Mobile) */}
           <div className="flex items-center">
             <Link
-              href="#open-app"
+              href="/#open-app"
               className={cn(
                 "inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 sm:px-5 sm:py-2 text-xs sm:text-sm font-medium backdrop-blur-sm transition-all duration-200 cursor-pointer active:scale-95",
                 isLight
@@ -221,7 +222,7 @@ export function Navbar({ variant = "dark" }: NavbarProps) {
               </div>
 
               <Link
-                href="#open-app"
+                href="/#open-app"
                 onClick={() => setMobileMenuOpen(false)}
                 className="inline-flex items-center gap-1.5 rounded-full border border-border-strong/60 bg-white px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:bg-surface active:scale-95"
               >

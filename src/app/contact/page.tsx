@@ -5,9 +5,15 @@ import { ContactFormSection } from "@/components/sections/ContactFormSection";
 import { Footer } from "@/components/sections/Footer";
 
 export const metadata: Metadata = {
-  title: "Contact Us — Help Africa",
+  title: "Contact Us",
   description:
     "Reach out to Help Africa for enquiries, complaints, and partnerships.",
+  alternates: {
+    canonical: "/contact",
+  },
+  openGraph: {
+    url: "/contact",
+  },
 };
 
 /**

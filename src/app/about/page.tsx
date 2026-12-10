@@ -5,9 +5,15 @@ import { AboutMissionSection } from "@/components/sections/AboutMissionSection";
 import { Footer } from "@/components/sections/Footer";
 
 export const metadata: Metadata = {
-  title: "About Us — Help Africa",
+  title: "About Us",
   description:
     "Making daily life easier, one request at a time. Learn about Help App Africa's vision and mission.",
+  alternates: {
+    canonical: "/about",
+  },
+  openGraph: {
+    url: "/about",
+  },
 };
 
 /**

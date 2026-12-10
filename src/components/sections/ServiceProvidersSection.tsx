@@ -19,21 +19,10 @@ import { cn } from "@/lib/utils";
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
-// Warm palette placeholder colours that complement the section's greige background
-const PLACEHOLDER_COLORS = [
-  "c8b89a/5c4a32", // warm tan → dark brown text
-  "b5a898/4a3828", // muted greige → deep brown text
-  "a89880/3d2e1f", // deeper greige → dark text
-  "c4b4a0/5a4030", // sand → warm brown text
-  "bfaa94/4e3a28", // parchment → brown text
-];
-
 interface ServiceProvider {
   id: string;
   name: string;
-  image?: string;
-  /** placehold.co colour pair "bg/text" */
-  placeholderColor?: string;
+  image: string;
 }
 
 const PROVIDERS: ServiceProvider[] = [
@@ -103,10 +92,18 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
   const scrollByAmount = (direction: "left" | "right") => {
     const el = scrollRef.current;
     if (!el) return;
-    // Scroll one card width + gap
-    const cardWidth = 350 + 24;
-    const amount = direction === "left" ? -cardWidth : cardWidth;
-    el.scrollBy({ left: amount, behavior: "smooth" });
+    // Scroll exactly one card + gap, measured from the rail so the step
+    // tracks the responsive card widths instead of a hardcoded guess.
+    const rail = el.firstElementChild as HTMLElement | null;
+    const card = rail?.firstElementChild as HTMLElement | null;
+    const gap = rail
+      ? Number.parseFloat(getComputedStyle(rail).columnGap) || 20
+      : 20;
+    const amount = card ? card.offsetWidth + gap : el.clientWidth * 0.6;
+    el.scrollBy({
+      left: direction === "left" ? -amount : amount,
+      behavior: "smooth",
+    });
   };
 
   /* Drag-to-scroll */
@@ -157,8 +154,8 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
               one place
             </h2>
             <p className="mt-3.5 max-w-xl text-xs sm:text-sm leading-relaxed text-muted">
-              Lorem ipsum dolor sit amet consectetur. Vitae arcu quis mauris sapien leo placerat
-              pellentesque. Pellentesque malesuada id euismod vel sem duis morbi quam.
+              Meet verified local professionals — carpenters, barbers, makeup
+              artists, cleaners, plumbers and more — and book in one place.
             </p>
           </motion.div>
 
@@ -231,16 +228,12 @@ export function ServiceProvidersSection({ className }: ServiceProvidersSectionPr
               >
                 {/* Image */}
                 <Image
-                  src={
-                    provider.image ||
-                    `https://placehold.co/345x431/${provider.placeholderColor}?text=`
-                  }
+                  src={provider.image}
                   alt={provider.name}
                   fill
                   sizes="(min-width: 1024px) 345px, (min-width: 768px) 310px, (min-width: 640px) 280px, 220px"
                   className="object-cover transition-transform duration-500 ease-out group-hover:scale-105"
                   draggable={false}
-                  unoptimized={!provider.image}
                 />
 
                 {/* Bottom vignette for badge legibility */}

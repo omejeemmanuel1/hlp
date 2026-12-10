@@ -29,6 +29,8 @@ export function SocialLinks() {
       </span>
       <a
         href={SITE_LINKS.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label="Help Africa on LinkedIn"
         className={SOCIAL_LINK_CLASS_NAME}
       >
@@ -43,6 +45,8 @@ export function SocialLinks() {
       </a>
       <a
         href={SITE_LINKS.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label="Contact Help Africa on WhatsApp"
         className={SOCIAL_LINK_CLASS_NAME}
       >

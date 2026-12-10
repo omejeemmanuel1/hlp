@@ -25,6 +25,8 @@ export function AppStoreLinks({ className }: AppStoreLinksProps) {
     <div className={cn("flex flex-col gap-4", className)}>
       <motion.a
         href={SITE_LINKS.googlePlay}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label="Download Help Africa on Google Play"
         className={linkClassName}
         {...interaction}
@@ -39,6 +41,8 @@ export function AppStoreLinks({ className }: AppStoreLinksProps) {
       </motion.a>
       <motion.a
         href={SITE_LINKS.appStore}
+        target="_blank"
+        rel="noopener noreferrer"
         aria-label="Download Help Africa on the App Store"
         className={linkClassName}
         {...interaction}

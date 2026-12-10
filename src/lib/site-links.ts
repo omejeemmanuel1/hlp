@@ -1,5 +1,6 @@
 /** Public destinations for the Help Africa footer and app download controls. */
 export const SITE_LINKS = {
+  download: "https://www.helpappafrica.com/download",
   googlePlay:
     "https://play.google.com/store/apps/details?id=com.helpappafrica.helpapp",
   appStore: "https://apps.apple.com/ng/app/help-app-africa/id6737198514",

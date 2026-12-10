@@ -153,10 +153,10 @@ function SectionHeader({ className }: SectionHeaderProps) {
         Built With you in Mind
       </h2>
       <p className="mt-3 max-w-4xl font-lato text-sm leading-relaxed text-built-for-copy md:mt-4 md:text-[15px]">
-        Help App is built on four principles: partnership, seamless connection,
-        user autonomy, and safety and trust. We make it easy for people to find
-        and reach the services, products they need, without confusion or
-        unnecessary steps
+        Help App is built on four principles: partnership, seamless
+        connection, user autonomy, safety and trust. We make it easy for
+        people to find and reach the services, products they need, without
+        confusion or unnecessary steps.
       </p>
     </motion.div>
   );

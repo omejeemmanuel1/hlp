@@ -31,7 +31,7 @@ export function AboutHeroSection() {
             </p>
             <h1
               id="about-hero-heading"
-              className="mt-2 font-lato text-2xl font-bold capitalize leading-tight tracking-tight text-white sm:mt-4 sm:text-4xl lg:text-5xl"
+              className="mt-2 font-fraunces text-2xl font-bold capitalize leading-tight tracking-tight text-white sm:mt-4 sm:text-4xl lg:text-5xl"
             >
               Making Daily Life Easier, One Request At A Time.
             </h1>

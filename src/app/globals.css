@@ -190,7 +190,6 @@
 
   /* Fonts */
   --font-fraunces: var(--font-fraunces);
-  --font-metal-mania: var(--font-metal-mania);
   --font-lato: var(--font-lato);
 
   /* Semantic */
@@ -198,10 +197,10 @@
   --color-warning: var(--color-warning);
   --color-danger: var(--color-danger);
 
-  /* Fonts */
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-  --font-serif: var(--font-serif);
+  /* Fonts — body text is Lato, headings are Fraunces (font-serif kept as a
+     Fraunces alias for legacy utility use) */
+  --font-sans: var(--font-lato);
+  --font-serif: var(--font-fraunces);
 }
 
 /* =========================================================
@@ -236,6 +235,7 @@
   h4,
   h5,
   h6 {
+    font-family: var(--font-fraunces), Georgia, serif;
     line-height: 1.2;
     letter-spacing: -0.02em;
     font-weight: 700;

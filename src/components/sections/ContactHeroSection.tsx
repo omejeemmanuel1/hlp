@@ -32,7 +32,7 @@ export function ContactHeroSection() {
           </p>
           <h1
             id="contact-hero-heading"
-            className="mt-2 font-lato text-2xl font-bold capitalize leading-tight tracking-tight text-white sm:mt-4 sm:text-4xl lg:text-5xl"
+            className="mt-2 font-fraunces text-2xl font-bold capitalize leading-tight tracking-tight text-white sm:mt-4 sm:text-4xl lg:text-5xl"
           >
             Reach Out To Us
           </h1>

@@ -44,7 +44,7 @@ export function AboutMissionSection() {
         >
           <h2
             id="about-mission-heading"
-            className="font-lato text-2xl font-bold capitalize tracking-tight text-foreground sm:text-4xl lg:text-5xl"
+            className="font-fraunces text-2xl font-bold capitalize tracking-tight text-foreground sm:text-4xl lg:text-5xl"
           >
             Our Vision &amp; Mission
           </h2>

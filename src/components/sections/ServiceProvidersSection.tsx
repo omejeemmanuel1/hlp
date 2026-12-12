@@ -29,27 +29,27 @@ const PROVIDERS: ServiceProvider[] = [
   {
     id: "carpenter",
     name: "Baba Carpenter",
-    image: "/images/carpenter.jpg",
+    image: "/images/carpenter.webp",
   },
   {
     id: "barber",
     name: "Emeka the Barber",
-    image: "/images/barber.jpg",
+    image: "/images/barber.webp",
   },
   {
     id: "makeup",
     name: "Tope's Makeup Gallery",
-    image: "/images/makeup_artist.jpg",
+    image: "/images/makeup_artist.webp",
   },
   {
     id: "cleaning",
     name: "Mama Shade Cleaning",
-    image: "/images/cleaner.jpg",
+    image: "/images/cleaner.webp",
   },
   {
     id: "plumber",
     name: "Chinedu the Plumber",
-    image: "/images/plumber.jpg",
+    image: "/images/plumber.webp",
   },
 ];
 

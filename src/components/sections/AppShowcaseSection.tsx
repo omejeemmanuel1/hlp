@@ -28,7 +28,7 @@ export function AppShowcaseSection() {
         <div className="relative isolate flex aspect-[3/4] w-full max-w-4xl items-end justify-center overflow-hidden rounded-sm sm:aspect-1240/672">
           {/* Background pattern image */}
           <Image
-            src="/images/purple.png"
+            src="/images/purple.webp"
             alt=""
             fill
             sizes="(min-width: 1024px) 896px, 90vw"
@@ -45,7 +45,7 @@ export function AppShowcaseSection() {
             className="relative z-10 w-[74%] translate-y-4 sm:w-2/5 sm:max-w-57.5 sm:translate-y-3 md:w-1/3 md:max-w-62.5 md:translate-y-4"
           >
             <Image
-              src="/images/iMockup - iPhone 13.png"
+              src="/images/iphone-13-mockup.webp"
               alt="Help App home screen showing artisan categories, trending products, and service bookings"
               width={422}
               height={605}

@@ -47,7 +47,7 @@ export function AboutHeroSection() {
       {/* Family photograph */}
       <div className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-[1440/824]">
         <Image
-          src="/images/about/family-hero.png"
+          src="/images/about/family-hero.webp"
           alt="A smiling Nigerian family sitting together on a sofa"
           fill
           sizes="100vw"

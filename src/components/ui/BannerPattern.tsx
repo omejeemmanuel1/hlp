@@ -11,7 +11,7 @@ export function BannerPattern() {
       aria-hidden="true"
     >
       <Image
-        src="/images/contact/banner-pattern.png"
+        src="/images/contact/banner-pattern.webp"
         alt=""
         width={670}
         height={672}
@@ -19,7 +19,7 @@ export function BannerPattern() {
         priority
       />
       <Image
-        src="/images/contact/banner-pattern.png"
+        src="/images/contact/banner-pattern.webp"
         alt=""
         width={670}
         height={672}

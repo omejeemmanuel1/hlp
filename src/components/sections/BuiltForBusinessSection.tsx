@@ -24,12 +24,12 @@ interface BusinessCardData {
 const BUSINESS_CARDS: BusinessCardData[] = [
   {
     id: "provider",
-    imageSrc: "/images/business-provider.png",
+    imageSrc: "/images/business-provider.webp",
     imageAlt: "Two friendly service specialists in uniform with cleaning tools smiling at work",
   },
   {
     id: "vendor",
-    imageSrc: "/images/business-vendor.png",
+    imageSrc: "/images/business-vendor.webp",
     imageAlt: "A local shop owner at a modern point of sale counter assisting a customer",
   },
 ];

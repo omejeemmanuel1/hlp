@@ -44,7 +44,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-            className="font-fraunces italic text-white/95 text-xl sm:text-3xl lg:text-4xl font-extralight mb-3 sm:mb-5 select-none"
+            className="font-fraunces italic text-white/95 text-xl sm:text-2xl lg:text-3xl font-extralight mb-3 sm:mb-5 select-none"
           >
             Save Time, Save Money
           </motion.p>
@@ -54,7 +54,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="font-bold font-lato text-3xl sm:text-5xl md:text-6xl lg:text-7xl tracking-tight leading-[1.18] sm:leading-tight max-w-6xl mx-auto mb-6 sm:mb-14 text-white drop-shadow-sm"
+            className="font-bold font-lato text-3xl sm:text-4xl md:text-5xl lg:text-6xl tracking-tight leading-[1.18] sm:leading-tight max-w-6xl mx-auto mb-6 sm:mb-14 text-white drop-shadow-sm"
           >
             Hire Skilled Artisans <br />
             Buy From Trusted Sellers <br />
